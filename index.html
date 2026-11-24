@@ -331,10 +331,20 @@ h2{font-size:14px;color:var(--mut);margin:12px 4px 8px;font-weight:600;display:f
 .c10top button{width:46px;height:46px;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:22px;font-weight:800;padding:0}
 .c10m .cdrow{margin-top:2px}
 .c10m .cdisp{min-height:132px;padding:10px 16px}
-.c10m .cexp{font-size:17px;min-height:24px}
+.c10m .cexp{font-size:16px;min-height:24px;line-height:1.3;word-break:break-word;max-height:68px;overflow-y:auto}
 .c10m .cval{font-size:clamp(40px,13vw,58px)}
-.c10m .ckp{flex:1;min-height:0;grid-template-rows:repeat(4,1fr);gap:10px;margin:12px 0 0}
-.c10m .ck{height:auto;font-size:clamp(24px,7.5vw,34px);border-radius:18px}
+.c10m{overflow-y:auto}
+.c10m .ckp{flex:none;grid-template-rows:none;gap:8px;margin:12px 0 0}
+.c10m .ck{height:auto;aspect-ratio:1/1;font-size:clamp(24px,7.5vw,34px);border-radius:18px}
+.c10h{flex:1;min-height:90px;display:flex;flex-direction:column;margin-top:12px;border:1px solid var(--ln);border-radius:16px;background:var(--card);overflow:hidden}
+.c10hh{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--ln);font-size:14px;color:var(--pri)}
+.c10hh button{border:1px solid var(--ln);background:var(--bg);color:var(--mut);border-radius:10px;padding:4px 12px;font-size:12px;font-weight:700}
+.c10hl{flex:1;min-height:0;overflow-y:auto;padding:2px 12px}
+.c10hi{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln);font-size:15px;color:var(--tx)}
+.c10hi i{font-style:normal;color:var(--mut);font-weight:700;min-width:22px}
+.c10hi span{flex:1;min-width:0;word-break:break-word}
+.c10hi b{color:var(--ok);font-size:17px}
+.c10he{color:var(--mut);font-size:13px;padding:12px 0;text-align:center}
 .c10m .ck.mu,.c10m .ck.ac,.c10m .ck.bk{font-size:clamp(20px,6vw,26px)}
 .ck:active,.ck.hit,.ckb:active,.ckb.hit{background:linear-gradient(145deg,#4f8dff,#1d4ed8);color:#fff;border-color:transparent;transform:scale(.95)}
 
@@ -559,9 +569,7 @@ tr.ponly{display:none}
       <button id="printBtn">Print A4</button>
       <button id="printA5Btn">Print A5 ▾</button>
       <button id="printNetBtn">Net Rate</button>
-      <button id="saveBtn">Save order</button>
-      <button id="openBtn">Open order</button>
-      <input id="openFile" type="file" accept=".json,application/json" style="display:none">
+      <button id="dbSave" type="button">💾 Save</button>
     </div>
     <div id="a5menu" class="a5menu" hidden><button type="button" data-p="a5">1) Sale Order <small>(Code · Qty)</small></button><button type="button" data-p="amt">2) Net Rate <small>(Qty + Unit + Amount)</small></button></div>
     <div class="fx">
@@ -675,7 +683,6 @@ tr.ponly{display:none}
   <details class="panel noprint" id="dbPanel">
     <summary style="cursor:pointer;font-weight:600;color:var(--blue-dark)">🗄️ Database</summary>
     <div class="fx dbbtns" style="margin-top:10px">
-      <button id="dbSave" type="button">💾 Save</button>
       <button id="dbBackup" class="ghost" type="button">⬇ Back-up</button>
       <button id="dbRestore" class="ghost" type="button">⬆ Import</button>
       <input type="file" id="dbFile" accept=".json,application/json" hidden>
@@ -743,16 +750,22 @@ function chipsHtml(){return'<div class="chips">'+OPT.map(function(o){return'<spa
 function dtxt(sum,c){return c?"Disc "+(Math.round(sum/c*100)/100)+" %":"-"}
 function gstats(){var m={},o=[];DATA.forEach(function(r){var g=r[2];if(!(g in m)){m[g]={n:0,s:0,c:0};o.push(g)}var x=m[g];x.n++;if(r[5]!=null&&!isNaN(r[5])){x.s+=r[5];x.c++}});return{m:m,o:o}}
 function groups(){var st=gstats();return st.o.sort().map(function(g){return[g,st.m[g].n,dtxt(st.m[g].s,st.m[g].c)]})}
-function matchAll(r,ws){var t=(r[0]+" "+r[1]+" "+r[2]).toLowerCase();return ws.every(function(w){return t.indexOf(w)>-1})}
+function cpt(x){return x.replace(/[^a-z0-9]/g,"")}
+function matchAll(r,ws){var t=(r[0]+" "+r[1]+" "+r[2]).toLowerCase(),c=cpt(t);return ws.every(function(w){if(t.indexOf(w)>-1)return true;var cw=cpt(w);return cw.length>0&&c.indexOf(cw)>-1})}
 function sizeSort(list){
-  var ix=list.map(function(r,i){var nm=r[1],v=1e9,m=/^\s*(\d+(?:\.\d+)?)\s*MM/i.exec(nm);
+  var ix=list.map(function(r,i){var nm=String(r[1]||""),v=1e9,w=0,m=/^\s*(\d+(?:\.\d+)?)\s*MM/i.exec(nm);
     if(m)v=parseFloat(m[1]);
     else{m=/^\s*(?:(\d+)\s+)?(\d+)\/(\d+)\s*"/.exec(nm);
       if(m)v=((+m[1]||0)+m[2]/m[3])*25.4;
-      else{m=/^\s*(\d+(?:\.\d+)?)\s*"/.exec(nm);if(m)v=parseFloat(m[1])*25.4}}
-    return[v,i,r]});
-  ix.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
-  return ix.map(function(x){return x[2]})}
+      else{m=/^\s*(\d+(?:\.\d+)?)\s*"/.exec(nm);
+        if(m)v=parseFloat(m[1])*25.4;
+        else{m=/(\d+)\s*WAY\b/i.exec(nm);
+          if(m)v=parseFloat(m[1]);
+          else{m=/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)(?!\s*["\d])/.exec(nm);
+            if(m){v=-parseFloat(m[2]);w=parseFloat(m[1])}}}}}
+    return[v,w,i,r]});
+  ix.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]});
+  return ix.map(function(x){return x[3]})}
 function render(){
   var q=$("q").value.trim().toLowerCase(),h="",T="",HD="";
   $("gear").className="gear "+(DATA.length?"green":"red");$("gear").title=DATA.length?DATA.length+" products loaded ✓":"Data nahi hai. CSV chuno";
@@ -816,26 +829,30 @@ function pn(x){var v=parseFloat(String(x==null?"":x).replace(/[,₹%\s]/g,""));r
 function calc(sale,d){var b=sale*(1-d/100);return[b*1.18,b*0.97*1.18,b*0.97*0.98*1.18]}
 var INFO={};
 function parse(t){
-  var rows=toRows(t),out=[],skipped=0,pc=11,hi=(rows[0]||[]).findIndex(function(h){return /pack/i.test(h)});if(hi>=0)pc=hi;
-  rows.forEach(function(c){
+  var rows=toRows(t),out=[],skipped=0,nosale=0,pc=11,hi=(rows[0]||[]).findIndex(function(h){return /pack/i.test(h)});if(hi>=0)pc=hi;
+  rows.forEach(function(c,ri){
     var sale=pn(c[22]);
-    if(!c[1]||!String(c[1]).trim()||sale==null){skipped++;return}
+    if(ri===0&&sale==null){skipped++;return}
+    var nm0=String(c[1]==null?"":c[1]).trim(),cd0=String(c[0]==null?"":c[0]).trim();
+    if(!nm0&&!cd0){skipped++;return}
+    if(!nm0)c[1]=cd0;
+    if(sale==null)nosale++;
     var raw=String(c[24]==null?"":c[24]),d=pn(raw);if(d==null)d=0;else if(raw.indexOf("%")<0&&d>0&&d<1)d=Math.round(d*1e6)/1e4;
-    var k=calc(sale,d);
+    var k=sale==null?[null,null,null]:calc(sale,d);
     out.push([(c[0]||"").trim(),String(c[1]).trim(),((c[5]||"").trim()||"Other"),k[0],sale,d,k[1],k[2],null,String(c[pc]==null?"":c[pc]).trim(),pn(c[21]),pn(c[20]),String(c[10]==null?"":c[10]).trim(),String(c[48]==null?"":c[48]).trim(),String(c[76]==null?"":c[76]).trim(),String(c[53]==null?"":c[53]).trim(),String(c[90]==null?"":c[90]).trim()]);
   });
-  INFO={rows:rows.length,cols:rows[0]?rows[0].length:0,head:rows[0]||[],skipped:skipped};
+  INFO={rows:rows.length,cols:rows[0]?rows[0].length:0,head:rows[0]||[],skipped:skipped,nosale:nosale};
   return out}
 function loadText(t,fi){
-  var r=parse(t);
+  var stFail=0,r=parse(t);
   if(!r.length){
     $("msg").textContent="0 products mile. CSV me "+INFO.cols+" columns hain (W aur Y ke liye kam se kam 25 chahiye). W="+(INFO.head[22]||"khali")+" | Y="+(INFO.head[24]||"khali")+" | A="+(INFO.head[0]||"")+" | B="+(INFO.head[1]||"");
     return}
-  DATA=r;idx();SO.sync(DATA);try{localStorage.setItem(KEY,JSON.stringify(r));localStorage.setItem("balaji_meta_v1",JSON.stringify({t:Date.now(),m:fi&&fi.mod||null,n:fi&&fi.name||null,c:r.length}))}catch(e){}
+  DATA=r;idx();SO.sync(DATA);try{localStorage.setItem(KEY,JSON.stringify(r));localStorage.setItem("balaji_meta_v1",JSON.stringify({t:Date.now(),m:fi&&fi.mod||null,n:fi&&fi.name||null,c:r.length}))}catch(e){stFail=1}
   showMeta();
   view="home";$("q").value="";render();
   var f=r[0];
-  $("msg").textContent=r.length+" products load hue. Pehla: "+f[1]+" | Sale "+nv(f[4])+" | Disc "+f[5]+" | Net "+nv(f[3])+" | Net3 "+nv(f[6])+" | Net3+2 "+nv(f[7])+" | Packing mili: "+r.filter(function(x){return x[9]}).length+" products";
+  $("msg").textContent=r.length+" products load hue. Pehla: "+f[1]+" | Sale "+nv(f[4])+" | Disc "+f[5]+" | Net "+nv(f[3])+" | Net3 "+nv(f[6])+" | Net3+2 "+nv(f[7])+" | Packing mili: "+r.filter(function(x){return x[9]}).length+" products"+(INFO.nosale?" | Sale List (W) khali: "+INFO.nosale+" products (rate '-' dikhega)":"")+" | CSV rows: "+INFO.rows+", chhode: "+INFO.skipped+(stFail?" | ⚠ Phone storage full: data band karne par ud sakta hai":"");
   window.scrollTo(0,0)}
 $("file").onchange=function(){
   var f=this.files[0];if(!f)return;
@@ -1410,9 +1427,6 @@ $("tsw").addEventListener("click", e => {
   $("netRate").value = t.dataset.v;
   syncTsw(); save();
 });
-$("saveBtn").addEventListener("click", saveOrder);
-$("openBtn").addEventListener("click", () => $("openFile").click());
-$("openFile").addEventListener("change", e => { openOrder(e.target.files[0]); e.target.value = ""; });
 $("printBtn").addEventListener("click", () => doPrint("a4"));
 $("printA5Btn").addEventListener("click", e => { e.stopPropagation(); $("a5menu").hidden = !$("a5menu").hidden; });
 $("a5menu").addEventListener("click", e => {
@@ -1429,7 +1443,7 @@ $("clearBtn").addEventListener("click", () => {
     $("party").value = "";
     $("partyAddr").value = "";
     $("terms").value = ""; tcMark();
-    editingNo = null; ensureFreeNo();
+    setEdit(null); ensureFreeNo();
     render();
   }
 });
@@ -1479,6 +1493,13 @@ function counter(){
 function bump(n){ try { localStorage.setItem(CNTK, String(Math.max(counter(), n))); } catch (e) {} }
 function nextNo(){ return counter() + 1; }
 let editingNo = null;   // DB se kholi hui estimate ka no (sirf isi ko dobara Save/update kar sakte hain)
+function setEdit(v){
+  editingNo = v;
+  try{ if (v) localStorage.setItem("estEditNo", v); else localStorage.removeItem("estEditNo"); }catch(e){}
+  const b = $("dbSave"); if (b) b.textContent = v ? "💾 Update " + v : "💾 Save";
+}
+try{ const sv = localStorage.getItem("estEditNo"); if (sv && db.some(x => String(x.no) === sv)) editingNo = sv; }catch(e){}
+setTimeout(() => { const b = $("dbSave"); if (b && editingNo) b.textContent = "💾 Update " + editingNo; }, 0);
 const isNumNo = x => /^\d+$/.test(String(x));
 function estCheck(){
   const cur = $("estNo").value.trim(); let t = "";
@@ -1497,7 +1518,7 @@ function ensureFreeNo(deletedNo){
   estCheck();
 }
 function dbStore(){ try { localStorage.setItem(DBK, JSON.stringify(db)); return true; } catch (e) { dbMsg("Phone ki storage full hai, pehle Back-up le lo.", "err"); return false; } }
-function dbMsg(t, cls){ const el = $("dbInfo"); el.textContent = t; el.className = "dbinfo " + (cls || ""); }
+function dbMsg(t, cls){ const el = $("dbInfo"); el.textContent = t; el.className = "dbinfo " + (cls || ""); saveMsg(t, cls); }
 function collectOrder(){
   return { v: 1, rows, gst, ad, cd, ex, party: $("party").value, partyAddr: $("partyAddr").value, estNo: $("estNo").value, estDate: $("estDate").value, terms: $("terms").value, netRate: $("netRate").value };
 }
@@ -1513,7 +1534,7 @@ function applyOrder(d){
 }
 function todayISO(){ const t = new Date(); return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0"); }
 function newOrder(){
-  editingNo = null;
+  setEdit(null);
   rows = []; ad = ""; cd = ""; ex = "";
   $("adPct").value = ""; $("cdPct").value = ""; $("exIn").value = "";
   $("party").value = ""; $("partyAddr").value = "";
@@ -1533,19 +1554,21 @@ function dbSave(){
   let no = $("estNo").value.trim();
   if (!no){ no = String(nextNo()); $("estNo").value = no; }
   if (no !== editingNo){
-    if (db.some(x => String(x.no) === no)){ estCheck(); dbMsg("❌ Estimate no " + no + " Database me pehle se hai. Save nahi hua. Dusra number likho (agla free: " + nextNo() + ").", "err"); return; }
+    if (db.some(x => String(x.no) === no)){
+      if (!confirm("Estimate " + no + " Database me pehle se hai.\n\nIsi number par update (purana replace) kar du?")){ estCheck(); dbMsg("Save nahi hua. Dusra number likho (agla free: " + nextNo() + ") ya Update chuno.", "err"); return; }
+    } else
     if (isNumNo(no) && parseInt(no, 10) <= counter()){ estCheck(); dbMsg("❌ Estimate no " + no + " pehle use ho chuka hai (delete hua). Save nahi hua. Agla free: " + nextNo() + ".", "err"); return; }
   }
-  const data = collectOrder(); data.estNo = no;
+  const wasUpd = db.some(x => String(x.no) === no); const data = collectOrder(); data.estNo = no;
   const entry = { no, date: $("estDate").value, party: $("party").value.trim(), ts: Date.now(), data };
   const i = db.findIndex(x => String(x.no) === no);
   if (i >= 0) db[i] = entry; else db.unshift(entry);
   bump(numOf(no));
   if (!dbStore()) return;
-  editingNo = null;
+  setEdit(null);
   newOrder();
   dbRender();
-  dbMsg("Estimate " + no + " save ho gaya. Naya Estimate no: " + $("estNo").value, "ok");
+  dbMsg("Estimate " + no + (wasUpd ? " update ho gaya (wahi number). Naya Estimate no: " : " save ho gaya. Naya Estimate no: ") + $("estNo").value, "ok");
 }
 async function dbDownload(blob, name){
   if (window.showSaveFilePicker){
@@ -1607,13 +1630,13 @@ $("dbList").addEventListener("click", e => {
       return;
     }
     const i = +del.dataset.del; const no = db[i] && db[i].no;
-    db.splice(i, 1); bump(numOf(no)); dbStore(); if (editingNo === String(no)) editingNo = null; dbRender(); ensureFreeNo(no);
+    db.splice(i, 1); bump(numOf(no)); dbStore(); if (editingNo === String(no)) setEdit(null); dbRender(); ensureFreeNo(no);
     dbMsg("Estimate " + no + " delete ho gaya. Ye number dobara nahi aayega. Agla Estimate no: " + nextNo(), "ok");
     return;
   }
   const r = e.target.closest(".dbr"); if (!r) return;
   const x = db[+r.dataset.i]; if (!x) return;
-  applyOrder(x.data); editingNo = String(x.no); $("estNo").value = String(x.no); save(); estCheck();
+  applyOrder(x.data); setEdit(String(x.no)); $("estNo").value = String(x.no); save(); estCheck();
   dbMsg("Estimate " + x.no + " open ho gaya. Badal kar dobara Save kar sakte ho (wahi number update hoga).", "ok");
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
@@ -1679,7 +1702,7 @@ function copyText(txt){
 })();
 function syncProducts(list){
   products.clear();
-  list.forEach(r => { const code = String(r[0] || "").trim(); if (!code) return; products.set(code.toLowerCase(), { code, name: r[1], group: r[2], list: r[4], disc: r[5], packing: r[9], unit: r[12], stock: r[16] }); });
+  list.forEach(r => { const code = String(r[0] || r[1] || "").trim(); if (!code) return; products.set(code.toLowerCase(), { code, name: r[1], group: r[2], list: r[4], disc: r[5], packing: r[9], unit: r[12], stock: r[16] }); });
 }
 function setActive(v){
   active = v;
@@ -1994,15 +2017,19 @@ return {openFor:openFor};
   {const q11=G("acc_k11");if(q11)root.appendChild(q11);}
   document.body.insertAdjacentHTML("beforeend",'<div id="c10m" class="c10m noprint" hidden><div class="c10top"><b>🧮 Calculator</b><button type="button" id="c10x" aria-label="Band karo">✕</button></div>'+
     '<div class="cdrow"><div class="sb"><div class="cdisp"><div class="cexp" id="c10_exp">&nbsp;</div><div class="cval" id="c10_val">0</div></div></div></div>'+
-    '<div class="ckp">'+keys+'</div></div>');
-  let cur="",acc=null,op=null,done=false,err=false;
+    '<div class="ckp">'+keys+'</div>'+
+    '<div class="c10h"><div class="c10hh"><b>🕘 Purana Record</b><button type="button" id="c10hc">Clear</button></div><div class="c10hl" id="c10hl"></div></div></div>');
+  let cur="",acc=null,op=null,done=false,err=false,chain="",pct=false,pctTxt="";
   const SYM={"+":"+","−":"−","×":"×","÷":"÷","MU":"MU"};
   const fmt=v=>{if(!isFinite(v))return"Error";let r=Math.round(v*1e8)/1e8;return String(r);};
   const show=v=>{const n=parseFloat(v);if(isNaN(n)||/[.]$/.test(v)||/[.]\d*0$/.test(v)&&v.indexOf(".")>-1)return v;return Math.abs(n)>=1e15?String(n):n.toLocaleString("en-IN",{maximumFractionDigits:8});};
+  const curLabel=()=>pct?pctTxt+"%":show(cur);
   function paint(){
     const e=G("c10_exp"),v=G("c10_val");
-    let t="";if(acc!==null)t=show(fmt(acc))+(op?" "+SYM[op]:"");
-    if(acc!==null&&op&&cur!=="")t+=" "+show(cur);
+    let t="";
+    if(chain)t=chain+(cur!==""?" "+curLabel():"");
+    else{if(acc!==null)t=show(fmt(acc))+(op?" "+SYM[op]:"");
+    if(acc!==null&&op&&cur!=="")t+=" "+show(cur);}
     e.innerHTML=err?"&nbsp;":(t||"&nbsp;");
     v.textContent=err?"Error":(cur!==""?show(cur):(acc!==null?show(fmt(acc)):"0"));
   }
@@ -2012,9 +2039,27 @@ return {openFor:openFor};
     if(o==="MU")return b>=100?NaN:a/(1-b/100);
     return b;
   }
-  function reset(){cur="";acc=null;op=null;done=false;err=false;}
+  function reset(){cur="";acc=null;op=null;done=false;err=false;chain="";pct=false;pctTxt="";}
+  let H=[];try{H=JSON.parse(localStorage.getItem("c10h_v1")||"[]");if(!Array.isArray(H))H=[];}catch(e){H=[];}
+  function paintH(){
+    const el=G("c10hl");
+    el.innerHTML=H.length?H.map((h,i)=>'<div class="c10hi" data-h="'+i+'"><i>'+(i+1)+'</i><span>'+h.e+'</span>'+(h.r!==""?'<b>'+show(h.r)+'</b>':'')+'</div>').join(""):'<div class="c10he">Abhi koi record nahi</div>';
+  }
+  function addH(e,r){
+    H.unshift({e:e,r:r});if(H.length>50)H.length=50;
+    try{localStorage.setItem("c10h_v1",JSON.stringify(H));}catch(x){}
+    paintH();
+  }
+  function curExpr(){
+    let t;
+    if(chain)t=chain+(cur!==""?" "+curLabel():"");
+    else{t="";if(acc!==null)t=show(fmt(acc))+(op?" "+SYM[op]:"");
+    if(cur!=="")t+=(t?" ":"")+curLabel();}
+    return t;
+  }
   function digit(d){
     if(err||done){reset();}
+    if(pct){cur="";pct=false;}
     if(d==="."){if(cur.indexOf(".")>-1)return;cur=cur===""?"0.":cur+".";return;}
     if(cur==="0")cur=d;else if(cur.replace(".","").length<14)cur+=d;
   }
@@ -2022,38 +2067,46 @@ return {openFor:openFor};
     if(err)return;
     if(done){done=false;}
     if(cur!==""){
-      const b=parseFloat(cur);
-      if(op&&acc!==null){const r=calc(acc,op,b);if(!isFinite(r)){err=true;return;}acc=Math.round(r*1e8)/1e8;}
+      const b=parseFloat(cur),lab=curLabel();
+      if(op&&acc!==null){const r=calc(acc,op,b);if(!isFinite(r)){err=true;return;}
+        if(!chain)chain=show(fmt(acc))+" "+SYM[op];
+        acc=Math.round(r*1e8)/1e8;}
       else acc=b;
-      cur="";
+      chain+=(chain?" ":"")+lab+" "+SYM[o];
+      cur="";pct=false;
     }else if(acc===null)return;
+    else if(chain)chain=chain.replace(/\S+$/,SYM[o]);
     op=o;
   }
   function equals(){
     if(err||!op||acc===null||cur==="")return;
     const r=calc(acc,op,parseFloat(cur));
     if(!isFinite(r)){err=true;return;}
-    G("c10_exp").innerHTML=show(fmt(acc))+" "+SYM[op]+" "+show(cur)+" =";
-    cur=fmt(r);acc=null;op=null;done=true;
+    const ex=chain?chain+" "+curLabel():show(fmt(acc))+" "+SYM[op]+" "+show(cur);
+    G("c10_exp").innerHTML=ex+" =";
+    cur=fmt(r);acc=null;op=null;done=true;chain="";pct=false;
+    addH(ex+" =",cur);
     G("c10_val").textContent=show(cur);
     return true;
   }
   function percent(){
     if(err||cur==="")return;
-    const b=parseFloat(cur);let v;
+    if(pct)return;
+    const b=parseFloat(cur);let v;pctTxt=show(cur);
     if(op&&acc!==null){ if(op==="+"||op==="−")v=acc*b/100; else if(op==="MU")v=b; else v=b/100; }
     else v=b/100;
-    cur=fmt(v);
+    cur=fmt(v);pct=true;
   }
   function back(){
     if(err){reset();return;}
     if(done){reset();return;}
+    if(pct){cur="";pct=false;return;}
     if(cur!==""){cur=cur.slice(0,-1);if(cur==="-")cur="";return;}
-    if(op&&acc!==null){cur=fmt(acc);acc=null;op=null;}
+    if(op&&acc!==null){cur=fmt(acc);acc=null;op=null;chain="";}
   }
   function press(k){
     let keep=false;
-    if(k==="Off"){reset();}
+    if(k==="Off"){if(!err&&!done){const t=curExpr();if(t)addH(t,"");}reset();}
     else if(k==="Back"){back();}
     else if(k==="=")keep=equals();
     else if(k==="%")percent();
@@ -2066,6 +2119,9 @@ return {openFor:openFor};
   function closeCalc10(){box.hidden=true;document.documentElement.style.overflow="";}
   G("acc_k10").querySelector(".acch").addEventListener("click",e=>{e.stopPropagation();openCalc10();});
   G("c10x").addEventListener("click",closeCalc10);
+  G("c10hc").addEventListener("click",function(){H=[];try{localStorage.removeItem("c10h_v1");}catch(x){}paintH();});
+  G("c10hl").addEventListener("click",function(e){const it=e.target.closest(".c10hi");if(!it)return;const h=H[+it.getAttribute("data-h")];if(h&&h.r!==""){reset();cur=String(h.r);paint();}});
+  paintH();
   G("calcFab").addEventListener("click",e=>{e.stopPropagation();if(!G("fabItems").hidden)G("fabMain").click();openCalc10();});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)closeCalc10();});
   box.addEventListener("click",e=>{
@@ -2319,6 +2375,71 @@ render();
 </script>
 <script>
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+
+// ---- 12) Length Converter ----
+(function(){
+  const root=document.getElementById("kc"),G=id=>document.getElementById(id);
+  if(!root)return;
+  const st=document.createElement("style");
+  st.textContent=".l12in{display:flex;align-items:center;gap:10px;border:2px solid var(--ln);border-radius:16px;padding:6px 14px;background:var(--bg);margin-top:10px}"+
+  ".l12in input{flex:1;min-width:0;border:0;background:transparent;color:var(--tx);font-size:28px;font-weight:800;padding:8px 0;outline:0}"+
+  ".l12in b{font-size:14px;letter-spacing:1px;color:var(--mut)}"+
+  ".l12r{display:flex;gap:8px;margin-top:12px}"+
+  ".l12r button{flex:1;min-width:0;border:0;border-radius:14px;padding:13px 2px;color:#fff;font-weight:800;font-size:13px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.18)}"+
+  ".l12r button:active{transform:scale(.97)}"+
+  ".l12r[hidden],.l12res[hidden]{display:none}"+
+  ".l12r button.on{outline:3px solid #22c55e;outline-offset:1px}"+
+  ".l12a{background:linear-gradient(135deg,#1565e8,#2196f3)}.l12b{background:linear-gradient(135deg,#0a7f9c,#20b5cc)}.l12c{background:linear-gradient(135deg,#243f6e,#5173a8)}"+
+  ".l12l button{background:linear-gradient(135deg,#0a7f9c,#20b5cc);font-size:15px}"+
+  ".l12res{position:relative;overflow:hidden;margin-top:14px;border:2px solid #22c55e;border-radius:18px;padding:14px 16px;background:rgba(34,197,94,.12)}"+
+  ".l12res small{display:block;font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--ok)}"+
+  ".l12res .big{font-size:36px;font-weight:800;color:var(--ok);margin:4px 0;position:relative;z-index:1}"+
+  ".l12res .dt{font-size:13px;color:var(--mut);position:relative;z-index:1}"+
+  ".l12res .ring{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border:4px solid #22c55e;border-radius:50%;opacity:0;pointer-events:none}"+
+  ".l12res.go{animation:l12pop .5s ease}"+
+  ".l12res.go .ring{animation:l12ring 1s ease-out}.l12res.go .ring.r2{animation-delay:.25s}"+
+  "@keyframes l12ring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(14);opacity:0}}"+
+  "@keyframes l12pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}";
+  document.head.appendChild(st);
+  root.insertAdjacentHTML("beforeend",'<div class="hcard acc" id="acc_k12"><button class="acch" type="button"><span>12) Length Converter</span><span class="sum" id="sum_k12"></span><span class="chev">›</span></button><div class="accb">'+
+    '<div class="l12in"><input id="l12v" inputmode="decimal" placeholder="Value likho"><b id="l12u">MTR</b></div>'+
+    '<div class="l12r"><button type="button" class="l12a" data-m="m2f">MTR → FEET</button><button type="button" class="l12b" data-m="m2l">MTR → LENGTH</button><button type="button" class="l12c" data-m="f2m">FEET → MTR</button></div>'+
+    '<div class="l12r l12l" id="l12l" hidden><button type="button" data-n="3">3 MTR</button><button type="button" data-n="5">5 MTR</button><button type="button" data-n="6">6 MTR</button></div>'+
+    '<div class="l12res" id="l12res" hidden><span class="ring"></span><span class="ring r2"></span><small id="l12t"></small><div class="big" id="l12o"></div><div class="dt" id="l12d"></div></div>'+
+    '</div></div>\n');
+  const F=3.28084;let mode=null,len=null;
+  const fmt=x=>Number(x).toLocaleString("en-IN",{maximumFractionDigits:3});
+  const box=G("acc_k12");
+  function val(){const v=parseFloat(String(G("l12v").value).replace(",","."));return isNaN(v)?null:v}
+  function show(t,o,d,anim){G("l12res").hidden=false;G("l12t").textContent=t;G("l12o").textContent=o;G("l12d").textContent=d;
+    if(anim){const r=G("l12res");r.classList.remove("go");void r.offsetWidth;r.classList.add("go")}}
+  function run(anim){
+    if(!mode)return;const v=val();
+    if(v===null){show("VALUE","-","Pehle upar value likho",false);return}
+    if(mode==="m2f")show("METERS TO FEET",fmt(v*F),fmt(v)+" MTR × "+F,anim);
+    else if(mode==="f2m")show("FEET TO METERS",fmt(v/F),fmt(v)+" Feet ÷ "+F,anim);
+    else if(mode==="m2l"){
+      if(!len){G("l12res").hidden=true;return}
+      const n=Math.floor(v/len+1e-9);let rem=v-n*len;if(Math.abs(rem)<1e-9)rem=0;
+      show("METERS TO LENGTH ("+len+" MTR)",n+" Length",fmt(v)+" MTR ÷ "+len+" MTR = "+n+" Length"+(rem?" + "+fmt(rem)+" MTR bacha":""),anim);
+    }
+  }
+  box.addEventListener("click",function(e){
+    const b=e.target.closest("button[data-m]");
+    if(b){mode=b.getAttribute("data-m");
+      box.querySelectorAll("button[data-m]").forEach(x=>x.classList.toggle("on",x===b));
+      G("l12u").textContent=mode==="f2m"?"FEET":"MTR";
+      G("l12l").hidden=mode!=="m2l";
+      if(mode==="m2l"){len=null;box.querySelectorAll("#l12l button").forEach(x=>x.classList.remove("on"));G("l12res").hidden=true}
+      else run(true);
+      return}
+    const n=e.target.closest("button[data-n]");
+    if(n){len=+n.getAttribute("data-n");
+      box.querySelectorAll("#l12l button").forEach(x=>x.classList.toggle("on",x===n));
+      run(true)}
+  });
+  G("l12v").addEventListener("input",function(){run(false)});
+})();
 </script>
 </body>
 </html>
