@@ -164,7 +164,7 @@ h2{font-size:14px;color:var(--mut);margin:12px 4px 8px;font-weight:600;display:f
   .ni b{font-size:16px;color:var(--ink)}
   @keyframes nspin{to{transform:rotate(360deg)}}
   @media (prefers-reduced-motion:reduce){.nbox::before{animation:none}}
-  #qty{width:90px;font-size:17px;text-align:center}
+  #qty{width:100%;font-size:16px;text-align:center}
   .seg{display:inline-flex;border:1px solid var(--blue);border-radius:8px;overflow:hidden}
   .seg button{border-radius:0;background:var(--white);color:var(--blue-dark);padding:9px 16px}
   .seg button.on{background:var(--blue);color:#fff}
@@ -302,10 +302,9 @@ h2{font-size:14px;color:var(--mut);margin:12px 4px 8px;font-weight:600;display:f
 .pki small{display:block;font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
 .pki b{font-size:16px;color:var(--ink)}
 .pki b.hint{font-size:11px;color:var(--red)}
-.sbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:8px 14px;border-radius:12px;background:rgba(120,130,150,.14);font-size:13px;font-weight:700;color:var(--tx)}
-.sbar b{font-size:22px;font-weight:800;color:var(--mut)}
-.sbar.ok{background:rgba(34,197,94,.14)}.sbar.ok b{color:#16a34a}
-.sbar.zero{background:rgba(239,68,68,.13)}.sbar.zero b{color:#dc2626}
+.addb{flex:1 1 0;min-width:0;border-radius:12px;padding:0 4px;font-size:16px;font-weight:800;background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;border:0}
+.pki input#qty{border:0;background:transparent;padding:0;height:auto;margin:0;font-weight:800;color:var(--ink);outline:0;box-shadow:none;-moz-appearance:textfield}
+.pkb.stk.ok .pki b{color:#16a34a}.pkb.stk.zero .pki b{color:#dc2626}
 @media (prefers-reduced-motion:reduce){.pkb::before{animation:none}}
 #so .copywrap{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:14px}
 #so .adin{width:90px;padding:7px 8px;text-align:center;font-weight:800;font-size:16px;margin-left:8px;border:2px solid var(--blue);border-radius:10px;background:var(--white);color:var(--ink)}
@@ -362,10 +361,17 @@ h2{font-size:14px;color:var(--mut);margin:12px 4px 8px;font-weight:600;display:f
 #so .gsw.on .gsw-k{left:calc(100% - 42px);color:#2c9a48}
 #so .gsw.off .gsw-k{left:2px;color:#c91f28}
 #so .gsw:active .gsw-k{transform:scale(.95)}
+#so .gsw{width:104px;height:40px;border-width:2px;border-radius:20px;font-size:14px}
+#so .gsw.on .gsw-t{left:10px}#so .gsw.off .gsw-t{right:9px}
+#so .gsw .gsw-k{width:32px;height:32px;font-size:14px}
+#so .gsw.on .gsw-k{left:calc(100% - 34px)}
+.compbtn{flex:1 1 0;min-width:0;height:40px;background:var(--blue-soft);color:var(--blue-dark);border:1px solid var(--line);border-radius:12px;font-weight:800;font-size:13px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#compPanel[hidden],#addrPanel[hidden]{display:none}
 .a5menu{margin:8px 0;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--white);display:flex;flex-direction:column;gap:6px}
 .a5menu[hidden]{display:none}
 #so .a5menu button{width:100%;text-align:left;background:var(--blue-soft);color:var(--blue-dark);border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:15px;font-weight:800}
-#so .a5menu button small{font-weight:600;color:var(--muted);font-size:12px;margin-left:4px}
+#so .a5menu button.cur{background:var(--blue);color:#fff}
+  #so .a5menu button small{font-weight:600;color:var(--muted);font-size:12px;margin-left:4px}
 .p9hint{font-size:12px;font-weight:700;color:var(--red);margin:6px 0}
 .p9sugg{margin:6px 0}
 .p9s{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 12px;margin-bottom:5px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);cursor:pointer;font-weight:700}
@@ -528,8 +534,7 @@ tr.ponly{display:none}
 <div class="panel noprint addpanel">
   <div class="sugg" id="sugg"></div>
   <div class="fx"><div style="flex:1 1 100%;min-width:0"><label for="pickName">Product name (upar search box me code ya naam likho, list se chuno. Record me nahi ho to khud type karo)</label><input id="pickName" class="pickname" type="text" autocomplete="off" placeholder="Product name" style="width:100%"></div></div>
-  <div class="fx pickrow" style="flex-wrap:nowrap;align-items:center"><button id="addBtn">Add</button><div class="pkb"><div class="pki"><small>Packing</small><b id="pack">-</b></div></div><div style="display:flex;align-items:center;gap:6px"><label for="qty" style="margin:0;font-size:14px;color:var(--muted)">Qty</label><input id="qty" type="number" inputmode="decimal" value="1" min="0" step="any"></div></div>
-  <div class="sbar" id="stkBar"><span>📦 Stock</span><b id="stkVal">-</b></div>
+  <div class="fx pickrow" style="flex-wrap:nowrap;gap:8px;align-items:stretch;margin-top:10px"><button id="addBtn" class="addb">Add</button><div class="pkb"><div class="pki"><small>Packing</small><b id="pack">-</b></div></div><div class="pkb"><div class="pki"><small>Qty</small><input id="qty" type="number" inputmode="decimal" value="1" min="0" step="any"></div></div><div class="pkb stk" id="stkBar"><div class="pki"><small>Stock</small><b id="stkVal">-</b></div></div></div>
   <div class="nboxes">
       <div class="nbox" style="--c:#1d4ed8;--t:#c7d6fb"><div class="ni"><small>Net Rate</small><b id="n1">-</b></div></div>
       <div class="nbox" style="--c:#067647;--t:#b5e6cd"><div class="ni"><small>Net Rate 3</small><b id="n2">-</b></div></div>
@@ -539,40 +544,59 @@ tr.ponly{display:none}
 </div>
 <!-- PARTY / ESTIMATE -->
   <div class="panel noprint">
-    <div class="fx">
-      <div style="flex:1 1 100%">
+    <div class="fx" style="flex-wrap:nowrap;align-items:flex-end;gap:8px">
+      <div style="flex:1.3 1 0;min-width:0">
         <label for="party">Party name</label>
         <input id="party" type="text" placeholder="Party name" style="width:100%">
       </div>
+      <button type="button" id="addrBtn" class="compbtn" style="flex:1 1 0">📍 Customer address ▾</button>
     </div>
-    <div class="fx">
-      <div style="flex:1 1 140px">
+    <div id="addrPanel" class="fx" hidden>
+      <div style="flex:1 1 100%">
+        <label for="partyAddr">Party address (A4 me address, A5 / Net Rate print me yahi Remark ban ke aayega)</label>
+        <textarea id="partyAddr" rows="3" placeholder="Party address" style="width:100%"></textarea>
+      </div>
+    </div>
+    <div class="fx" style="flex-wrap:nowrap;align-items:flex-end;gap:6px">
+      <div style="flex:1 1 0;min-width:0">
         <label for="estNo">Estimate no</label>
         <input id="estNo" type="text" placeholder="Estimate no" style="width:100%">
       </div>
-      <div style="flex:1 1 140px">
+      <div style="flex:1.5 1 0;min-width:0">
         <label for="estDate">Date</label>
         <input id="estDate" type="date" style="width:100%">
       </div>
+      <button class="danger" id="clearBtn" style="flex:none;padding:10px 12px">Clear all</button>
     </div>
-    <div class="fx" style="align-items:center">
-      <div class="gstrow">
+    <div class="fx" style="flex-wrap:nowrap;align-items:center;gap:8px">
+      <div class="gstrow" style="flex:none">
         <button type="button" id="gstSw" class="gsw on" role="switch" aria-checked="true" aria-label="GST 18 / 0"><span class="gsw-t">GST 18</span><span class="gsw-k"></span></button>
       </div>
       <div class="seg" style="display:none" aria-hidden="true">
         <button type="button" id="gst18" class="on">GST 18%</button>
         <button type="button" id="gst0">GST 0%</button>
       </div>
-      <button class="danger" id="clearBtn" style="margin-left:auto">Clear all</button>
+      <button type="button" id="compBtn" class="compbtn">🏢 Company name / address ▾</button>
+    </div>
+    <div id="compPanel" class="fx" hidden>
+      <div style="flex:1 1 220px">
+        <label for="company">Meri company ka naam (sabse upar, bada)</label>
+        <input id="company" type="text" placeholder="Company name" style="width:100%">
+      </div>
+      <div style="flex:1 1 260px">
+        <label for="compAddr">Company address (2 line)</label>
+        <textarea id="compAddr" rows="2" placeholder="Address line 1&#10;Address line 2" style="width:100%"></textarea>
+      </div>
     </div>
     <div class="fx btnrow">
       <button id="printBtn">Print A4</button>
       <button id="printA5Btn">Print A5 ▾</button>
-      <button id="printNetBtn">Net Rate</button>
+      <button id="printNetBtn">Net Rate ▾</button>
       <button id="dbSave" type="button">💾 Save</button>
     </div>
-    <div id="a5menu" class="a5menu" hidden><button type="button" data-p="a5">1) Sale Order <small>(Code · Qty)</small></button><button type="button" data-p="amt">2) Net Rate <small>(Qty + Unit + Amount)</small></button></div>
-    <div class="fx">
+    <div id="a5menu" class="a5menu" hidden><button type="button" data-p="a5">1) Sale Order <small>(Code · Qty)</small></button><button type="button" data-p="amt">2) Net Rate <small>(Qty + Unit + Amount)</small></button><button type="button" data-p="shot">3) Screenshot <small>(Code · Product name · Qty)</small></button></div>
+    <div id="netmenu" class="a5menu" hidden><button type="button" data-r="n1">Net Rate</button><button type="button" data-r="n2">Net Rate 3</button><button type="button" data-r="n3">Net Rate 3+2</button></div>
+    <div class="fx" style="display:none">
       <div class="seg3" id="tsw" data-v="n1" role="radiogroup" aria-label="Net Rate print me konsa rate aaye">
         <input type="hidden" id="netRate" value="n1">
         <button type="button" class="s3" data-v="n1" role="radio">Net Rate</button>
@@ -583,27 +607,7 @@ tr.ponly{display:none}
     <div id="saveMsg" class="info" style="font-size:13px;margin-top:6px"></div>
   </div>
 
-  <details class="panel noprint">
-    <summary style="cursor:pointer;font-weight:600;color:var(--blue-dark)">Customer address / Remark</summary>
-    <div style="margin-top:10px">
-      <label for="partyAddr">Party address (A4 me address, A5 / Net Rate print me yahi Remark ban ke aayega)</label>
-      <textarea id="partyAddr" rows="3" placeholder="Party address" style="width:100%"></textarea>
-    </div>
-  </details>
 
-  <details class="panel noprint">
-    <summary style="cursor:pointer;font-weight:600;color:var(--blue-dark)">Company name / address</summary>
-    <div class="fx" style="margin-top:10px">
-      <div style="flex:1 1 220px">
-        <label for="company">Meri company ka naam (sabse upar, bada)</label>
-        <input id="company" type="text" placeholder="Company name" style="width:100%">
-      </div>
-      <div style="flex:1 1 260px">
-        <label for="compAddr">Company address (2 line)</label>
-        <textarea id="compAddr" rows="2" placeholder="Address line 1&#10;Address line 2" style="width:100%"></textarea>
-      </div>
-    </div>
-  </details>
 
   <!-- ESTIMATE / PRINT AREA -->
   <div class="panel">
@@ -1010,6 +1014,38 @@ function renderA5(mode){
     `<div style="margin-top:.7em;font-size:.55em;color:#333">This estimate is generated on mobile.</div>`;
 }
 
+async function shootSO(){
+  if (!rows.length){ SHOT.toast("Pehle sale order me item add karo"); return; }
+  SHOT.toast("Screenshot ban raha hai…", 8000);
+  try {
+    render();
+    renderA5("a5");
+    const src = $("a5"), W = 600, pad = 14;
+    const wrap = document.createElement("div"); wrap.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+    const c = src.cloneNode(true);
+    const holder = document.createElement("div"); holder.style.cssText = "position:absolute;left:-12000px;top:0;visibility:hidden;width:" + W + "px";
+    wrap.style.cssText = "--white:#fff;width:" + W + "px;box-sizing:border-box;padding:" + pad + "px;background:#fff;color:#000;font-family:" + getComputedStyle(document.body).fontFamily + ";";
+    c.style.cssText = "display:block;--fs:22px;color:#000;background:#fff;";
+    const st = document.createElement("style"); st.textContent = SHOT.css();
+    wrap.appendChild(st); wrap.appendChild(c); holder.appendChild(wrap); document.body.appendChild(holder);
+    const tbl = c.querySelector("table");
+    if (tbl){ tbl.style.width = "auto"; const nat = tbl.offsetWidth, av = W - 2 * pad; let fs = 22;
+      if (nat > av) fs = Math.max(8, Math.floor(22 * av / nat * 0.97));
+      tbl.style.width = ""; c.style.setProperty("--fs", fs + "px"); }
+    const H = Math.ceil(wrap.getBoundingClientRect().height);
+    const xml = new XMLSerializer().serializeToString(wrap);
+    holder.remove();
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '"><foreignObject x="0" y="0" width="100%" height="100%">' + xml + '</foreignObject></svg>';
+    const img = new Image();
+    await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error("image load")); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+    const scale = Math.max(1, Math.min(3, 12000 / H));
+    const cv = document.createElement("canvas"); cv.width = Math.round(W * scale); cv.height = Math.round(H * scale);
+    const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.scale(scale, scale); cx.drawImage(img, 0, 0, W, H);
+    const blob = await new Promise((res, rej) => cv.toBlob(x => x ? res(x) : rej(new Error("toBlob")), "image/png"));
+    await SHOT.shareBlob(blob, "BALAJI_SaleOrder_" + SHOT.stamp() + ".png", "Sale Order");
+  } catch (e){ SHOT.toast("Screenshot nahi ban paya: " + (e && e.message || e), 4000); }
+}
+
 function doPrint(mode){
   render();
   a5Mode = mode === "net" ? "net" : (mode === "amt" ? "amt" : "a5");
@@ -1235,7 +1271,7 @@ function updateNetBoxes(p){
   $("pack").className = (p && p.packing === undefined) ? "hint" : "";
   const sx = p ? stkVal(p.stock) : ["-", "none"];
   $("stkVal").innerHTML = sx[0];
-  $("stkBar").className = "sbar" + (sx[1] === "" ? " ok" : sx[1] === "zero" ? " zero" : "");
+  $("stkBar").className = "pkb stk" + (sx[1] === "" ? " ok" : sx[1] === "zero" ? " zero" : "");
 }
 function onCodeInput(){
   if (picked && $("pickName").value === picked.name) $("pickName").value = "";
@@ -1366,6 +1402,8 @@ $("rows").addEventListener("click", e => {
   render();
 });
 $("gstSw").addEventListener("click", () => setGst(gst === 18 ? 0 : 18));
+$("addrBtn").addEventListener("click", () => { const p = $("addrPanel"); p.hidden = !p.hidden; $("addrBtn").textContent = "📍 Customer address " + (p.hidden ? "▾" : "▴"); });
+$("compBtn").addEventListener("click", () => { const p = $("compPanel"); p.hidden = !p.hidden; $("compBtn").textContent = "🏢 Company name / address " + (p.hidden ? "▾" : "▴"); });
 $("gst18").addEventListener("click", () => setGst(18));
 $("gst0").addEventListener("click", () => setGst(0));
 $("adPct").addEventListener("input", () => { ad = $("adPct").value; updateTotals(); save(); });
@@ -1428,13 +1466,25 @@ $("tsw").addEventListener("click", e => {
   syncTsw(); save();
 });
 $("printBtn").addEventListener("click", () => doPrint("a4"));
-$("printA5Btn").addEventListener("click", e => { e.stopPropagation(); $("a5menu").hidden = !$("a5menu").hidden; });
+$("printA5Btn").addEventListener("click", e => { e.stopPropagation(); $("netmenu").hidden = true; $("a5menu").hidden = !$("a5menu").hidden; });
 $("a5menu").addEventListener("click", e => {
   const b = e.target.closest("button[data-p]"); if (!b) return;
-  $("a5menu").hidden = true; doPrint(b.getAttribute("data-p"));
+  $("a5menu").hidden = true;
+  if (b.getAttribute("data-p") === "shot"){ shootSO(); return; }
+  doPrint(b.getAttribute("data-p"));
 });
-document.addEventListener("click", e => { if (!e.target.closest("#a5menu") && e.target.id !== "printA5Btn") $("a5menu").hidden = true; });
-$("printNetBtn").addEventListener("click", () => doPrint("net"));
+document.addEventListener("click", e => { if (!e.target.closest("#a5menu") && e.target.id !== "printA5Btn") $("a5menu").hidden = true; if (!e.target.closest("#netmenu") && e.target.id !== "printNetBtn") $("netmenu").hidden = true; });
+$("printNetBtn").addEventListener("click", e => {
+  e.stopPropagation(); $("a5menu").hidden = true;
+  const m = $("netmenu"), cur = $("netRate").value || "n1";
+  m.querySelectorAll("button").forEach(b => b.classList.toggle("cur", b.dataset.r === cur));
+  m.hidden = !m.hidden;
+});
+$("netmenu").addEventListener("click", e => {
+  const b = e.target.closest("button[data-r]"); if (!b) return;
+  $("netRate").value = b.dataset.r; syncTsw(); save();
+  $("netmenu").hidden = true; doPrint("net");
+});
 window.addEventListener("afterprint", () => { clearCF(); a5Mode = "a5"; document.body.classList.remove("p-a5"); $("pageStyle").textContent = ""; });
 $("clearBtn").addEventListener("click", () => {
   if (confirm("Saari rows, party name aur address clear kar du?")){
@@ -2198,8 +2248,17 @@ const SHOT=(function(){
       setTimeout(()=>URL.revokeObjectURL(url),60000);toast("Screenshot save: "+name,3500);
     }catch(e){toast("Screenshot nahi ban paya: "+(e&&e.message||e),4000);}
   }
+  /* Sale Order screenshot ke liye helpers (SO se call hote hain) */
+  async function shareBlob(blob,name,title){
+    const file=new File([blob],name,{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:title});toast("Screenshot share ho gaya");return;}catch(e){if(e&&e.name==="AbortError"){toast("Share cancel hua");return;}}
+    }
+    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);toast("Screenshot save: "+name,3500);
+  }
   G("shotFab").addEventListener("click",e=>{e.stopPropagation();if(!G("fabItems").hidden)G("fabMain").click();setTimeout(shoot,120);});
-  return {shoot:shoot,render:render};
+  return {shoot:shoot,render:render,css:css,stamp:stamp,toast:toast,shareBlob:shareBlob};
 })();
 /* ---- PDF (vector: zoom karne par bhi clear) ---- */
 const PDFX=(function(){
