@@ -145,6 +145,8 @@ h2{font-size:14px;color:var(--mut);margin:12px 4px 8px;font-weight:600;display:f
   .si b{color:var(--blue-dark);white-space:nowrap}
   .si span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
   .si i{font-style:normal;color:var(--muted);font-size:12px;white-space:nowrap}
+  .si.ast{align-items:flex-start}
+  .si.ast span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3;font-weight:600}
   .pickname{font-size:17px;font-weight:600;background:var(--blue-soft);color:var(--blue-dark)}
   .btnrow{flex-wrap:nowrap;gap:4px}
   .btnrow button{flex:1 1 auto;min-width:0;padding:9px 3px;font-size:11.5px;white-space:nowrap}
@@ -201,13 +203,17 @@ h2{font-size:14px;color:var(--mut);margin:12px 4px 8px;font-weight:600;display:f
     .prt{display:inline !important}
     .panel{border:0;padding:0;margin:0}
     .printhead{display:block;margin-bottom:10px}
-    .ph-company{text-align:center;font-size:26px;font-weight:800;line-height:1.2}
-    .ph-addr{text-align:center;font-size:12px;line-height:1.35;white-space:pre-line;margin-top:2px}
+    .ph-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .ph-co{flex:1;min-width:0;text-align:left}
+    .ph-company{text-align:left;font-size:26px;font-weight:800;line-height:1.2}
+    .ph-addr{text-align:left;font-size:12px;line-height:1.35;white-space:pre-line;margin-top:2px}
+    .ph-logo{flex:none;max-height:80px;max-width:36%;object-fit:contain}
     .ph-line{border-top:2px solid #000;margin:8px 0}
-    .ph-meta{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-    .ph-party{flex:1;min-width:0}
+    .ph-meta{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px;align-items:start}
+    .ph-party{min-width:0}
     .ph-party .pn{font-size:18px;font-weight:700}
     .ph-party .pa{font-size:13px;white-space:pre-line;margin-top:2px}
+    .ph-title{text-align:center;font-size:24px;font-weight:800;line-height:1.15;white-space:pre-line;align-self:center}
     .ph-right{text-align:right;font-size:14px;line-height:1.5;white-space:nowrap}
     th,td{font-size:15px;padding:5px 6px;border-color:#000}
     td.name{min-width:0}
@@ -227,7 +233,7 @@ h2{font-size:14px;color:var(--mut);margin:12px 4px 8px;font-weight:600;display:f
 @media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) #so{--blue:#3b5bdb;--blue-dark:#b6c4ff;--blue-soft:#222b45;--line:#2a3144;--ink:#e8ebf4;--muted:#98a1b8;--white:#1a1f2d;--red:#ff8a80;--green:#5fd68f}}
 :root[data-theme="dark"] #so{--blue:#3b5bdb;--blue-dark:#b6c4ff;--blue-soft:#222b45;--line:#2a3144;--ink:#e8ebf4;--muted:#98a1b8;--white:#1a1f2d;--red:#ff8a80;--green:#5fd68f}
 #so .panel{background:var(--white)}
-#so .sugg{position:static;margin:0 0 10px;max-height:44vh}
+#so .sugg{position:static;margin:0 0 10px;max-height:44vh;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .hcard{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:12px 16px 16px;margin:6px auto 30px;max-width:520px}
 .ht{margin:4px 0 6px;font-size:16px;color:var(--pri)}
 .hr{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:10px;margin:6px 0;font-weight:600}.hr b{font-size:17px}
@@ -380,7 +386,7 @@ h2{font-size:14px;color:var(--mut);margin:12px 4px 8px;font-weight:600;display:f
 #so .gsw .gsw-k{width:32px;height:32px;font-size:14px}
 #so .gsw.on .gsw-k{left:calc(100% - 34px)}
 .compbtn{flex:1 1 0;min-width:0;height:40px;background:var(--blue-soft);color:var(--blue-dark);border:1px solid var(--line);border-radius:12px;font-weight:800;font-size:13px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#compPanel[hidden],#addrPanel[hidden]{display:none}
+#compPanel[hidden],#addrPanel[hidden],#titlePanel[hidden],#logoInfo[hidden]{display:none!important}
 .a5menu{margin:8px 0;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--white);display:flex;flex-direction:column;gap:6px}
 .a5menu[hidden]{display:none}
 #so .a5menu button{width:100%;text-align:left;background:var(--blue-soft);color:var(--blue-dark);border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:15px;font-weight:800}
@@ -671,6 +677,14 @@ var sel=null,gst=18,cur=[],mode="pvc",fitCat=null;
 var CP=[[15,"½","SDR-11",3,"M511110301",354],[20,"¾","SDR-11",3,"M511110302",474],[25,"1","SDR-11",3,"M511110303",732],[32,"1¼","SDR-11",3,"M511110304",1251],[40,"1½","SDR-11",3,"M511110305",1716],[50,"2","SDR-11",3,"M511110306",2979],
 [15,"½","SDR-11",5,"M511110501",590],[20,"¾","SDR-11",5,"M511110502",790],[25,"1","SDR-11",5,"M511110503",1220],[32,"1¼","SDR-11",5,"M511110504",2085],[40,"1½","SDR-11",5,"M511110505",2860],[50,"2","SDR-11",5,"M511110506",4965],
 [65,"2½","SCH 80",3,"M511800307",6999],[80,"3","SCH 80",3,"M511800308",9405],[100,"4","SCH 80",3,"M511800309",13980],[150,"6","SCH 80",3,"M511800310",29250],[200,"8","SCH 80",3,"M511800311",46365],
+/* CPVC pipes - price list 01.11.26 page 3: SDR-13.5, SCH 80 (5 MTR), SCH 40, CTS SDR 09 */
+[15,"½","SDR-13.5",3,"M511130301",309],[20,"¾","SDR-13.5",3,"M511130302",444],[25,"1","SDR-13.5",3,"M511130303",648],[32,"1¼","SDR-13.5",3,"M511130304",1068],[40,"1½","SDR-13.5",3,"M511130305",1476],[50,"2","SDR-13.5",3,"M511130306",2508],
+[15,"½","SDR-13.5",5,"M511130501",515],[20,"¾","SDR-13.5",5,"M511130502",740],[25,"1","SDR-13.5",5,"M511130503",1080],[32,"1¼","SDR-13.5",5,"M511130504",1780],[40,"1½","SDR-13.5",5,"M511130505",2460],[50,"2","SDR-13.5",5,"M511130506",4180],
+[65,"2½","SCH 80",5,"M511800507",11665],[80,"3","SCH 80",5,"M511800508",15675],[100,"4","SCH 80",5,"M511800509",23300],[150,"6","SCH 80",5,"M511800510",48750],[200,"8","SCH 80",5,"M511800511",77275],
+[65,"2½","SCH 40",3,"M511400307",5118],[80,"3","SCH 40",3,"M511400308",6924],[100,"4","SCH 40",3,"M511400309",10044],[150,"6","SCH 40",3,"M511400310",18996],
+[65,"2½","SCH 40",5,"M511400507",8530],[80,"3","SCH 40",5,"M511400508",11540],[100,"4","SCH 40",5,"M511400509",16740],[150,"6","SCH 40",5,"M511400510",31660],
+[20,"¾","CTS SDR 09",3,"M511090302",609],[25,"1","CTS SDR 09",3,"M511090303",1014],
+[20,"¾","CTS SDR 09",5,"M511090502",1015],[25,"1","CTS SDR 09",5,"M511090503",1690],
 /* ASTRAL UPVC PIPE SCH-40, 6 MTR (marker U) */
 [15,"½","SCH 40",6,"M051400601",486,"U"],[20,"¾","SCH 40",6,"M051400602",618,"U"],[25,"1","SCH 40",6,"M051400603",924,"U"],[32,"1¼","SCH 40",6,"M051400604",1302,"U"],[40,"1½","SCH 40",6,"M051400605",1536,"U"],[50,"2","SCH 40",6,"M051400606",2052,"U"],[65,"2½","SCH 40",6,"M051400607",3312,"U"],[80,"3","SCH 40",6,"M051400608",4476,"U"],[100,"4","SCH 40",6,"M051400609",6312,"U"],[150,"6","SCH 40",6,"M051400610",11502,"U"],[200,"8","SCH 40",6,"M051400611",18078,"U"],[250,"10","SCH 40",6,"M051400612",23832,"U"],[300,"12","SCH 40",6,"M051400613",32424,"U"],
 [15,"½","SCH 80",6,"M051800601",612,"U"],[20,"¾","SCH 80",6,"M051800602",828,"U"],[25,"1","SCH 80",6,"M051800603",1206,"U"],[32,"1¼","SCH 80",6,"M051800604",1662,"U"],[40,"1½","SCH 80",6,"M051800605",2028,"U"],[50,"2","SCH 80",6,"M051800606",2790,"U"],[65,"2½","SCH 80",6,"M051800607",4320,"U"],[80,"3","SCH 80",6,"M051800608",5760,"U"],[100,"4","SCH 80",6,"M051800609",8388,"U"],[150,"6","SCH 80",6,"M051800610",16758,"U"],[200,"8","SCH 80",6,"M051800611",25182,"U"],[250,"10","SCH 80",6,"M051800612",37608,"U"],[300,"12","SCH 80",6,"M051800613",54312,"U"]];
@@ -719,7 +733,7 @@ function bidx(){if(CI)return;CI={};CP.forEach(function(c,i){(CI[c[4]]=CI[c[4]]||
 function bcs(raw,only){
   var q=raw.trim().toUpperCase().replace(/\s+/g,"");if(q.length&lt;2||!/^[A-Z][A-Z0-9.]*$/.test(q))return null;
   bidx();var ex=[],pf=[];
-  Object.keys(BAL).forEach(function(k){var b=BAL[k][0];if(b===q)ex.push(k);else if(b.indexOf(q)===0)pf.push(k)});
+  Object.keys(BAL).forEach(function(k){var b=BAL[k][0];if(b===q)ex.push(k);else if(b.indexOf(q)===0||b.indexOf("A"+q)===0)pf.push(k)});
   var ks=ex.length?ex:only?[]:pf.sort(function(a,b){return BAL[a][0]&lt;BAL[b][0]?-1:1});
   var o=[];ks.forEach(function(k){(CI[k]||[]).forEach(function(x){o.push(x)})});
   return o.length?o.slice(0,250):null;
@@ -746,7 +760,7 @@ function shortcut(raw){
 }
 function tg(x){return mode==="all"||scActive?"["+rn(x)+"] ":""}
 function inMode(c){var t=c[6]==="F"?"fit":c[6]==="G"?"ufit":c[6]==="P"?"pfit":c[6]==="S"?"swr":c[6]==="Q"?"swrp":c[6]==="U"?"sch40":"cpvc";return t===mode}
-function cpKey(c){return (c[2]==="SDR-11"?"11":c[2]==="SCH 80"?"80":"U")+c[3]}
+function cpKey(c){return (c[2]==="SDR-11"?"11":c[2]==="SDR-13.5"?"135":c[2]==="CTS SDR 09"?"09":c[2]==="SCH 80"?"80":c[6]==="U"?"U":"40")+c[3]}
 function findCP(raw){
   var cq=raw.toUpperCase().replace(/[\s\-]/g,""),o=[];
   if(!cq){CP.forEach(function(c,i){if(inMode(c))o.push({cp:1,i:i})});return o}
@@ -841,9 +855,15 @@ function pickCP(x,silent){
   calc();
 }
 
+function bcsA(raw){
+  var q=raw.trim().toUpperCase().replace(/\s+/g,"");if(q.length&lt;2||!/^[A-Z][A-Z0-9.]*$/.test(q))return null;
+  bidx();var o=[];Object.keys(BAL).forEach(function(k){if(BAL[k][0]==="A"+q)(CI[k]||[]).forEach(function(x){o.push(x)})});
+  return o.length?o:null;
+}
+function mergeR(a,b){var o=[],seen={};(a||[]).concat(b||[]).forEach(function(x){var k=x.cp?"c"+x.i:"p"+x.r+"_"+x.c;if(!seen[k]){seen[k]=1;o.push(x)}});return o.slice(0,250)}
 function find(raw){
   scActive=false;var sc=bcs(raw,true);if(sc){scActive=true;return sc}
-  sc=shortcut(raw);if(sc){scActive=true;return sc}
+  var ba=bcsA(raw);sc=shortcut(raw);if(ba||sc){scActive=true;return mergeR(ba,sc)}
   sc=bcs(raw,false);if(sc){scActive=true;return sc}
   var r0=find0(raw);
   if(r0.length||((mode==="fit"||mode==="ufit"||mode==="pfit"||mode==="swr")&amp;&amp;fitCat))return r0;
@@ -967,13 +987,13 @@ $("cp").onclick=function(){
 };
 $("g0").onclick=function(){setG(0)};$("g18").onclick=function(){setG(18)};
 try{var sv=JSON.parse(localStorage.getItem("astSelfit")||"null");if(sv){$("d2").value=sv.d2;$("d3").value=sv.d3;gst=sv.g===0?0:18}}catch(e){}
-setG(gst);renderRes();
+setG(gst);setMode("all");renderRes();
 &lt;/script>
 &lt;/body>
 &lt;/html>
 </textarea>
 <div class="stick">
-<div class="top"><div class="sb"><div class="sbi"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search product / code / group…" autocomplete="off"></div></div><button class="gear red" id="gear" title="Data update"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><i class="gd"></i></button></div>
+<div class="top"><div class="sb"><div class="sbi"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search product / code / group…" autocomplete="off"></div></div><button class="gear red" id="gear" title="Data update"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><i class="gd"></i></button><button class="gear red" id="astSw" type="button" title="Astral search OFF" aria-label="Astral search on/off" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 4.5 L20.5 19 H3.5 Z" stroke-linejoin="round"/></svg><i class="gd"></i></button></div>
 <div id="hd"></div>
 </div>
 <div id="fab" class="noprint fabwrap" data-tab="all"><div id="copyMsg" class="cmsg"></div><div id="copyMenu" class="cmenu" hidden><button type="button" data-m="code">Copy Code · Qty</button><button type="button" data-m="name">Copy Product · Qty</button><button type="button" data-m="sheet">Copy Excel Sheet</button></div><div id="fabItems" class="fabitems" hidden><div class="fabrow all-only"><span class="fablab">Screenshot</span><button id="shotFab" class="copyfab shotfab" type="button" aria-label="Screenshot" title="Screenshot">📸</button></div><div class="fabrow all-only"><span class="fablab">PDF</span><button id="pdfFab" class="copyfab pdffab" type="button" aria-label="PDF" title="PDF">📄</button></div><div class="fabrow"><span class="fablab">Calculator</span><button id="calcFab" class="copyfab calfab" type="button" aria-label="Calculator" title="Calculator">🧮</button></div><div class="fabrow so-only"><span class="fablab">Database</span><button id="dbBtn" class="copyfab dbfab" type="button" aria-label="Database" title="Database">🗄️</button></div><div class="fabrow so-only"><span class="fablab">Copy</span><button id="copyBtn" class="copyfab" type="button" aria-label="Copy" title="Copy">📋</button></div></div><button id="fabMain" class="fabmain" type="button" aria-label="Menu" title="Menu">＋</button></div>
@@ -992,7 +1012,6 @@ setG(gst);renderRes();
 <main id="out"></main>
 <div class="wrap" id="so" style="display:none">
 <div class="panel noprint addpanel">
-  <div style="display:flex;justify-content:flex-end;margin-bottom:6px"><button type="button" id="astAdv" style="font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid var(--ln);background:var(--card);color:var(--pri)">🔷 Astral search: OFF</button></div>
   <div class="sugg" id="sugg"></div>
   <div class="fx"><div style="flex:1 1 100%;min-width:0"><label for="pickName">Product name</label><input id="pickName" class="pickname" type="text" autocomplete="off" placeholder="Product name" style="width:100%"></div></div>
   <div class="fx pickrow" style="flex-wrap:nowrap;gap:8px;align-items:stretch;margin-top:10px"><button id="addBtn" class="addb">Add</button><div class="pkb"><div class="pki"><small>Packing</small><b id="pack">-</b></div></div><div class="pkb"><div class="pki"><small>Qty</small><input id="qty" type="number" inputmode="decimal" value="1" min="0" step="any"></div></div><div class="pkb stk" id="stkBar"><div class="pki"><small>Stock</small><b id="stkVal">-</b></div></div></div>
@@ -1037,12 +1056,24 @@ setG(gst);renderRes();
         <button type="button" id="gst18" class="on">GST 18%</button>
         <button type="button" id="gst0">GST 0%</button>
       </div>
-      <button type="button" id="compBtn" class="compbtn">🏢 Company name / address ▾</button>
+      <button type="button" id="compBtn" class="compbtn">🏢 Company ▾</button>
+      <button type="button" id="titleBtn" class="compbtn">📝 Title ▾</button>
+    </div>
+    <div id="titlePanel" class="fx" hidden>
+      <div style="flex:1 1 100%">
+        <label for="ptitle">A4 print me beech me bada title (2 line). Sale Order / Estimate / jo chaho likho. Khali chhodoge to print me nahi aayega</label>
+        <textarea id="ptitle" rows="2" placeholder="Jaise: Sale Order" style="width:100%"></textarea>
+      </div>
     </div>
     <div id="compPanel" class="fx" hidden>
       <div style="flex:1 1 220px">
         <label for="company">Meri company ka naam (sabse upar, bada)</label>
-        <input id="company" type="text" placeholder="Company name" style="width:100%">
+        <div style="display:flex;gap:6px;align-items:stretch">
+          <input id="company" type="text" placeholder="Company name" style="flex:1 1 0;min-width:0">
+          <button type="button" id="logoBtn" class="compbtn" style="flex:none;padding:0 10px;font-size:13px;min-height:0">🖼 Logo</button>
+          <input type="file" id="logoFile" accept="image/*" hidden>
+        </div>
+        <div id="logoInfo" hidden style="display:flex;align-items:center;gap:8px;margin-top:6px"><img id="logoPrev" alt="" style="height:34px;max-width:90px;object-fit:contain;border:1px solid var(--ln);border-radius:6px;background:#fff"><span style="font-size:12px;opacity:.8">A4 print me right side me aayega</span><button type="button" id="logoDel" class="compbtn" style="flex:none;padding:2px 8px;font-size:12px;min-height:0">✕ Hatao</button></div>
       </div>
       <div style="flex:1 1 260px">
         <label for="compAddr">Company address (2 line)</label>
@@ -1633,15 +1664,19 @@ function renderPrintParts(){
   const partyAddr = $("partyAddr").value.trim();
   const est = $("estNo").value.trim();
   const dt = fmtDate($("estDate").value);
+  const ptitle = $("ptitle").value.trim().split("\n").slice(0, 2).join("\n");
   $("printHead").innerHTML =
-    (company ? `<div class="ph-company">${esc(company)}</div>` : "") +
-    (compAddr ? `<div class="ph-addr">${esc(compAddr)}</div>` : "") +
-    (company || compAddr ? `<div class="ph-line"></div>` : "") +
+    (company || compAddr || coLogo ? `<div class="ph-top"><div class="ph-co">` +
+       (company ? `<div class="ph-company">${esc(company)}</div>` : "") +
+       (compAddr ? `<div class="ph-addr">${esc(compAddr)}</div>` : "") +
+     `</div>` + (coLogo ? `<img class="ph-logo" src="${coLogo}" alt="">` : "") + `</div>` : "") +
+    (company || compAddr || coLogo ? `<div class="ph-line"></div>` : "") +
     `<div class="ph-meta">
        <div class="ph-party">
          ${party ? `<div class="pn">${esc(party)}</div>` : ""}
          ${partyAddr ? `<div class="pa">${esc(partyAddr)}</div>` : ""}
        </div>
+       <div class="ph-title">${esc(ptitle)}</div>
        <div class="ph-right">
          ${dt ? `<div>Date: <b>${esc(dt)}</b></div>` : ""}
          ${est ? `<div>Estimate No: <b>${esc(est)}</b></div>` : ""}
@@ -1712,29 +1747,36 @@ function findSugg(q){
   const base = ex.concat(st, ct, nm).slice(0, 8);
   const a = astSugg(q);
   if (a.length){ const have = new Set(base.map(p => norm(p.code))); a.forEach(p => { if (!have.has(norm(p.code))) base.push(p); }); }
-  return base.slice(0, window.AST_ADV ? 30 : 9);
+  return base.slice(0, window.AST_ADV ? 70 : 9);
 }
 /* Astral: All Data me na ho to bhi Sale Order me aa sake.
-   OFF: sirf poora Astral code likho to aayega. ON: naam / size se bhi search. */
+   OFF (laal): Astral data nahi aayega. ON (hara): Astral code / Balaji code / naam / size se search. */
 function astSugg(q){
+  if (!window.AST_ADV) return [];            /* OFF (laal) = Astral ka data bilkul nahi */
   const cat = window.astCat && window.astCat();
   if (!cat) return [];
   const n = norm(q); if (!n) return [];
-  if (!window.AST_ADV) return cat.filter(p => norm(p.code) === n);
+  const out = (window.astFind && window.astFind(q)) || [];   /* Astral tab wala hi search (C100E, U25, S75E ...) */
+  const have = new Set(out.map(p => p.code));
   const tk = String(q).toLowerCase().replace(/["°]/g, " ").split(/\s+/).filter(Boolean);
-  const out = [];
+  const ex = [];
   cat.forEach(p => {
-    const h = (p.code + " " + p.name).toLowerCase().replace(/["°]/g, " ");
-    if (tk.every(t => h.indexOf(t) >= 0)) out.push(p);
+    if (have.has(p.code)) return;
+    const h = (p.code + " " + p.bal + " " + p.bn + " " + p.name + " " + (p.syn || "")).toLowerCase().replace(/["°]/g, " ");
+    if (tk.every(t => h.indexOf(t) >= 0)) ex.push(p);
   });
-  out.sort((x, y) => (norm(x.code) === n ? -1 : 0) - (norm(y.code) === n ? -1 : 0));
-  return out.slice(0, 22);
+  const rk = p => { const c = norm(p.code), b = norm(p.bal);
+    return (c === n || b === n || b === "a" + n) ? 0 : (b && (b.startsWith(n) || b.startsWith("a" + n))) ? 1 : 2; };
+  ex.sort((x, y) => rk(x) - rk(y));
+  return out.concat(ex).slice(0, 60);
 }
 function renderSugg(){
   const box = $("sugg");
   if (!sugg.length){ box.style.display = "none"; box.innerHTML = ""; return; }
   box.innerHTML = sugg.map((p, k) =>
-    `<div class="si${k === sel ? " on" : ""}" data-k="${k}"><b>${esc(p.code)}</b><span>${esc(p.name)}${p.group ? " · " + esc(p.group) : ""}</span><i>${fmt(p.list)}</i></div>`
+    p.ast
+      ? `<div class="si ast${k === sel ? " on" : ""}" data-k="${k}"><span>${esc(p.name)}</span><i>${fmt(p.list)}</i></div>`
+      : `<div class="si${k === sel ? " on" : ""}" data-k="${k}"><b>${esc(p.code)}</b><span>${esc(p.name)}${p.group ? " · " + esc(p.group) : ""}</span><i>${fmt(p.list)}</i></div>`
   ).join("");
   box.style.display = "block";
 }
@@ -1805,7 +1847,7 @@ function addCode(){
 }
 
 /* ---- save / restore ---- */
-const FIELDS = ["company", "compAddr", "party", "partyAddr", "estNo", "terms"];
+const FIELDS = ["company", "compAddr", "party", "partyAddr", "estNo", "terms", "ptitle"];
 function save(){
   try{
     const o = { rows, gst, ad, cd, ex, netRate: $("netRate").value };
@@ -1853,15 +1895,21 @@ CODE.addEventListener("keydown", e => { if (!active) return;
   else if (e.key === "ArrowUp" && sugg.length){ e.preventDefault(); sel = (sel - 1 + sugg.length) % sugg.length; renderSugg(); }
   else if (e.key === "Escape"){ hideSugg(); }
 });
-CODE.addEventListener("blur", () => setTimeout(hideSugg, 200));
+CODE.addEventListener("blur", () => setTimeout(() => { if (sugTouch) return; hideSugg(); }, 200));
 CODE.addEventListener("focus", () => { if (active && !picked) onCodeInput(); });
 $("pickName").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); $("qty").focus(); $("qty").select(); } });
 $("qty").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); addCode(); } });
 $("qty").addEventListener("focus", e => e.target.select());
-$("sugg").addEventListener("pointerdown", e => {
+/* List ko upar-niche scroll kar sako: select sirf tap (click) par hoga, scroll par nahi */
+let sugTouch = false, sugTimer = 0;
+const sugHold = () => { sugTouch = true; clearTimeout(sugTimer); sugTimer = setTimeout(() => { sugTouch = false; }, 600); };
+$("sugg").addEventListener("pointerdown", sugHold);
+$("sugg").addEventListener("pointermove", sugHold);
+$("sugg").addEventListener("scroll", sugHold);
+$("sugg").addEventListener("mousedown", e => { if (e.target.closest(".si")) e.preventDefault(); });
+$("sugg").addEventListener("click", e => {
   const it = e.target.closest(".si");
   if (!it) return;
-  e.preventDefault();
   pick(sugg[+it.dataset.k]);
 });
 $("rows").addEventListener("input", e => {
@@ -1883,7 +1931,32 @@ $("rows").addEventListener("click", e => {
 });
 $("gstSw").addEventListener("click", () => setGst(gst === 18 ? 0 : 18));
 $("addrBtn").addEventListener("click", () => { const p = $("addrPanel"); p.hidden = !p.hidden; $("addrBtn").textContent = "📍 Customer address " + (p.hidden ? "▾" : "▴"); });
-$("compBtn").addEventListener("click", () => { const p = $("compPanel"); p.hidden = !p.hidden; $("compBtn").textContent = "🏢 Company name / address " + (p.hidden ? "▾" : "▴"); });
+var coLogo = "";
+try { coLogo = localStorage.getItem("coLogo") || ""; } catch(e){}
+function logoUI(){ const has = !!coLogo; $("logoInfo").hidden = !has; if (has) $("logoPrev").src = coLogo; $("logoBtn").textContent = has ? "🖼 Badlo" : "🖼 Logo"; }
+$("logoBtn").addEventListener("click", () => $("logoFile").click());
+$("logoFile").addEventListener("change", () => {
+  const f = $("logoFile").files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const m = 420, k = Math.min(1, m / Math.max(im.width, im.height));
+      const cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(im.width * k)); cv.height = Math.max(1, Math.round(im.height * k));
+      cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+      coLogo = cv.toDataURL("image/png");
+      try { localStorage.setItem("coLogo", coLogo); } catch(e){ alert("Logo save nahi hua (jagah kam hai), lekin is baar print me aayega."); }
+      logoUI(); renderPrintParts();
+    };
+    im.onerror = () => alert("Ye image khul nahi payi. PNG ya JPG chuno.");
+    im.src = rd.result;
+  };
+  rd.readAsDataURL(f); $("logoFile").value = "";
+});
+$("logoDel").addEventListener("click", () => { coLogo = ""; try { localStorage.removeItem("coLogo"); } catch(e){} logoUI(); renderPrintParts(); });
+logoUI();
+$("compBtn").addEventListener("click", () => { const p = $("compPanel"); p.hidden = !p.hidden; $("compBtn").textContent = "🏢 Company " + (p.hidden ? "▾" : "▴"); });
+$("titleBtn").addEventListener("click", () => { const p = $("titlePanel"); p.hidden = !p.hidden; $("titleBtn").textContent = "📝 Title " + (p.hidden ? "▾" : "▴"); if (!p.hidden) $("ptitle").focus(); });
 $("gst18").addEventListener("click", () => setGst(18));
 $("gst0").addEventListener("click", () => setGst(0));
 $("adPct").addEventListener("input", () => { ad = $("adPct").value; updateTotals(); save(); });
@@ -1896,7 +1969,7 @@ async function saveOrder(){
   if (!est){ saveMsg("Save karne ke liye pehle Estimate no daalo.", "err"); $("estNo").focus(); return; }
   const party = $("party").value.trim();
   const name = ("Sale_Order_" + est + (party ? "_" + party : "")).replace(/[\\\/:*?"<>|]+/g, "-").replace(/\s+/g, "_") + ".json";
-  const data = { v: 1, rows, gst, ad, cd, ex, party: $("party").value, partyAddr: $("partyAddr").value, estNo: $("estNo").value, estDate: $("estDate").value, terms: $("terms").value };
+  const data = { v: 1, rows, gst, ad, cd, ex, party: $("party").value, partyAddr: $("partyAddr").value, estNo: $("estNo").value, estDate: $("estDate").value, terms: $("terms").value, ptitle: $("ptitle").value };
   const blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
   if (window.showSaveFilePicker){
     try{
@@ -1924,6 +1997,7 @@ function openOrder(file){
       $("partyAddr").value = d.partyAddr || "";
       $("estNo").value = d.estNo || "";
       $("terms").value = d.terms || "";
+      if (d.ptitle !== undefined) $("ptitle").value = d.ptitle;
       if (d.estDate) $("estDate").value = d.estDate;
       ad = d.ad || ""; $("adPct").value = ad;
       cd = d.cd || ""; $("cdPct").value = cd;
@@ -1973,6 +2047,7 @@ $("clearBtn").addEventListener("click", () => {
     $("party").value = "";
     $("partyAddr").value = "";
     $("terms").value = ""; tcMark();
+    $("ptitle").value = "";
     setEdit(null); ensureFreeNo();
     render();
   }
@@ -2050,12 +2125,13 @@ function ensureFreeNo(deletedNo){
 function dbStore(){ try { localStorage.setItem(DBK, JSON.stringify(db)); return true; } catch (e) { dbMsg("Phone ki storage full hai, pehle Back-up le lo.", "err"); return false; } }
 function dbMsg(t, cls){ const el = $("dbInfo"); el.textContent = t; el.className = "dbinfo " + (cls || ""); saveMsg(t, cls); }
 function collectOrder(){
-  return { v: 1, rows, gst, ad, cd, ex, party: $("party").value, partyAddr: $("partyAddr").value, estNo: $("estNo").value, estDate: $("estDate").value, terms: $("terms").value, netRate: $("netRate").value };
+  return { v: 1, rows, gst, ad, cd, ex, party: $("party").value, partyAddr: $("partyAddr").value, estNo: $("estNo").value, estDate: $("estDate").value, terms: $("terms").value, ptitle: $("ptitle").value, netRate: $("netRate").value };
 }
 function applyOrder(d){
   rows = (d.rows || []).map(r => Object.assign({ qty: "1" }, r));
   $("party").value = d.party || ""; $("partyAddr").value = d.partyAddr || "";
   $("estNo").value = d.estNo || ""; $("terms").value = d.terms || "";
+  if (d.ptitle !== undefined) $("ptitle").value = d.ptitle;
   if (d.estDate) $("estDate").value = d.estDate;
   ad = d.ad || ""; $("adPct").value = ad; cd = d.cd || ""; $("cdPct").value = cd; ex = d.ex || ""; $("exIn").value = ex;
   if (d.netRate){ $("netRate").value = d.netRate; syncTsw(); }
@@ -2247,7 +2323,7 @@ return { sync: function(l){ syncProducts(l); if (active && !picked) onCodeInput(
 var TAB="all";
 function setTab(t){
   TAB=t;$("tAll").className="tab"+(t==="all"?" on":"");$("tSo").className="tab"+(t==="so"?" on":"");$("tHc").className="tab"+(t==="hc"?" on":"");$("tAs").className="tab"+(t==="as"?" on":"");astShow(t==="as");$("hc").style.display=(t==="hc"?"block":"none");$("fab").style.display=(t==="hc"||t==="as"?"none":"");$("fab").setAttribute("data-tab",t);$("q").disabled=(t==="hc"||t==="as");
-  $("out").style.display=$("hd").style.display=(t==="all"?"":"none");
+  $("out").style.display=$("hd").style.display=(t==="all"?"":"none");$("gear").style.display=(t==="so"?"none":"");$("astSw").style.display=(t==="so"?"":"none");
   $("so").style.display=(t==="so"?"block":"none");
   $("q").placeholder=t==="so"?"Product code / naam likho (order me add karo)…":t==="hc"?"Calculator":"Search product / code / group…";
   SO.setActive(t==="so");if(t==="so")astEnsure();if(t==="all")render();window.scrollTo(0,0)}
@@ -2266,21 +2342,36 @@ function astCat(){
   var o=[],strip=function(h){return String(h).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim()};
   for(var r=0;r<w.MM.length;r++)for(var c=0;c<7;c++){
     var p=w.P[r][c];if(typeof p!=="number")continue;
-    var d=w.disc(r,c);
-    o.push({code:w.code(r,c),name:"ASTRAL PVC AQUASAFE PIPE "+w.MM[r]+" mm ("+w.INCH[r]+'") '+w.KG[c]+(c===6?"":" kgf"),list:p,disc:d===null?w.DEF:d,group:"ASTRAL",unit:"",packing:""});
+    var d=w.disc(r,c),k=w.code(r,c),b=w.BAL&&w.BAL[k];
+    o.push({code:k,bal:b?b[0]:"",bn:(w.BALN&&w.BALN[k])||"",name:w.MM[r]+'mm ('+w.INCH[r]+'") PVC PIPE '+w.KG[c]+(c===6?"":" kgf")+" ASTRAL",list:p,disc:b?b[1]:(d===null?w.DEF:d),group:"ASTRAL PVC"+(b?" · "+b[0]:""),unit:"",packing:"",syn:"pipe aquasafe",ast:true});
   }
   w.CP.forEach(function(c,i){
     var l=Number(c[5]);if(!isFinite(l)||!c[4])return;
     var d=w.isFit(c)?0:(w.CPD[w.cpKey(c)]||{})[c[0]];
     if(d===undefined)d=c[6]==="U"?38.5:w.CPDEF;
-    o.push({code:String(c[4]),name:"ASTRAL "+w.rname({cp:1,i:i})+" "+strip(w.lb(c)),list:l,disc:d,group:"ASTRAL",unit:"",packing:""});
+    var bb=w.BAL&&w.BAL[c[4]];if(bb)d=bb[1];
+    var mk=c[6]||"",T={"":["CPVC","PRO"],F:["CPVC","PRO"],U:["UPVC","AQUARIUS"],G:["UPVC","AQUARIUS"],P:["PVC","AQUASAFE"],S:["SWR","DRAIN MASTER"],Q:["SWR","DRAIN MASTER"]}[mk]||["",""];
+    var pipe=(mk===""||mk==="U"||mk==="Q"),item=String(w.dn(c[2]))+(mk===""||mk==="U"?" "+c[3]+" MTR":"");
+    var sz=String(c[0]).replace(/\s*x\s*/gi," x ")+"mm"+(c[1]?' ('+c[1]+'")':"");
+    var tw=T[0]&&item.toUpperCase().indexOf(T[0])<0?(pipe&&item.toUpperCase().indexOf("PIPE")<0?T[0]+" PIPE":T[0]):"";
+    var U2=(w.dn(c[2])+" "+c[2]).toUpperCase(),syn=(/FEMALE ADAPT|FAPT|\bFTA\b/.test(U2)?" fta":"")+(/\bMALE ADAPT|MAPT|\bMTA\b/.test(U2)?" mta":"")+(/ELBOW 45/.test(U2)?" shoe":"")+" "+T[1].toLowerCase();
+    o.push({code:String(c[4]),bal:bb?bb[0]:"",bn:(w.BALN&&w.BALN[c[4]])||"",name:[sz,tw,item,"ASTRAL"].concat(pipe?[]:[String(c[4])]).filter(Boolean).join(" "),list:l,disc:d,group:"ASTRAL "+T[0]+(bb?" · "+bb[0]:""),unit:"",packing:"",syn:syn,ast:true});
   });
   AST_CAT=o;return o;
 }
-$("astAdv").onclick=function(){
+var AST_IDX=null;
+function astFind(q){
+  var cat=astCat();if(!cat)return null;
+  if(!AST_IDX||AST_IDX.cat!==cat){AST_IDX={cat:cat,map:{}};cat.forEach(function(p){AST_IDX.map[p.code]=p})}
+  var w=astEnsure().contentWindow,om=w.mode,osc=w.scActive,r=null;
+  try{w.mode="all";r=w.find(q)}catch(e){r=null}
+  try{w.mode=om;w.scActive=osc}catch(e){}
+  var out=[];(r||[]).forEach(function(x){var k=String(x.cp?w.CP[x.i][4]:w.code(x.r,x.c)),p=AST_IDX.map[k];if(p)out.push(p)});
+  return out;
+}
+$("astSw").onclick=function(){
   AST_ADV=!AST_ADV;astEnsure();
-  var b=$("astAdv");b.textContent="🔷 Astral search: "+(AST_ADV?"ON":"OFF");
-  b.style.background=AST_ADV?"var(--pri)":"var(--card)";b.style.color=AST_ADV?"var(--bg)":"var(--pri)";
+  var b=$("astSw");b.className="gear "+(AST_ADV?"green":"red");b.title="Astral search "+(AST_ADV?"ON":"OFF");
   SO.input();
 };
 function astShow(on){
@@ -3065,6 +3156,183 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
   });
   G("l12v").addEventListener("input",function(){run(false)});
 })();
+/* ---- 13) CPVC Comparison (Ashirvad vs Astral) ---- */
+(function(){
+  const root=document.getElementById("kc"),G=id=>document.getElementById(id);
+  if(!root)return;
+  const KEY="k13_v3";
+  const IC_OPEN="▸",IC_CLOSE="▾",IC_SAVE="💾";
+  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const f2=x=>isFinite(x)?Number(x).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}):"-";
+  const num=x=>{const n=parseFloat(String(x).replace(",","."));return isNaN(n)?0:n;};
+  const mk=(n,am,ad,bm,bd)=>({n:n,am:String(am),ad:String(ad),bm:String(bm),bd:String(bd),o:false});
+  const DEF=()=>({gst:18,hide:true,ac:false,aA:0,cA:0,aB:0,cB:0,items:[
+    mk('3/4" Cpvc pipe SDR 11 X 3 M',551,61,474,60),
+    mk('1" Cpvc pipe SDR 11 X3 M',853,61,732,60),
+    mk('3/4" Cpvc Elbow',34,54,28.5,50.5),
+    mk('3/4" Cpvc Shoe',50,54,41,50.5),
+    mk('3/4" Cpvc Tee',55,54,46,50.5),
+    mk('3/4" Cpvc Coupler',30,54,24.5,50.5),
+    mk('3/4" Cpvc Ball Valve',280,54,235,50.5),
+    mk('3/4" Cpvc MABT',42,54,34.5,50.5),
+    mk('3/4 x 1/2 Cpvc MABT',283,54,264,50.5),
+    mk('3/4 x 1/2 Cpvc Brass Elbow',139,54,129,50.5),
+    mk('3/4 x 1/2 Cpvc Brass Tee',154,54,124,50.5)]});
+  let S=DEF();
+  try{const sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&Array.isArray(sv.items)&&sv.items.length)S=Object.assign(DEF(),sv);}catch(e){}
+  const st=document.createElement("style");
+  st.textContent=
+    "#acc_k13 .k13bar{display:flex;gap:6px;align-items:center;margin:8px 0}"+
+    "#acc_k13 .k13bar .gt{flex:1;min-width:0;padding:9px 4px;font-size:13px}"+
+    "#acc_k13 .k13g4{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}"+
+    "#acc_k13 .k13g4 .gt{padding:9px 4px;font-size:13px;min-width:0}"+
+    "#acc_k13 .k13bn{grid-column:span 2;font-size:12px;font-weight:800;color:var(--pri);margin-top:4px}"+
+    "#acc_k13 .k13bn.r{margin-top:2px}"+
+    "#acc_k13 .k13b{border:1px solid var(--ln);border-radius:14px;margin:8px 0;background:var(--card);overflow:hidden}"+
+    "#acc_k13 .k13h{display:flex;align-items:center;gap:8px;padding:8px}"+
+    "#acc_k13 .k13tg{flex:none;width:26px;height:26px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--pri);font-size:13px;font-weight:800;padding:0;line-height:1}"+
+    "#acc_k13 .k13t{flex:1;min-width:0}"+
+    "#acc_k13 .k13nm{font-weight:800;font-size:14.5px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;word-break:break-word}"+"#acc_k13 .k13ic{flex:none;display:flex;flex-direction:column;gap:4px}"+""+
+    "#acc_k13 .k13s{display:flex;gap:8px;align-items:baseline;margin-top:3px;font-size:12px;color:var(--mut);font-weight:700;flex-wrap:wrap}"+
+    "#acc_k13 .k13s b{font-size:14px;color:var(--tx)}"+
+    "#acc_k13 .k13s b.w{color:#16a34a}#acc_k13 .k13s b.l{color:#dc2626}"+
+    "#acc_k13 .k13dw{flex:none;text-align:right;line-height:1.15;max-width:42%}"+"#acc_k13 .k13dk{font-weight:800;font-size:16px}"+"#acc_k13 .k13df{font-size:11px;font-weight:700}"+
+    "#acc_k13 .neg{color:#16a34a}#acc_k13 .pos{color:#dc2626}#acc_k13 .zr{color:var(--mut)}"+
+    "#acc_k13 .k13bd{display:none;padding:6px 8px 10px;border-top:1px solid var(--ln)}"+
+    "#acc_k13 .k13b.open .k13bd{display:block}"+
+    "#acc_k13 .k13cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}"+
+    "#acc_k13 .k13c{min-width:0}"+
+    "#acc_k13 .k13c small{display:block;font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;margin:4px 0 2px}"+
+    "#acc_k13 .k13c input{width:100%;padding:8px 6px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px;text-align:center;outline:none}"+
+    "#acc_k13 .k13c .st{display:flex;gap:3px}#acc_k13 .k13c .st input{flex:1;width:0}"+
+    "#acc_k13 .k13c .stp{width:30px;height:38px;font-size:18px;flex:none}"+
+    "#acc_k13 .k13c .nr{margin-top:6px;padding:6px;border-radius:10px;background:rgba(34,197,94,.14);text-align:center}"+
+    "#acc_k13 .k13c .nr b{font-size:19px;color:var(--ok)}"+
+    "#acc_k13 .k13foot{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin-top:8px;gap:8px}"+
+    "#acc_k13 .k13nmi{flex:1 1 100%;min-width:0;padding:7px 8px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);font-size:14px;font-weight:700}"+
+    "#acc_k13 .k13tbw{border:1px solid var(--pri);border-radius:14px;margin:8px 0;overflow:hidden;background:var(--card)}"+"#acc_k13 .k13tbh{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;color:var(--pri);font-size:14px;border-bottom:1px solid var(--ln)}"+"#acc_k13 .k13tbh button{border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:10px;padding:5px 12px;font-weight:800}"+"#acc_k13 .k13tbs{overflow-x:auto;max-height:60vh;overflow-y:auto}"+"#acc_k13 .k13tbs table{width:100%;border-collapse:collapse;font-size:13px}"+"#acc_k13 .k13tbs th{position:sticky;top:0;background:var(--bg);color:var(--pri);font-size:11px;text-transform:uppercase;padding:7px 5px;text-align:right}"+"#acc_k13 .k13tbs th:first-child,#acc_k13 .k13tbs td:first-child{text-align:left}"+"#acc_k13 .k13tbs td{padding:5px;border-top:1px solid var(--ln);text-align:right}"+"#acc_k13 .k13tbs td:first-child{font-weight:700;min-width:96px;line-height:1.2}"+"#acc_k13 .k13tbs td:last-child{font-weight:800;color:var(--ok);white-space:nowrap}"+"#acc_k13 .k13tbs input{width:66px;padding:7px 5px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);font-size:15px;text-align:right;outline:none}"+"#acc_k13 .k13x.arm{background:#d62828;color:#fff;border-color:#d62828}";
+  document.head.appendChild(st);
+  root.insertAdjacentHTML("beforeend",'<div class="hcard acc" id="acc_k13"><button class="acch" type="button"><span>13) CPVC Comparison</span><span class="sum" id="sum_k13"></span><span class="chev">›</span></button><div class="accb"><div id="k13c"></div></div></div>\n');
+  const box=G("acc_k13");
+  const eff=(i,b)=>b?(1-S.aB/100)*(1-S.cB/100):(1-S.aA/100)*(1-S.cA/100);
+  function netA(it){const m=num(it.am);return m>0?m*(1-num(it.ad)/100)*eff(it,0)*(1+S.gst/100):NaN;}
+  function netB(it){const m=num(it.bm);return m>0?m*(1-num(it.bd)/100)*eff(it,1)*(1+S.gst/100):NaN;}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+  const gb=(on,t)=>'gt '+(on?"g18":"g0r");
+  function render(){
+    let h='<div class="k13bar"><button type="button" class="gt '+(S.gst===18?"g18":"g0")+'" data-act="gst">GST '+(S.gst===18?18:0)+'</button><button type="button" class="gt gp'+(S.hide?"":" on")+'" data-act="hide">'+(S.hide?"List Unhide":"List Hide")+'</button></div>'+
+      '<div class="k13bar"><button type="button" class="gt gp'+(S.ac?" on":"")+'" data-act="ac">'+(S.ac?"AD/CD Hide":"AD/CD Unhide")+'</button><button type="button" class="gt gp" data-act="all">Open/Close</button></div>';
+    if(S.ac)h+='<div class="k13g4"><div class="k13bn">Ashirvad (sab items)</div><button type="button" class="gt" data-act="g" data-k="aA" id="k13aA"></button><button type="button" class="gt" data-act="g" data-k="cA" id="k13cA"></button>'+
+      '<div class="k13bn r">Astral (sab items)</div><button type="button" class="gt" data-act="g" data-k="aB" id="k13aB"></button><button type="button" class="gt" data-act="g" data-k="cB" id="k13cB"></button></div>';
+    if(!S.hide){
+      S.items.forEach((it,i)=>{
+        h+='<div class="k13b'+(it.o?" open":"")+'" id="k13b'+i+'"><div class="k13h"><div class="k13ic"><button type="button" class="k13tg" data-act="tg" data-i="'+i+'" id="k13tg'+i+'">'+(it.o?IC_CLOSE:IC_OPEN)+'</button></div>'+
+          '<div class="k13t"><div class="k13nm" id="k13nm'+i+'">'+esc(it.n)+'</div><div class="k13s"><span>Ashirvad <b id="k13sa'+i+'">-</b></span><span>Astral <b id="k13sb'+i+'">-</b></span></div></div><div class="k13dw"><div class="k13dk" id="k13dk'+i+'">-</div><div class="k13df" id="k13df'+i+'"></div></div></div>'+
+          '<div class="k13bd"><div class="k13cols">'+
+          '<div class="k13c"><small>Ashirvad MRP</small><input data-f="am" data-i="'+i+'" inputmode="decimal" value="'+esc(it.am)+'"><small>MOP %</small><span class="st"><button type="button" class="stp" data-act="step" data-f="ad" data-s="-0.5" data-i="'+i+'">−</button><input data-f="ad" data-i="'+i+'" inputmode="decimal" value="'+esc(it.ad)+'"><button type="button" class="stp" data-act="step" data-f="ad" data-s="0.5" data-i="'+i+'">+</button></span><div class="nr"><small>Net Rate</small><b id="k13na'+i+'">-</b></div></div>'+
+          '<div class="k13c"><small>Astral MRP</small><input data-f="bm" data-i="'+i+'" inputmode="decimal" value="'+esc(it.bm)+'"><small>MOP %</small><span class="st"><button type="button" class="stp" data-act="step" data-f="bd" data-s="-0.5" data-i="'+i+'">−</button><input data-f="bd" data-i="'+i+'" inputmode="decimal" value="'+esc(it.bd)+'"><button type="button" class="stp" data-act="step" data-f="bd" data-s="0.5" data-i="'+i+'">+</button></span><div class="nr"><small>Net Rate</small><b id="k13nb'+i+'">-</b></div></div>'+
+          '</div><div class="k13foot"><input class="k13nmi" data-f="n" data-i="'+i+'" value="'+esc(it.n)+'" placeholder="Item name"><button type="button" class="p9mini" data-act="sv" data-i="'+i+'">'+IC_SAVE+' Save</button><button type="button" class="p9mini k13x" data-act="del" data-i="'+i+'">✕ Delete</button></div></div></div>';
+      });
+    }
+    h+='<div class="fr"><label>Astral sasta</label><span class="out" id="k13best">-</span></div>'+
+       '<div class="fm">Net Rate = MRP × (1−MOP) × (1−AD) × (1−CD) × (1+GST). Difference = (Astral − Ashirvad) ÷ Ashirvad. Negative (green) = Astral sasta. AD/CD button: 0 (red) → 1…5 (green) → 0. Item ke aage chhota ▸ icon dabao: MRP aur MOP ± khulenge. Rakam: kam = green, jyada = red.</div>'+
+       '<div style="text-align:right;margin-top:6px"><button type="button" class="p9mini" data-act="add">+ Add Item</button><button type="button" class="p9mini" data-act="rst">Reset (image wali list)</button></div>';
+    G("k13c").innerHTML=h;upd();
+  }
+  function upd(){
+    [["aA","AD"],["cA","CD"],["aB","AD"],["cB","CD"]].forEach(x=>{const b=G("k13"+x[0]);if(!b)return;b.className="gt "+(S[x[0]]>0?"g18":"g0r");b.textContent=x[1]+" "+S[x[0]];});
+    let cnt=0,tot=0;
+    S.items.forEach((it,i)=>{
+      const a=netA(it),b=netB(it),e=G("k13sa"+i);if(!e)return;
+      e.textContent=isFinite(a)?f2(a):"-";G("k13sb"+i).textContent=isFinite(b)?f2(b):"-";
+      G("k13na"+i).textContent=isFinite(a)?f2(a):"-";G("k13nb"+i).textContent=isFinite(b)?f2(b):"-";
+      const ok=isFinite(a)&&isFinite(b),sb=G("k13sb"+i);
+      e.className=ok&&a!==b?(a<b?"w":"l"):"";sb.className=ok&&a!==b?(b<a?"w":"l"):"";
+      const d=G("k13df"+i),dk=G("k13dk"+i);
+      if(ok&&a>0){const p=(b-a)/a*100,r=Math.round(p),df=Math.abs(a-b),c=r<0?"neg":r>0?"pos":"zr";
+        d.textContent=(r===0?0:r)+"%";dk.textContent=f2(df);d.className="k13df "+c;dk.className="k13dk "+c;tot++;if(b<a)cnt++;}
+      else{d.textContent="";dk.textContent="-";d.className="k13df zr";dk.className="k13dk zr";}
+    });
+    const t=tot?"Astral "+cnt+"/"+tot+" item me sasta":"-";
+    const be=G("k13best");if(be)be.textContent=t;const sm=G("sum_k13");if(sm)sm.textContent=tot?cnt+"/"+tot:"";
+    save();
+  }
+  box.addEventListener("input",e=>{
+    const i=e.target.closest("input[data-f]");if(!i)return;
+    const it=S.items[+i.getAttribute("data-i")];if(!it)return;
+    const f=i.getAttribute("data-f");it[f]=i.value;if(f==="n"){const nm=G("k13nm"+i.getAttribute("data-i"));if(nm)nm.textContent=i.value;}box.querySelectorAll('input[data-f="'+f+'"][data-i="'+i.getAttribute("data-i")+'"]').forEach(x=>{if(x!==i)x.value=i.value;});upd();
+  });
+  box.addEventListener("focusin",e=>{const i=e.target.closest("input");if(i&&i.getAttribute("data-f")!=="n"){try{i.select();}catch(x){}}});
+  box.addEventListener("click",e=>{
+    const b=e.target.closest("[data-act]");if(!b)return;
+    const act=b.getAttribute("data-act"),k=+b.getAttribute("data-i"),it=S.items[k];if(act==="tg"&&e.target.closest("input"))return;
+    if(act==="tg"){if(e.target.closest("input"))return;it.o=!it.o;G("k13b"+k).classList.toggle("open",it.o);G("k13tg"+k).textContent=it.o?IC_CLOSE:IC_OPEN;save();return;}
+    if(act==="ac"){S.ac=!S.ac;render();return;}
+    if(act==="sv"&&it){const inp=box.querySelector('input[data-f="n"][data-i="'+k+'"]');if(inp)it.n=inp.value;const nm=G("k13nm"+k);if(nm)nm.textContent=it.n;save();b.textContent="Saved ✓";setTimeout(()=>{if(b.isConnected)b.textContent=IC_SAVE+" Save";},1500);return;}
+    if(act==="gst"){S.gst=S.gst===18?0:18;render();return;}
+    if(act==="hide"){S.hide=!S.hide;render();return;}
+    if(act==="g"){const f=b.getAttribute("data-k");S[f]=S[f]>=5?0:S[f]+1;upd();return;}
+    if(act==="all"){const any=S.items.some(x=>x.o);S.items.forEach(x=>x.o=!any);S.hide=false;render();return;}
+    if(act==="add"){S.hide=false;S.items.push(Object.assign(mk("New Item",0,54,0,50.5),{o:true}));render();return;}
+    if(act==="rst"){if(b.classList.contains("arm")){const g=S.gst;S=DEF();S.gst=g;render();return;}
+      b.classList.add("arm");b.textContent="Pakka reset?";setTimeout(()=>{if(b.isConnected){b.classList.remove("arm");b.textContent="Reset (image wali list)";}},3000);return;}
+    if(act==="del"&&it){
+      if(b.classList.contains("arm")){S.items.splice(k,1);render();return;}
+      b.classList.add("arm");b.textContent="Pakka delete?";setTimeout(()=>{if(b.isConnected){b.classList.remove("arm");b.textContent="✕ Delete";}},3000);return;}
+    if(act==="step"&&it){const f=b.getAttribute("data-f");it[f]=String(Math.max(0,Math.round((num(it[f])+(+b.getAttribute("data-s")))*100)/100));
+      box.querySelectorAll('input[data-f="'+f+'"][data-i="'+k+'"]').forEach(x=>x.value=it[f]);upd();return;}
+  });
+  render();
+})();
+/* ---- Calculator Grid View (1 se 13, har ek ka alag icon) ---- */
+(function(){
+  const hc=document.getElementById("hc");
+  if(!hc)return;
+  /* Icon aur chhota naam yahan se badal sakte ho: number:[icon,naam] */
+  const ICONS={1:["🚿","Garden Hose"],2:["🧾","Bill Calc"],3:["🏷️","Purchase Disc"],4:["📋","Purch List"],6:["🔧","ELE Bend"],7:["⚖️","Orient vs Brand"],8:["📐","Astral Fab Bend"],9:["🔖","List Discount"],10:["🧮","Calculator"],11:["🆚","Astral vs Brand"],12:["📏","Length"],13:["🟠","CPVC Compare"]};
+  const accs=[document.getElementById("acc1")].concat([].slice.call(document.querySelectorAll("#kc>.acc"))).filter(Boolean);
+  const list=accs.map(a=>{
+    const t=(a.querySelector(".acch>span")||{}).textContent||"";
+    const m=t.match(/^\s*(\d+)\)\s*(.*)$/);
+    return {a:a,n:m?+m[1]:99,t:m?m[2]:t};
+  }).sort((x,y)=>x.n-y.n);
+  const st=document.createElement("style");
+  st.textContent=
+    "#kgrid .ktiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:6px 0 12px}"+
+    "#kgrid .kt{position:relative;border:1px solid var(--ln);background:var(--card);border-radius:16px;padding:16px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--tx);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.07);font-family:inherit}"+
+    "#kgrid .kt:active{transform:scale(.97)}"+
+    "#kgrid .kt i{font-style:normal;font-size:30px;line-height:1}"+
+    "#kgrid .kt span{font-size:12px;font-weight:800;text-align:center;line-height:1.2}"+
+    "#kgrid .kt em{position:absolute;top:6px;left:9px;font-style:normal;font-size:11px;font-weight:800;color:var(--pri)}"+
+    "#kgrid .kbar{display:none;align-items:center;gap:10px;padding:6px 0}"+
+    "#kgrid .kbar button{border:1px solid var(--ln);background:var(--card);color:var(--pri);border-radius:12px;padding:8px 14px;font-size:14px;font-weight:800;cursor:pointer}"+
+    "#kgrid .kbar b{flex:1;font-size:15px;color:var(--pri)}"+
+    "#hc.k-one #kgrid .kbar{display:flex}#hc.k-one #kgrid .ktiles{display:none}"+
+    "#hc.k-grid>.acc,#hc.k-grid>#kc{display:none}"+
+    "#hc.k-one>#acc1:not(.k-sel),#hc.k-one #kc>.acc:not(.k-sel){display:none}"+
+    "#hc .k-sel>.acch{pointer-events:none}#hc .k-sel>.acch .chev,#hc .k-sel>.acch .sum{display:none}";
+  document.head.appendChild(st);
+  const g=document.createElement("div");g.id="kgrid";
+  g.innerHTML='<div class="kbar"><button type="button" data-kb="back">‹ Grid</button><b id="kbt"></b></div><div class="ktiles">'+
+    list.map(o=>{const ic=ICONS[o.n]||["🔹",o.t];return '<button type="button" class="kt" data-kn="'+o.n+'"><em>'+o.n+'</em><i>'+ic[0]+'</i><span>'+ic[1]+'</span></button>';}).join("")+'</div>';
+  hc.insertBefore(g,hc.firstChild);
+  function clearSel(){list.forEach(o=>o.a.classList.remove("k-sel","open"));}
+  function showGrid(){clearSel();hc.classList.remove("k-one");hc.classList.add("k-grid");}
+  function openOne(n){
+    const o=list.filter(x=>x.n===n)[0];if(!o)return;
+    if(n===10){const b=o.a.querySelector(".acch");if(b)b.click();return;}
+    clearSel();o.a.classList.add("k-sel","open");
+    hc.classList.remove("k-grid");hc.classList.add("k-one");
+    document.getElementById("kbt").textContent=n+") "+((ICONS[n]||[])[1]||o.t);
+    try{window.scrollTo(0,0);}catch(e){}
+  }
+  g.addEventListener("click",e=>{
+    const t=e.target.closest(".kt");if(t){openOne(+t.getAttribute("data-kn"));return;}
+    if(e.target.closest('[data-kb="back"]'))showGrid();
+  });
+  showGrid();
+})();
+setTab("so");
 </script>
 </body>
 </html>
