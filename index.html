@@ -534,6 +534,420 @@ tr.ponly{display:none}
 </head>
 <body>
 <div id="as" class="noprint"></div>
+<textarea id="ashSrc" hidden>&lt;!DOCTYPE html&gt;
+&lt;html lang="hi"&gt;&lt;head&gt;&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"&gt;
+&lt;title&gt;Ashirvad CPVC Price List 25th November, 2026&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#f4f6fa;--card:#fff;--tx:#1a2233;--mut:#6b7587;--pri:#0a62c9;--bd:#d9dfea;--ok:#0d8a4b;--warn:#b25b00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141c;--card:#192130;--tx:#e8edf6;--mut:#93a0b5;--pri:#5aa2ff;--bd:#2b3750;--ok:#4cd08a;--warn:#ffb15c}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background-color:var(--bg)}
+.wrap{max-width:560px;margin:0 auto;padding:12px}
+h1{font-size:17px;margin:4px 0 2px}
+.sub{font-size:12px;color:var(--mut);margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+#q{width:100%;font-size:22px;padding:12px;border:2px solid var(--pri);border-radius:10px;background:var(--bg);color:var(--tx);outline:none}
+.hint{font-size:12px;color:var(--mut);margin-top:6px}
+.res{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:50vh;overflow-y:auto}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:14px;cursor:pointer}
+.item.sel{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset}
+.item.dis{opacity:.55;cursor:default}
+.item b{color:var(--pri)}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--mut)}
+.big{font-size:22px;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--bd);gap:8px}
+.row:last-child{border-bottom:0}
+.lbl{font-weight:600;font-size:14px}
+.stp{display:flex;align-items:center;gap:6px}
+.stp button,.gst button{width:44px;height:44px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:22px;cursor:pointer}
+.stp input{width:76px;height:44px;text-align:center;font-size:18px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+.gst{display:flex;gap:8px}
+.gst button{width:70px;font-size:16px;font-weight:700}
+.gst button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.rng{font-size:13px;font-weight:800;letter-spacing:.5px;color:var(--pri);margin-bottom:2px}
+.cp{margin-top:6px;padding:8px 14px;border-radius:8px;border:1px solid var(--pri);background:transparent;color:var(--pri);font-weight:700;cursor:pointer;font-size:13px}
+#selC{font-size:16px;color:var(--tx);font-weight:600;margin-top:2px}
+.mode{display:flex;gap:8px;margin-top:10px}
+.mode button{flex:1;padding:11px 6px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-weight:700;font-size:14px;cursor:pointer}
+.mode button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.mode button{font-size:12.5px;padding:11px 2px}
+.sub2{margin-top:8px}
+.gc{color:#12a150;font-weight:800;margin-left:8px}
+.gcb{margin-left:8px;padding:8px 14px;border-radius:8px;background:#12a150;color:#fff;font-weight:800;font-size:14px;cursor:pointer;vertical-align:middle}
+.crow{display:flex;gap:6px;align-items:stretch}
+.crow .item{flex:1}
+.edb{min-width:44px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:18px;cursor:pointer}
+.edin{flex:1;min-width:0;font-size:15px;padding:10px;border:2px solid var(--pri);border-radius:10px;background:var(--bg);color:var(--tx)}
+#mSWR,#sSPIPE,#sSFIT{background:#5b6573;color:#fff;border:1px solid #5b6573}
+#mSWR.on,#sSPIPE.on,#sSFIT.on{background:#38404b;color:#fff;border:2px solid #1b2028;font-weight:800}
+#mPVC,#sPPIPE,#sPFIT{background:#1f9d55;color:#fff;border:1px solid #1f9d55}
+#mPVC.on,#sPPIPE.on,#sPFIT.on{background:#136c39;color:#fff;border:2px solid #0a3d20;font-weight:800}
+#mSCH,#sUPIPE,#sUFIT{background:#0a62c9;color:#fff;border:1px solid #0a62c9}
+#mSCH.on,#sUPIPE.on,#sUFIT.on{background:#07458f;color:#fff;border:2px solid #03244d;font-weight:800}
+#mCPVC,#sPIPE,#sFIT{background:#ecdcb4;color:#4a3a14;border:1px solid #cdb67f}
+#mCPVC.on,#sPIPE.on,#sFIT.on{background:#e0c78a;color:#3a2c08;border:2px solid #7a5c14;font-weight:800}
+.net{background:var(--pri);color:#fff;border-radius:12px;padding:14px;text-align:center;margin-top:8px}
+.net small{display:block;opacity:.85;font-size:12px}
+.net .v{font-size:34px;font-weight:800}
+.bk{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.6}
+.empty{color:var(--mut);font-size:13px;padding:6px 0}
+
+.qrow{display:flex;align-items:center;gap:10px}
+.qrow #q{flex:1 1 auto;min-width:0}
+#calc{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:90vh;max-height:90dvh;overflow:auto;-webkit-overflow-scrolling:touch;z-index:5001;border-radius:18px 18px 0 0;border-bottom:0;box-shadow:0 -8px 30px rgba(0,0,0,.35);padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));animation:cup .18s ease-out}
+@keyframes cup{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+#cbd{position:fixed;left:0;right:0;top:0;bottom:0;z-index:5000;background:rgba(10,14,22,.55)}
+#cbd[hidden]{display:none}
+.cclose{position:sticky;top:0;float:right;z-index:2;width:38px;height:38px;margin:-2px -2px 6px 8px;border-radius:50%;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:18px;line-height:1;cursor:pointer;font-family:inherit}
+@media (min-width:700px){#calc{top:50%;bottom:auto;transform:translateY(-50%);border-radius:18px;border-bottom:1px solid var(--bd);animation:none}}
+
+.gc{color:#12a150;font-weight:800;margin-left:8px}
+.gcb{margin-left:8px;padding:8px 14px;border-radius:8px;background:#12a150;color:#fff;font-weight:800;font-size:14px;cursor:pointer;vertical-align:middle}
+.crow{display:flex;gap:6px;align-items:stretch}
+.crow .item{flex:1}
+.edb{min-width:44px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:18px;cursor:pointer}
+.edin{flex:1;min-width:0;font-size:15px;padding:10px;border:2px solid var(--pri);border-radius:10px;background:var(--bg);color:var(--tx)}
+.empty{color:var(--mut);font-size:13px;padding:6px 0}
+.dtbtn{flex:none;width:54px;height:54px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:26px;font-weight:800;line-height:1;cursor:pointer;font-family:inherit;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.dtv{position:fixed;left:0;right:0;top:0;bottom:0;z-index:9000;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dtv[hidden]{display:none}
+.dth{flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--bd)}
+.dth b{flex:1;font-size:16px}
+.dth button{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.dth button#dtX{width:40px;font-size:18px;padding:9px 0}
+.dtb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:560px;margin:0 auto;padding:12px}
+.dtnote{font-size:12px;color:var(--mut);margin:0 2px 10px}
+.dts{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.dts h3{margin:0;padding:10px 12px;font-size:14px;color:var(--pri);background:var(--bg)}
+.dtr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid var(--bd);font-size:14px}
+.dtr small{color:var(--mut)}
+.dtin{display:flex;align-items:center;gap:4px}
+.dtin input{width:92px;text-align:right;font-size:18px;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.dtin i{font-style:normal;color:var(--mut)}
+.dtall button{border:1px solid var(--pri);background:transparent;color:var(--pri);border-radius:8px;padding:8px 10px;font-weight:700;cursor:pointer;font-family:inherit}
+.dtbar{display:flex;gap:8px;margin:0 0 10px}
+.dtbar button{flex:1;border:1px solid var(--pri);background:transparent;color:var(--pri);border-radius:10px;padding:9px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.dts h3.dtsh{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none}
+.dts .chev{font-style:normal;transition:transform .15s}
+.dts.closed .chev{transform:rotate(-90deg)}
+.dts.closed .dtsb{display:none}
+.dtg{display:grid;grid-template-columns:50px repeat(4,minmax(0,1fr));gap:5px;align-items:center;padding:8px 12px;border-top:1px solid var(--bd);font-size:14px}
+.dtg small{color:var(--mut)}
+.dtg input{width:100%;min-width:0;text-align:right;font-size:15px;padding:8px 4px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+.dtg input:disabled{opacity:.3}
+.dtgh{font-size:10px;line-height:1.2;font-weight:700;color:var(--mut);text-align:center}
+.dtgh span:first-child{text-align:left}
+.dtg.sp{grid-template-columns:54px repeat(3,minmax(0,1fr)) 30px}
+.dtsave{background:var(--pri)!important;color:#fff!important;border-color:var(--pri)!important}
+.dtsave2{display:block;width:100%;margin:4px 0 24px;padding:14px;border:0;border-radius:12px;background:var(--pri);color:#fff;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
+.dtr select{flex:1;min-width:0;font-size:15px;padding:9px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-family:inherit}
+.dtr button:disabled{opacity:.4}
+.sprm{border:0;background:transparent;color:#c0392b;font-size:18px;cursor:pointer;padding:0;font-family:inherit}
+.dtsub{padding:8px 12px;font-size:12px;font-weight:700;color:var(--pri);border-top:1px solid var(--bd);background:var(--bg)}
+.spq{width:100%;box-sizing:border-box;font-size:15px;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-family:inherit}
+.spres:empty{display:none}
+.spres{border-top:1px solid var(--bd)}
+.spsug{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left;padding:9px 12px;border:0;border-bottom:1px solid var(--bd);background:var(--card);color:var(--tx);font-family:inherit;font-size:13px;cursor:pointer}
+.spsug small{color:var(--mut);display:block}
+.spsug b{color:var(--pri)}
+.spc .spd{flex:1;min-width:0;line-height:1.25}
+.spc .spd small{color:var(--mut);display:block;overflow-wrap:anywhere}
+.spc .dtin input{width:74px}
+
+.hrow{display:flex;align-items:center;gap:10px;margin:2px 0 8px}
+.hrow h1{margin:0;flex:1;min-width:0}
+.bkb{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--pri);font-size:22px;font-weight:800;cursor:pointer;font-family:inherit}
+#mCPVC{background:#e0c78a;color:#3a2c08;border:2px solid #7a5c14;font-weight:800}
+.grp{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.grp button{flex:1 1 44%;border:2px solid #7a5c14;background:#ecdcb4;color:#3a2c08;border-radius:12px;padding:10px 6px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer;line-height:1.2}
+.grp button.on{background:#d9b95f;box-shadow:inset 0 0 0 2px #7a5c14}
+.th{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--bd);background:var(--bg);color:var(--pri);border-radius:10px;padding:10px 12px;margin:8px 0 4px;font-size:14px;font-weight:800;text-align:left;font-family:inherit;cursor:pointer}
+.th small{color:var(--mut);font-weight:700;white-space:nowrap}
+.tdv{text-align:center;line-height:1.15;padding:4px 8px;border-radius:10px;background:rgba(34,197,94,.14)}
+.tdv small{display:block;font-size:10.5px;font-weight:700;color:var(--mut)}
+.tdv b{font-size:18px;color:var(--ok)}
+.pf{display:flex;flex-direction:column;gap:6px;padding:8px;border:2px solid var(--pri);border-radius:10px;margin:2px 0}
+.pf .pfr{display:flex;gap:6px}
+.pf .edin{flex:1;min-width:0;width:100%}
+.pf .pfb{display:flex;gap:6px}
+.pf .pfb .edb{flex:1;min-height:44px;font-size:14px;font-weight:700}
+.pfm{color:#c0392b;font-size:12px;font-weight:700}
+.edb.del{color:#c0392b}
+.edb.arm{background:#c0392b;color:#fff;border-color:#c0392b;font-size:12px;font-weight:800;padding:0 8px}
+body.um #mCPVC{background:#ecdcb4;color:#4a3a14;border:1px solid #cdb67f;font-weight:700}
+body.um #sPIPE,body.um #sFIT{background:#0a62c9;color:#fff;border:1px solid #0a62c9}
+body.um #sPIPE.on,body.um #sFIT.on{background:#07458f;color:#fff;border:2px solid #03244d;font-weight:800}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class="wrap"&gt;
+&lt;div class="hrow"&gt;&lt;button id="back" class="bkb" type="button" aria-label="Wapas"&gt;&amp;#8592;&lt;/button&gt;&lt;h1&gt;ASHIRVAD PRICE LIST &amp;middot; 25th November, 2026&lt;/h1&gt;&lt;/div&gt;
+&lt;div class="card"&gt;
+&lt;div class="qrow"&gt;&lt;input id="q" type="search" inputmode="text" placeholder="Search" autocomplete="off"&gt;&lt;button id="dtBtn" class="dtbtn" type="button" aria-label="Disc table kholo"&gt;%&lt;/button&gt;&lt;/div&gt;
+&lt;div class="mode"&gt;&lt;button id="mCPVC" class="on" type="button"&gt;CPVC&lt;/button&gt;&lt;button id="mSCH" type="button"&gt;UPVC&lt;/button&gt;&lt;/div&gt;
+&lt;div class="mode sub2"&gt;&lt;button id="sPIPE" class="on" type="button"&gt;PIPE&lt;/button&gt;&lt;button id="sFIT" type="button"&gt;FITTING&lt;/button&gt;&lt;/div&gt;
+&lt;div class="res" id="res"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id="cbd" hidden&gt;&lt;/div&gt;
+&lt;div class="card" id="calc" style="display:none"&gt;
+&lt;button id="cclose" class="cclose" type="button" aria-label="Band karo"&gt;&amp;#10005;&lt;/button&gt;
+&lt;div class="rng" id="rng"&gt;&lt;/div&gt;
+&lt;div class="row"&gt;&lt;div&gt;&lt;div class="lbl" id="selT"&gt;&lt;/div&gt;&lt;div class="code" id="selC"&gt;&lt;/div&gt;&lt;button class="cp" id="cp" type="button"&gt;COPY CODE&lt;/button&gt;&lt;/div&gt;
+&lt;div style="text-align:right"&gt;&lt;div class="code"&gt;PRICE LIST&lt;/div&gt;&lt;div class="big" id="pl"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="row"&gt;&lt;div&gt;&lt;span class="lbl"&gt;DISC %&lt;/span&gt;&lt;div class="code" id="dTag"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="stp"&gt;&lt;button data-s="d1" data-d="-0.5" type="button"&gt;&amp;minus;&lt;/button&gt;&lt;input id="d1" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"&gt;&lt;button data-s="d1" data-d="0.5" type="button"&gt;+&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="row"&gt;&lt;span class="lbl"&gt;A/D %&lt;/span&gt;
+&lt;div class="stp"&gt;&lt;button data-s="d2" data-d="-1" type="button"&gt;&amp;minus;&lt;/button&gt;&lt;input id="d2" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"&gt;&lt;button data-s="d2" data-d="1" type="button"&gt;+&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="row"&gt;&lt;span class="lbl"&gt;C/D %&lt;/span&gt;
+&lt;div class="stp"&gt;&lt;button data-s="d3" data-d="-1" type="button"&gt;&amp;minus;&lt;/button&gt;&lt;input id="d3" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"&gt;&lt;button data-s="d3" data-d="1" type="button"&gt;+&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="row"&gt;&lt;span class="lbl"&gt;GST %&lt;/span&gt;
+&lt;div class="gst"&gt;&lt;button id="g0" type="button"&gt;0&lt;/button&gt;&lt;button id="g18" class="on" type="button"&gt;18&lt;/button&gt;&lt;/div&gt;&lt;div class="tdv"&gt;&lt;small&gt;TOTAL DISC&lt;/small&gt;&lt;b id="td"&gt;-&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="net"&gt;&lt;small&gt;NET RATE (per pc)&lt;/small&gt;&lt;div class="v" id="net"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="bk" id="bk"&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;div id="dtv" class="dtv" hidden&gt;
+&lt;div class="dth"&gt;&lt;b&gt;DISC TABLE&lt;/b&gt;&lt;button id="dtSave" class="dtsave" type="button"&gt;SAVE&lt;/button&gt;&lt;button id="dtReset" type="button"&gt;Reset&lt;/button&gt;&lt;button id="dtX" type="button" aria-label="Band karo"&gt;&amp;#10005;&lt;/button&gt;&lt;/div&gt;
+&lt;div id="dtBody" class="dtb"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+/* Ashirvad price list 25 Nov 2026 - CPVC section (PDF pages 6-17). Price = MRP. */
+var GRP=[["p11", "CPVC Pipe SDR 11"], ["p135", "CPVC Pipe SDR 13.5"], ["f11", "CPVC Fittings SDR 11"], ["acc", "CPVC Clamps &amp; Accessories"], ["sc", "CPVC Solvent Cement"], ["p40", "CPVC Pipe SCH 40"], ["p80", "CPVC Pipe SCH 80"], ["f40", "CPVC Fittings SCH 40"], ["f80", "CPVC Fittings SCH 80"], ["ind", "CPVC Valves, Strainer &amp; Bolts"]];
+var TYPES=[["p11", "Pipe SDR 11 (Class 1) 3 mtr length"], ["p11", "Pipe SDR 11 (Class 1) 5 mtr length"], ["p135", "Pipe SDR 13.5 (Class 2) 3 mtr length"], ["p135", "Pipe SDR 13.5 (Class 2) 5 mtr length"], ["f11", "3 Way Elbow"], ["f11", "Elbow 90\u00b0"], ["f11", "Reducer Elbow 90\u00b0"], ["f11", "Elbow 45\u00b0"], ["f11", "Sweep Bend - Socket at Both Sides"], ["f11", "Step Over Bend"], ["f11", "Tee"], ["f11", "Reducer Tee"], ["f11", "Cross Tee"], ["f11", "Coupler"], ["f11", "Reducer Coupler"], ["f11", "Converter Bushing (CTS)"], ["f11", "Bushing"], ["f11", "Female Adaptor Plastic Threaded - FAPT"], ["f11", "Male Adaptor Plastic Threaded - MAPT"], ["f11", "Reducing Male Adaptor Plastic Threaded"], ["f11", "End Cap"], ["f11", "Tank Nipple"], ["f11", "Tank Nipple (with one side pipe fitment)"], ["f11", "Hex Nipple"], ["f11", "Union"], ["f11", "Non Return Valve"], ["f11", "Flange with Gasket - End Cap Open"], ["f11", "Flange with Gasket - End Cap Closed"], ["f11", "Ball Valve With Brass Threaded (One Side)"], ["f11", "Ball Valve - Handle"], ["f11", "Ball Valve"], ["f11", "Ball Valve With Union Ends"], ["f11", "Ball Valve With Brass Threaded (Two Sides)"], ["f11", "Elbow 90\u00b0 (Brass)"], ["f11", "Brass Elbow With Clamp"], ["f11", "Tee (Brass)"], ["f11", "Reducing Male Adaptor Brass Threaded - MABT"], ["f11", "Reducing Male Adaptor Brass Threaded (Ring Type) - MABT"], ["f11", "Male Adaptor Brass Threaded - MABT"], ["f11", "Union - MABT"], ["f11", "Female Adaptor Brass Threaded - FABT"], ["f11", "Female Adaptor BrassThreaded- FABT"], ["f11", "Top and Bottom (7\u201d)"], ["f11", "3 in 1 Mixer Adaptor With MABT Top"], ["f11", "3 in 1 Mixer Adaptor With MABT Bottom"], ["f11", "3 in 1 Mixer Adaptor With MABT Top and Side"], ["f11", "Top and Side (7\u201d)"], ["f11", "3 in 1 Mixer Adaptor Lock type All Top (6\u201d)"], ["f11", "3 in 1 Mixer Adaptor Lock type Top &amp; Bottom (6\u201d)"], ["f11", "3 in 1 Mixer Adaptor Lock type Top &amp; Side (6\u201d)"], ["f11", "Kitchen Mixer Adaptor Down"], ["f11", "Kitchen Mixer Adaptor Straight"], ["f11", "Tee Holder"], ["f11", "Elbow Holder"], ["f11", "Reducing Female Adaptor Brass Threaded - FABT"], ["f11", "Union FABT"], ["f11", "Brass Elbow MABT"], ["f11", "Brass Tee - MABT"], ["f11", "Brass Elbow Long"], ["f11", "3 in 1 Mixer Adaptor All Top (6\u201d)"], ["f11", "Top and Bottom (6\u201d)"], ["f11", "Top and Side (6\u201d)"], ["f11", "All Top (7\u201d)"], ["f11", "Threaded End Plug"], ["acc", "Expansion Loop"], ["acc", "Plastic Clamp"], ["acc", "Rubber Washer - Tank Nipple"], ["acc", "Nail Clamp"], ["acc", "Rubber Washer - Union"], ["acc", "Powder Coated Metal Clamp"], ["acc", "SS Clamp"], ["acc", "Rubber Washer - FAPT"], ["acc", "Rubber Gasket for Flange"], ["sc", "1 Step CPVC Yellow Medium Solvent Cement - Tube"], ["sc", "1 Step CPVC Yellow Medium Solvent Cement - Tin"], ["sc", "2 Step CPVC Heavy Duty Orange Solvent Cement - Tin"], ["sc", "Purple Primer Solvent Cement - Tin"], ["p40", "Pipes (SCH 40) 3 mtr"], ["p40", "Pipes (SCH 40) 5 mtr"], ["p80", "Pipes (SCH 80) 3 mtr"], ["p80", "Pipes (SCH 80) 5 mtr"], ["f40", "Elbow 90\u00b0 (SCH 40)"], ["f40", "Sweep Bend Without Socket (SCH 40)"], ["f40", "Tee 90\u00b0 (SCH 40)"], ["f40", "Coupler (SCH 40)"], ["f40", "Reducer Tee (SCH 40)"], ["f40", "Reducer Coupler (SCH 40)"], ["f40", "Bushings (SCH 40)"], ["f40", "End Cap (SCH 40)"], ["f40", "Flange with Gasket - End Cap Open (SCH 40)"], ["f40", "Flange with Gasket - End Cap Closed (SCH40)"], ["f80", "Elbow 90\u00b0 (SCH 80)"], ["f80", "Elbow 45\u00b0 (SCH 80)"], ["f80", "Sweep Bend Without Socket (SCH 80)"], ["f80", "Tee 90\u00b0 (SCH 80)"], ["f80", "Reducer Tee (SCH 80)"], ["f80", "Coupler (SCH 80)"], ["f80", "Reducer Coupler (SCH 80)"], ["f80", "Bushings (SCH 80)"], ["f80", "Female Adaptor Plastic Threaded - FAPT (SCH 80)"], ["f80", "End Cap (SCH 80)"], ["f80", "Union (SCH 80)"], ["f80", "Flange with Gasket - End Cap Open (SCH 80)"], ["f80", "Flange with Gasket - End Cap Closed (SCH 80)"], ["f80", "Male Adaptor Plastic Threaded - MAPT (SCH 80)"], ["ind", "SS Bolts for Butterfly Valves"], ["ind", "Butterfly Valve"], ["ind", "Ball Valve"], ["ind", "Plain Ball Valve"], ["ind", "Y - Strainer"]];
+var ROWS=[[0,"15 mm","\u00bd","70000247",412.0],[0,"20 mm","\u00be","70000248",551.0],[0,"25 mm","1","70000249",853.0],[0,"32 mm","1\u00bc","70000250",1459.0],[0,"40 mm","1\u00bd","70000251",2002.0],[0,"50 mm","2","70000252",3475.0],[1,"15 mm","\u00bd","70000253",686.0],[1,"20 mm","\u00be","70000254",918.0],[1,"25 mm","1","70000255",1421.0],[1,"32 mm","1\u00bc","70000256",2430.0],[1,"40 mm","1\u00bd","70000257",3335.0],[1,"50 mm","2","70000258",5789.0],[2,"15 mm","\u00bd","70000235",361.0],[2,"20 mm","\u00be","70000236",519.0],[2,"25 mm","1","70000237",757.0],[2,"32 mm","1\u00bc","70000238",1245.0],[2,"40 mm","1\u00bd","70000239",1723.0],[2,"50 mm","2","70000240",2924.0],[3,"15 mm","\u00bd","70000241",601.0],[3,"20 mm","\u00be","70000242",863.0],[3,"25 mm","1","70000243",1261.0],[3,"32 mm","1\u00bc","70000244",2076.0],[3,"40 mm","1\u00bd","70000245",2871.0],[3,"50 mm","2","70000246",4871.0],[4,"20 mm","\u00be","70000558",91.0],[5,"15 mm","\u00bd","70000537",31.0],[5,"20 mm","\u00be","70000538",34.0],[5,"25 mm","1","70000539",66.0],[5,"32 mm","1\u00bc","70000540",148.0],[5,"40 mm","1\u00bd","70000541",283.0],[5,"50 mm","2","70000542",563.0],[6,"20 x 15 mm","\u00be x \u00bd","70000543",51.0],[6,"25 x 15 mm","1 x \u00bd","70000544",95.0],[6,"25 x 20 mm","1 x \u00be","70000545",129.0],[6,"32 x 20 mm","1\u00bc x \u00be","70000547",148.0],[6,"32 x 25 mm","1\u00bc x 1","70000548",198.0],[6,"40 x 20 mm","1\u00bd x \u00be","70000559",200.0],[6,"40 x 25 mm","1\u00bd x 1","70002782",242.0],[6,"40 x 32 mm","1\u00bd x 1\u00bc","70002801",290.0],[6,"50 x 20 mm","2 x \u00be","70000554",549.0],[6,"50 x 25 mm","2 x 1","70000555",622.0],[6,"50 x 32 mm","2 x 1\u00bc","70000556",575.0],[6,"50 x 40 mm","2 x 1\u00bd","70000557",604.0],[7,"15 mm","\u00bd","70000560",34.0],[7,"20 mm","\u00be","70000561",50.0],[7,"25 mm","1","70000562",88.0],[7,"32 mm","1\u00bc","70000563",182.0],[7,"40 mm","1\u00bd","70000564",289.0],[7,"50 mm","2","70000565",571.0],[8,"15 mm","\u00bd","70001033",104.0],[8,"20 mm","\u00be","70000602",97.0],[8,"25 mm","1","70000601",155.0],[8,"32 mm","1\u00bc","70000603",282.0],[8,"40 mm","1\u00bd","70003067",454.0],[8,"50 mm","2","70003068",581.0],[9,"15 mm","\u00bd","70000604",112.0],[9,"20 mm","\u00be","70000605",155.0],[9,"20 mm","\u00be","70009084",122.0],[9,"25 mm","1","70000606",280.0],[9,"25 mm","1","70009085",203.0],[9,"32 mm","1\u00bc","70000607",386.0],[9,"40 mm","1\u00bd","70001039",474.0],[9,"50 mm","2","70001040",1192.0],[10,"15 mm","\u00bd","70000577",42.0],[10,"20 mm","\u00be","70000578",55.0],[10,"25 mm","1","70000579",83.0],[10,"32 mm","1\u00bc","70000580",187.0],[10,"40 mm","1\u00bd","70000581",339.0],[10,"50 mm","2","70000582",709.0],[11,"15 x 15 x 20 mm","\u00bd x \u00bd x \u00be","70000462",88.0],[11,"20 x 15 x 15 mm","\u00bex \u00bd x \u00bd","70000463",89.0],[11,"20 x 15 x 20 mm","\u00be x \u00bd x \u00be","70000464",89.0],[11,"20 x 20 x 15 mm","\u00be x \u00be x \u00bd","70000465",91.0],[11,"25 x 25 x 15 mm","1 x 1 x \u00bd","70000466",139.0],[11,"25 x 25 x 20 mm","1 x 1 x \u00be","70000467",151.0],[11,"32 x 32 x 15 mm","1\u00bc x 1\u00bc x \u00bd","70000468",253.0],[11,"32 x 32 x 20 mm","1\u00bc x 1\u00bc x \u00be","70000469",291.0],[11,"32 x 32 x 25 mm","1\u00bc x 1\u00bc x 1","70000470",270.0],[11,"40 x 40 x 15 mm","1\u00bd x 1\u00bd x \u00bd","70000471",417.0],[11,"40 x 40 x 20 mm","1\u00bd x 1\u00bd x \u00be","70000472",412.0],[11,"40 x 40 x 25 mm","1\u00bd x 1\u00bd x 1","70000473",390.0],[11,"40 x 40 x 32 mm","1\u00bd x 1\u00bd x 1\u00bc","70000474",387.0],[11,"50 x 50 x 15 mm","2 x 2 x \u00bd","70000475",738.0],[11,"50 x 50 x 20 mm","2 x 2 x \u00be","70000476",797.0],[11,"50 x 50 x 25 mm","2 x 2 x 1","70000477",784.0],[11,"50 x 50 x 32 mm","2 x 2 x 1\u00bc","70000478",797.0],[11,"50 x 50 x 40 mm","2 x 2 x 1\u00bd","70000479",797.0],[12,"15 mm","\u00bd","70000583",56.0],[12,"20 mm","\u00be","70000584",118.0],[12,"25 mm","1","70000585",198.0],[13,"15 mm","\u00bd","70000421",25.0],[13,"20 mm","\u00be","70000422",30.0],[13,"25 mm","1","70000423",47.0],[13,"32 mm","1\u00bc","70000424",95.0],[13,"40 mm","1\u00bd","70000425",175.0],[13,"50 mm","2","70000426",357.0],[14,"20 x 15 mm","\u00be x \u00bd","70000392",42.0],[14,"25 x 15 mm","1 x \u00bd","70000393",63.0],[14,"25 x 20 mm","1 x \u00be","70000394",67.0],[14,"32 x 15 mm","1\u00bc x \u00bd","70000395",128.0],[14,"32 x 20 mm","1\u00bc x \u00be","70000396",131.0],[14,"32 x 25 mm","1\u00bc x 1","70000397",136.0],[14,"40 x 15 mm","1\u00bd x \u00bd","70000398",190.0],[14,"40 x 20 mm","1\u00bd x \u00be","70000399",187.0],[14,"40 x 25 mm","1\u00bd x 1","70000400",201.0],[14,"40 x 32 mm","1\u00bd x 1\u00bc","70000401",198.0],[14,"50 x 15 mm","2 x \u00bd","70000402",392.0],[14,"50 x 20 mm","2 x \u00be","70000403",400.0],[14,"50 x 25 mm","2 x 1","70000404",392.0],[14,"50 x 32 mm","2 x 1\u00bc","70000405",410.0],[14,"50 x 40 mm","2 x 1\u00bd","70000406",484.0],[15,"15 mm","\u00bd","70000454",27.0],[15,"20 mm","\u00be","70000455",31.0],[15,"25 mm","1","70000456",49.0],[15,"32 mm","1\u00bc","70000457",86.0],[15,"40 mm","1\u00bd","70000458",104.0],[15,"50 mm","2","70000459",157.0],[16,"20 x 15 mm","\u00be x \u00bd","70000433",25.0],[16,"25 x 15 mm","1 x \u00bd","70000434",48.0],[16,"25 x 20 mm","1 x \u00be","70000435",42.0],[16,"32 x 15 mm","1\u00bc x \u00bd","70000436",74.0],[16,"32 x 20 mm","1\u00bc x \u00be","70000437",68.0],[16,"32 x 25 mm","1\u00bc x 1","70000438",65.0],[16,"40 x 15 mm","1\u00bd x \u00bd","70000439",121.0],[16,"40 x 20 mm","1\u00bd x \u00be","70000440",112.0],[16,"40 x 25 mm","1\u00bd x 1","70000441",105.0],[16,"40 x 32 mm","1\u00bd x 1\u00bc","70000442",74.0],[16,"50 x 15 mm","2 x \u00bd","70000443",226.0],[16,"50 x 20 mm","2 x \u00be","70000444",205.0],[16,"50 x 25 mm","2 x 1","70000445",209.0],[16,"50 x 32 mm","2 x 1\u00bc","70000446",226.0],[16,"50 x 40 mm","2 x 1\u00bd","70000447",190.0],[17,"15 mm","\u00bd","70000524",37.0],[17,"20 mm","\u00be","70000525",54.0],[17,"25 mm","1","70000526",80.0],[17,"32 mm","1\u00bc","70000527",210.0],[17,"40 mm","1\u00bd","70000528",270.0],[17,"50 mm","2","70000529",426.0],[18,"15 mm","\u00bd","70000516",30.0],[18,"20 mm","\u00be","70000517",42.0],[18,"25 mm","1","70000518",62.0],[18,"32 mm","1\u00bc","70000519",109.0],[18,"40 mm","1\u00bd","70000520",152.0],[18,"50 mm","2","70000521",300.0],[19,"20 x 15 mm","\u00be x \u00bd","70000522",57.0],[19,"25 x 20 mm","1 x \u00be","70000523",68.0],[20,"15 mm","\u00bd","70000427",20.0],[20,"20 mm","\u00be","70000428",27.0],[20,"25 mm","1","70000429",42.0],[20,"32 mm","1\u00bc","70000430",85.0],[20,"40 mm","1\u00bd","70000431",124.0],[20,"50 mm","2","70000432",260.0],[21,"15 mm","\u00bd","70000367",105.0],[21,"20 mm","\u00be","70000368",115.0],[21,"25 mm","1","70000369",177.0],[21,"32 mm","1\u00bc","70000370",281.0],[21,"40 mm","1\u00bd","70000371",407.0],[21,"50 mm","2","70000372",633.0],[21,"65 mm","2\u00bd","70000375",2388.0],[21,"80 mm","3","70000376",3188.0],[21,"100 mm","4","70000377",6245.0],[22,"20 mm","\u00be","70000373",101.0],[22,"25 mm","1","70000374",155.0],[22,"32 mm","1\u00bc","70000378",260.0],[22,"40 mm","1 \u00bd","70000379",351.0],[22,"50 mm","2","70000380",605.0],[23,"20 mm","\u00be","70000381",47.0],[23,"25 mm","1","70000382",68.0],[23,"32 mm","1\u00bc","70000383",103.0],[23,"40 mm","1 \u00bd","70000384",153.0],[23,"50 mm","2","70000385",224.0],[24,"15 mm","\u00bd","70000566",101.0],[24,"20 mm","\u00be","70000567",164.0],[24,"25 mm","1","70000568",196.0],[24,"32 mm","1\u00bc","70000569",317.0],[24,"40 mm","1\u00bd","70000570",522.0],[24,"50 mm","2","70000571",939.0],[25,"20 mm","\u00be","70000679",514.0],[25,"25 mm","1","70000680",893.0],[25,"32 mm","1\u00bc","70003330",1439.0],[25,"40 mm","1\u00bd","70003331",2211.0],[25,"50 mm","2","70003332",5242.0],[26,"25 mm","1","70000642",605.0],[26,"32 mm","1\u00bc","70000643",805.0],[26,"40 mm","1\u00bd","70000644",939.0],[26,"50 mm","2","70000645",1477.0],[27,"25 mm","1","70000650",515.0],[27,"32 mm","1\u00bc","70000651",627.0],[27,"40 mm","1\u00bd","70000652",832.0],[27,"50 mm","2","70000653",1178.0],[28,"20 mm","\u00be","70000460",401.0],[28,"25 mm","1","70000461",702.0],[28,"32 mm","1\u00bc","70003263",1206.0],[29,"15 mm","\u00bd","50000989",27.0],[29,"20 mm","\u00be","50000990",41.0],[29,"25 mm","1","50000901",55.0],[29,"32 mm","1\u00bc","50000991",88.0],[29,"40 mm","1\u00bd","50000992",104.0],[29,"50 mm","2","50000993",164.0],[29,"65 mm","2\u00bd","50011267",210.0],[29,"80 mm","3","50011268",233.0],[29,"100 mm","4","50011269",283.0],[30,"15 mm","\u00bd","70000448",166.0],[30,"20 mm","\u00be","70000449",280.0],[30,"25 mm","1","70000450",522.0],[30,"32 mm","1\u00bc","70000451",818.0],[30,"40 mm","1\u00bd","70000452",1462.0],[30,"50 mm","2","70000453",2736.0],[31,"20 mm","\u00be","70005581",441.0],[31,"25 mm","1","70005582",666.0],[31,"32 mm","1\u00bc","70005583",1108.0],[31,"40 mm","1\u00bd","70005584",1701.0],[31,"50 mm","2","70005585",3399.0],[32,"20 mm","\u00be","70000490",484.0],[32,"25 mm","1","70000491",851.0],[32,"32 mm","1\u00bc","70003262",1427.0],[33,"15 x 15 mm","\u00bd x \u00bd","70000586",126.0],[33,"20 x 15 mm","\u00be x \u00bd","70000587",139.0],[33,"20 x 20 mm","\u00be x \u00be","70000588",220.0],[33,"25 x 15 mm","1 x \u00bd","70000589",214.0],[33,"25 x 20 mm","1 x \u00be","70000592",354.0],[33,"25 x 25 mm","1 x 1","70000590",653.0],[33,"32 x 15 mm","1\u00bc x \u00bd","70000593",390.0],[33,"32 x 20 mm","1\u00bc x \u00be","70000594",476.0],[33,"32 x 32 mm","1\u00bc x 1\u00bc","70000591",854.0],[34,"20 x 15 mm","\u00be x \u00bd","70000673",163.0],[35,"15 x 15 x 15 mm","\u00bd x \u00bd x \u00bd","70000530",152.0],[35,"20 x 20 x 15 mm","\u00be x \u00be x \u00bd","70000531",154.0],[35,"20 x 20 x 20 mm","\u00be x \u00be x \u00be","70000534",246.0],[35,"25 x 25 x 15 mm","1 x 1 x \u00bd","70000532",252.0],[35,"25 x 25 x 20 mm","1 x 1 x \u00be","70000533",378.0],[35,"25 x 25 x 25 mm","1 x 1 x 1","70000536",444.0],[35,"32 x 32 x 15 mm","1\u00bc x 1\u00bc x \u00bd","70000535",426.0],[36,"20 x 15 mm","\u00be x \u00bd","70000511",283.0],[36,"25 x 15 mm","1 x \u00bd","70000512",413.0],[36,"25 x 20 mm","1 x \u00be","70000513",413.0],[37,"20 x 15 mm","\u00be x \u00bd","70003254",210.0],[38,"15 mm","\u00bd","70000505",300.0],[38,"20 mm","\u00be","70000506",365.0],[38,"25 mm","1","70000507",685.0],[38,"32 mm","1\u00bc","70000508",1412.0],[38,"40 mm","1\u00bd","70000509",1825.0],[38,"50 mm","2","70000510",3109.0],[38,"65 mm","2\u00bd","70000514",5706.0],[38,"80 mm","3","70000515",6686.0],[39,"20 mm","\u00be","70000595",759.0],[39,"25 mm","1","70000596",1046.0],[40,"15 mm","\u00bd","70000492",291.0],[40,"20 mm","\u00be","70000493",371.0],[40,"25 mm","1","70000494",806.0],[40,"32 mm","1\u00bc","70000495",1426.0],[40,"40 mm","1\u00bd","70000496",1680.0],[40,"50 mm","2","70000497",2690.0],[40,"65 mm","2\u00bd","70000501",3237.0],[40,"80 mm","3","70000502",3812.0],[38,"25 mm","1","70011177",651.0],[41,"15 mm","\u00bd","70011501",230.0],[41,"20 mm","\u00be","70011498",294.0],[41,"25 mm","1","70011497",596.0],[42,"20 x 15 mm","\u00be x \u00bd","70000354",647.0],[42,"25 x 15 mm","1 x \u00bd","70000353",757.0],[43,"20 x 15 mm","\u00be x \u00bd","70000334",1171.0],[44,"20 x 15 mm","\u00be x \u00bd","70000337",1171.0],[45,"20 x 15 mm","\u00be x \u00bd","70000339",1171.0],[46,"20 x 15 mm","\u00be x \u00bd","70000361",744.0],[46,"25 x 15 mm","1 x \u00bd","70000362",906.0],[47,"20 x 15 mm","\u00be x \u00bd","70007676",748.0],[48,"20 x 15 mm","\u00be x \u00bd","70007677",748.0],[49,"20 x 15 mm","\u00be x \u00bd","70007678",748.0],[50,"20 x 15 mm","\u00be x \u00bd","70000386",637.0],[51,"20 x 15 mm","\u00be x \u00bd","70000387",564.0],[52,"15 x 15 x 15 mm","\u00bd x \u00bd x \u00bd","70000390",32.0],[52,"20 x 20 x 15 mm","\u00be x \u00be x \u00bd","70000391",30.0],[53,"15 x 15 mm","\u00bd x \u00bd","70000363",24.0],[53,"15 x 20 mm","\u00bd x \u00be","70000364",25.0],[54,"20 x 15 mm","\u00be x \u00bd","70000498",148.0],[54,"25 x 15 mm","1 x \u00bd","70000499",192.0],[54,"25 x 20 mm","1 x \u00be","70000500",232.0],[55,"20 mm","\u00be","70000597",680.0],[55,"25 mm","1","70000598",877.0],[56,"20 x 15 mm","\u00be x \u00bd","70000672",258.0],[57,"20 x 20 x 15 mm","\u00be x \u00be x \u00bd","70000338",270.0],[58,"20 x 15 mm","\u00be x \u00bd","70000671",327.0],[59,"20 x 15 mm","\u00be x \u00bd","70000276",647.0],[59,"25 x 15 mm","1 x \u00bd","70000275",757.0],[60,"20 x 15 mm","\u00be x \u00bd","70000286",647.0],[60,"25 x 15 mm","1 x \u00bd","70000284",757.0],[61,"20 x 15 mm","\u00be x \u00bd","70000304",647.0],[61,"25 x 15 mm","1 x \u00bd","70000302",757.0],[62,"20 x 15 mm","\u00be x \u00bd","70000348",744.0],[62,"25 x 15 mm","1 x \u00bd","70000347",804.0],[63,"15 mm","\u00bd","50000835",15.0],[63,"20 mm","\u00be","50000631",27.0],[64,"15 mm","\u00bd","70002783",233.0],[64,"20 mm","\u00be","70002784",308.0],[64,"25 mm","1","70002785",431.0],[64,"32 mm","1\u00bc","70002786",804.0],[64,"40 mm","1\u00bd","70002787",1296.0],[64,"50 mm","2","70002788",2109.0],[65,"15 mm","\u00bd","70000355",9.0],[65,"20 mm","\u00be","70000356",11.0],[65,"25 mm","1","70000357",13.0],[65,"32 mm","1\u00bc","70000358",18.0],[65,"40 mm","1\u00bd","70000359",29.0],[65,"50 mm","2","70000360",28.0],[66,"15 mm","\u00bd","50001433",11.0],[66,"20 mm","\u00be","50001434",14.0],[66,"25 mm","1","50001435",15.0],[66,"32 mm","1\u00bc","50001436",14.0],[66,"40 mm","1\u00bd","50001437",14.0],[66,"50 mm","2","50001438",21.0],[66,"80 mm","3","50001440",85.0],[67,"20 mm","\u00be","50000879",14.0],[67,"25 mm","1","50000880",16.0],[68,"15 mm","\u00bd","50000662",4.0],[68,"20 mm","\u00be","50001696",5.0],[68,"25 mm","1","50000688",6.0],[68,"32 mm","1\u00bc","50000634",6.0],[68,"40 mm","1\u00bd","50000689",7.0],[68,"50 mm","2","50000635",9.0],[69,"15 mm","\u00bd","50000429",22.0],[69,"20 mm","\u00be","50000430",22.0],[69,"25 mm","1","50000431",27.0],[69,"32 mm","1\u00bc","50000432",27.0],[69,"40 mm","1\u00bd","50000433",28.0],[69,"50 mm","2","50000434",34.0],[70,"15 mm","\u00bd","50000435",28.0],[70,"20 mm","\u00be","50000436",34.0],[70,"25 mm","1","50000437",43.0],[70,"32 mm","1\u00bc","50000438",49.0],[70,"40 mm","1\u00bd","50000439",57.0],[70,"50 mm","2","50000440",69.0],[71,"15 mm","\u00bd","50001697",4.0],[71,"20 mm","\u00be","50001698",4.0],[71,"25 mm","1","50001699",4.0],[71,"32 mm","1\u00bc","50001700",11.0],[71,"40 mm","1\u00bd","50001701",11.0],[71,"50 mm","2","50001702",18.0],[72,"25 mm","1","50001425",21.0],[72,"32 mm","1\u00bc","50001426",25.0],[72,"40 mm","1\u00bd","50001427",29.0],[72,"50 mm","2","50001428",36.0],[72,"65 mm","2\u00bd","50001429",52.0],[72,"80 mm","3","50001430",68.0],[72,"100 mm","4","50001431",109.0],[72,"150 mm","6","50001432",144.0],[73,"15 ml","","70002470",90.0],[73,"29.5 ml","","70002471",126.0],[73,"59 ml","","70002472",179.0],[74,"50 ml","","70009094",147.0],[74,"100 ml","","70009095",226.0],[74,"200 ml","","70009096",378.0],[74,"500 ml","","70009099",840.0],[74,"1000 ml","","70009100",1628.0],[75,"100 ml","","70011714",230.0],[75,"200 ml","","70011715",380.0],[75,"500 ml","","70011716",875.0],[75,"1000 ml","","70011717",1540.0],[76,"200 ml","","70011730",325.0],[76,"1000 ml","","70007411",1394.0],[77,"65 mm","2\u00bd","70000259",5967.0],[77,"80 mm","3","70000260",8071.0],[77,"100 mm","4","70000261",11709.0],[77,"150 mm","6","70000262",22140.0],[78,"65 mm","2\u00bd","70000263",9944.0],[78,"80 mm","3","70000264",13451.0],[78,"100 mm","4","70000265",19515.0],[78,"150 mm","6","70000266",36898.0],[79,"65 mm","2\u00bd","70000267",8159.0],[79,"80 mm","3","70000268",10964.0],[79,"100 mm","4","70000269",16295.0],[79,"150 mm","6","70000270",34094.0],[80,"65 mm","2\u00bd","70000271",13597.0],[80,"80 mm","3","70000272",18272.0],[80,"100 mm","4","70000273",27157.0],[80,"150 mm","6","70000274",56822.0],[81,"65 mm","2\u00bd","70000621",1042.0],[81,"80 mm","3","70000622",1528.0],[81,"100 mm","4","70000623",2507.0],[81,"150 mm","6","70000624",7320.0],[82,"65 mm","2\u00bd","70001041",1911.0],[82,"80 mm","3","70001042",2953.0],[82,"100 mm","4","70001043",5051.0],[83,"65 mm","2\u00bd","70000628",1465.0],[83,"80 mm","3","70000629",2157.0],[83,"100 mm","4","70000630",3814.0],[83,"150 mm","6","70000631",9645.0],[84,"65 mm","2\u00bd","70000614",662.0],[84,"80 mm","3","70000615",927.0],[84,"100 mm","4","70000616",1451.0],[84,"150 mm","6","70000617",3678.0],[85,"65 x 20 mm","2\u00bdx\u00be","70000343",758.0],[85,"65 x 25 mm","2\u00bdx1","70000344",875.0],[85,"65 x 32 mm","2\u00bdx1\u00bc","70000345",991.0],[85,"65 x 40 mm","2\u00bdx1\u00bd","70000346",1026.0],[85,"65 x 50 mm","2\u00bdx2","70000480",1107.0],[85,"80 x 50 mm","3x2","70000484",1166.0],[85,"80 x 65 mm","3x2\u00bd","70000481",1192.0],[86,"65 x 20 mm","2\u00bdx\u00be","70000413",467.0],[86,"65 x 25 mm","2\u00bdx1","70000414",491.0],[86,"65 x 32 mm","2\u00bdx1\u00bc","70000415",526.0],[86,"65 x 40 mm","2\u00bdx1\u00bd","70000416",560.0],[86,"65 x 50 mm","2\u00bdx2","70000407",584.0],[86,"80 x 50 mm","3x2","70000411",758.0],[86,"80 x 65 mm","3x2\u00bd","70000408",953.0],[87,"150 x 50 mm","6 x 2","70000640",2850.0],[87,"150 x 65 mm","6 x 2\u00bd","70000641",2890.0],[87,"150 x 80 mm","6 x 3","70000638",2918.0],[87,"150 x 100 mm","6 x 4","70000639",2948.0],[88,"150 mm","6","70000661",3042.0],[89,"150 mm","6","70000649",6128.0],[90,"150 mm","6","70000657",6735.0],[91,"65 mm","2\u00bd","70000618",1750.0],[91,"80 mm","3","70000619",2569.0],[91,"100 mm","4","70000620",4361.0],[91,"150 mm","6","70002977",10180.0],[92,"65 mm","2\u00bd","70000608",1536.0],[92,"80 mm","3","70000609",2176.0],[92,"100 mm","4","70000610",3926.0],[93,"65 mm","2\u00bd","70001044",2465.0],[93,"80 mm","3","70001045",3871.0],[93,"100 mm","4","70001046",7031.0],[94,"65 mm","2\u00bd","70000625",2366.0],[94,"80 mm","3","70000626",3516.0],[94,"100 mm","4","70000627",5877.0],[94,"150 mm","6","70002979",13089.0],[95,"65 x 20 mm","2\u00bdx\u00be","70000486",1398.0],[95,"65 x 25 mm","2\u00bdx1","70000487",1456.0],[95,"65 x 32 mm","2\u00bdx1\u00bc","70000488",1514.0],[95,"65 x 40 mm","2\u00bdx1\u00bd","70000489",1574.0],[95,"65 x 50 mm","2\u00bdx2","70000482",1630.0],[95,"80 x 50 mm","3x2","70000485",1840.0],[95,"80 x 65 mm","3x2\u00bd","70000483",1390.0],[96,"65 mm","2\u00bd","70000611",1096.0],[96,"80 mm","3","70000612",1560.0],[96,"100 mm","4","70000613",2386.0],[96,"150 mm","6","70003039",4634.0],[97,"65 x 20 mm","2\u00bdx\u00be","70000417",1080.0],[97,"65 x 25 mm","2\u00bdx1","70000418",1018.0],[97,"65 x 32 mm","2\u00bdx1\u00bc","70000419",875.0],[97,"65 x 40 mm","2\u00bdx1\u00bd","70000420",932.0],[97,"65 x 50 mm","2\u00bdx2","70000409",956.0],[97,"80 x 50 mm","3x2","70000412",1398.0],[97,"80 x 65 mm","3x2\u00bd","70000410",1457.0],[98,"65 x 50 mm","2\u00bd x 2 (CTS)","70000632",582.0],[98,"80 x 50 mm","3 x 2(CTS)","70000633",1178.0],[98,"80 x 65 mm","3 x 2\u00bd","70000635",941.0],[98,"100 x 50 mm","4 x 2(CTS)","70000634",2006.0],[98,"100 x 65 mm","4 x 2\u00bd","70000636",1863.0],[98,"100 x 80 mm","4 x 3","70000637",1662.0],[98,"150 x 65 mm","6 x 2\u00bd","70003041",3067.0],[98,"150 x 80 mm","6 x 3","70003042",2324.0],[98,"150 x 100 mm","6 x 4","70003043",3428.0],[99,"65 mm","2\u00bd","70000665",712.0],[99,"80 mm","3","70000666",1144.0],[99,"100 mm","4","70000667",1933.0],[100,"65 mm","2\u00bd","70000658",675.0],[100,"80 mm","3","70000659",1003.0],[100,"100 mm","4","70000660",1731.0],[100,"150 mm","6","70003044",4370.0],[101,"65 mm","2\u00bd","70000668",1898.0],[101,"80 mm","3","70000669",2875.0],[101,"100 mm","4","70000670",4902.0],[102,"65 mm","2\u00bd","70000646",2279.0],[102,"80 mm","3","70000647",2534.0],[102,"100 mm","4","70000648",4339.0],[102,"150 mm","6","70003040",6774.0],[103,"65 mm","2\u00bd","70000654",2267.0],[103,"80 mm","3","70000655",2605.0],[103,"100 mm","4","70000656",4286.0],[104,"65 mm","2\u00bd","70000662",735.0],[104,"80 mm","3","70000663",1012.0],[104,"100 mm","4","70000664",1904.0],[105,"M12 X 125","","50000629",230.0],[105,"M16 X 125","","50000664",336.0],[105,"M16 X 150","","50000630",387.0],[105,"M16 X 160","","50000665",404.0],[106,"40 mm","1\u00bd","50000049",12371.0],[106,"50 mm","2","50000050",13494.0],[106,"65 mm","2\u00bd","50000051",18275.0],[106,"80 mm","3","50000052",22101.0],[106,"100 mm","4","50000053",23925.0],[106,"150 mm","6","50000054",37005.0],[107,"65 mm","2\u00bd","70003122",5011.0],[107,"80 mm","3","70003123",6840.0],[107,"100 mm","4","70003145",10796.0],[108,"65 mm","2\u00bd","70007516",3172.0],[108,"80 mm","3","70007517",4514.0],[108,"100 mm","4","70007518",8059.0],[109,"25 mm","1","70002956",1500.0],[109,"32 mm","1\u00bc","70002957",2100.0],[109,"40 mm","1\u00bd","70003328",2980.0],[109,"50 mm","2","70003329",4382.0]];
+var GN={};GRP.forEach(function(g){GN[g[0]]=g[1]});
+var ITEMS=ROWS.map(function(r){var t=TYPES[r[0]];return{ti:r[0],g:t[0],title:t[1],size:r[1],inch:r[2],code:r[3],p:r[4],
+  hay:(t[1]+" "+GN[t[0]]+" "+r[1]+" "+r[2]+" "+r[3]+" cpvc ashirvad ashirwad "+t[1].replace(/\s+/g,"")).toLowerCase().replace(/[\u00b0"\u00b7\u201d]/g," ")}});
+var CODEIX={};ITEMS.forEach(function(it){CODEIX[it.code]=it});
+var PIPEG={p11:1,p135:1,p40:1,p80:1};
+ITEMS.forEach(function(it){it.k=PIPEG[it.g]?"cpipe":"cfit"});
+GN.xp="CPVC Pipe";GN.xf="CPVC Fittings";GN.xup="UPVC Pipe";GN.xuf="UPVC Fittings";GN.up="UPVC Pipe (SCH 40 &amp; 80)";GN.uf="UPVC Fittings (SCH 40 &amp; 80)";GN.cv="CPVC Concealed Valve";GN.cu="UPVC Concealed Valve";PIPEG.xp=1;PIPEG.xup=1;PIPEG.up=1;
+function kOfG(g){var u=g==="up"||g==="uf"||g==="xup"||g==="xuf";return u?(PIPEG[g]?"upipe":"ufit"):(PIPEG[g]?"cpipe":"cfit")}
+var EXTT=[["cv", "CPVC Long Concealed Valve"], ["cv", "CPVC Short Concealed Valve"], ["cu", "UPVC Long Concealed Valve"], ["cu", "UPVC Short Concealed Valve"], ["up", "SCH 40 3 MTR"], ["up", "SCH 40 6 MTR"], ["uf", "Elbow 90\u00b0 (SCH 80)"], ["up", "SCH 80 3 MTR"], ["up", "SCH 80 6 MTR"], ["uf", "Elbow 90\u00b0 (SCH 40)"], ["uf", "Elbow Reducer 90\u00b0 (SCH 80)"], ["uf", "Elbow 45\u00b0 (SCH 80)"], ["uf", "Sweep Bend Without Socket (SCH 80)"], ["uf", "Sweep Bend - Socket at Both Sides (SCH 80)"], ["uf", "Stepover Bend (SCH 80)"], ["uf", "Tee (SCH 80)"], ["uf", "Tee (SCH 40)"], ["uf", "Reducer Tee (SCH 80)"]];var EXTR=[[0, "20 mm \u00b7 \u00bd Quarter Turn Spindle \u00b7 Triangle", "\u00be", "50001349", 1823.0], [0, "20 mm \u00b7 \u00bd Quarter Turn Spindle \u00b7 Square", "\u00be", "50001350", 1823.0], [0, "20 mm \u00b7 \u00bd Quarter Turn Spindle \u00b7 Round", "\u00be", "50001351", 2111.0], [0, "20 mm \u00b7 \u00bd Quarter Turn Spindle \u00b7 Flora", "\u00be", "50001541", 2121.0], [0, "20 mm \u00b7 \u00bd Full Turn Spindle \u00b7 Triangle", "\u00be", "50001352", 1828.0], [0, "20 mm \u00b7 \u00bd Full Turn Spindle \u00b7 Square", "\u00be", "50001353", 1828.0], [0, "20 mm \u00b7 \u00bd Full Turn Spindle \u00b7 Round", "\u00be", "50001354", 2111.0], [0, "20 mm \u00b7 \u00bd Full Turn Spindle \u00b7 Flora", "\u00be", "50001542", 2121.0], [0, "20 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Triangle", "\u00be", "50001754", 1823.0], [0, "20 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Square", "\u00be", "50001755", 1823.0], [0, "20 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Round", "\u00be", "50001756", 2111.0], [0, "20 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Flora", "\u00be", "50001766", 2121.0], [0, "20 mm \u00b7 \u00be Full Turn Spindle \u00b7 Triangle", "\u00be", "50001757", 1828.0], [0, "20 mm \u00b7 \u00be Full Turn Spindle \u00b7 Square", "\u00be", "50001758", 1828.0], [0, "20 mm \u00b7 \u00be Full Turn Spindle \u00b7 Round", "\u00be", "50001759", 2111.0], [0, "20 mm \u00b7 \u00be Full Turn Spindle \u00b7 Flora", "\u00be", "50001767", 2121.0], [0, "25 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Triangle", "1", "50001361", 2213.0], [0, "25 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Square", "1", "50001362", 2213.0], [0, "25 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Round", "1", "50001363", 2525.0], [0, "25 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Flora", "1", "50001645", 2545.0], [0, "25 mm \u00b7 \u00be Full Turn Spindle \u00b7 Triangle", "1", "50001364", 2201.0], [0, "25 mm \u00b7 \u00be Full Turn Spindle \u00b7 Square", "1", "50001365", 2201.0], [0, "25 mm \u00b7 \u00be Full Turn Spindle \u00b7 Round", "1", "50001366", 2515.0], [0, "25 mm \u00b7 \u00be Full Turn Spindle \u00b7 Flora", "1", "50001646", 2532.0], [1, "20 mm \u00b7 \u00bd Quarter Turn Spindle \u00b7 Triangle", "\u00be", "50001355", 1636.0], [1, "20 mm \u00b7 \u00bd Quarter Turn Spindle \u00b7 Square", "\u00be", "50001356", 1636.0], [1, "20 mm \u00b7 \u00bd Quarter Turn Spindle \u00b7 Round", "\u00be", "50001357", 1940.0], [1, "20 mm \u00b7 \u00bd Quarter Turn Spindle \u00b7 Flora", "\u00be", "50001543", 1954.0], [1, "20 mm \u00b7 \u00bd Full Turn Spindle \u00b7 Triangle", "\u00be", "50001358", 1637.0], [1, "20 mm \u00b7 \u00bd Full Turn Spindle \u00b7 Square", "\u00be", "50001359", 1637.0], [1, "20 mm \u00b7 \u00bd Full Turn Spindle \u00b7 Round", "\u00be", "50001360", 1940.0], [1, "20 mm \u00b7 \u00bd Full Turn Spindle \u00b7 Flora", "\u00be", "50001644", 1956.0], [1, "20 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Triangle", "\u00be", "50001760", 1636.0], [1, "20 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Square", "\u00be", "50001761", 1636.0], [1, "20 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Round", "\u00be", "50001762", 1940.0], [1, "20 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Flora", "\u00be", "50001768", 1954.0], [1, "20 mm \u00b7 \u00be Full Turn Spindle \u00b7 Triangle", "\u00be", "50001763", 1637.0], [1, "20 mm \u00b7 \u00be Full Turn Spindle \u00b7 Square", "\u00be", "50001764", 1637.0], [1, "20 mm \u00b7 \u00be Full Turn Spindle \u00b7 Round", "\u00be", "50001765", 1940.0], [1, "20 mm \u00b7 \u00be Full Turn Spindle \u00b7 Flora", "\u00be", "50001769", 1956.0], [1, "25 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Triangle", "1", "50001367", 2008.0], [1, "25 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Square", "1", "50001368", 2008.0], [1, "25 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Round", "1", "50001369", 2319.0], [1, "25 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Flora", "1", "50001647", 2337.0], [1, "25 mm \u00b7 \u00be Full Turn Spindle \u00b7 Triangle", "1", "50001370", 1962.0], [1, "25 mm \u00b7 \u00be Full Turn Spindle \u00b7 Square", "1", "50001371", 1962.0], [1, "25 mm \u00b7 \u00be Full Turn Spindle \u00b7 Round", "1", "50001372", 2273.0], [1, "25 mm \u00b7 \u00be Full Turn Spindle \u00b7 Flora", "1", "50001648", 2290.0], [2, "20 mm \u00b7 \u00bd Quarter Turn Spindle \u00b7 Triangle", "\u00be", "50001385", 2046.0], [2, "20 mm \u00b7 \u00bd Quarter Turn Spindle \u00b7 Square", "\u00be", "50001386", 2045.0], [2, "20 mm \u00b7 \u00bd Quarter Turn Spindle \u00b7 Round", "\u00be", "50001387", 2384.0], [2, "20 mm \u00b7 \u00bd Quarter Turn Spindle \u00b7 Flora", "\u00be", "50001653", 2405.0], [2, "20 mm \u00b7 \u00bd Full Turn Spindle \u00b7 Triangle", "\u00be", "50001388", 2057.0], [2, "20 mm \u00b7 \u00bd Full Turn Spindle \u00b7 Square", "\u00be", "50001389", 2057.0], [2, "20 mm \u00b7 \u00bd Full Turn Spindle \u00b7 Round", "\u00be", "50001390", 2394.0], [2, "20 mm \u00b7 \u00bd Full Turn Spindle \u00b7 Flora", "\u00be", "50001654", 2415.0], [2, "20 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Triangle", "\u00be", "50001770", 2356.0], [2, "20 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Square", "\u00be", "50001771", 2356.0], [2, "20 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Round", "\u00be", "50001772", 2739.0], [2, "20 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Flora", "\u00be", "50001782", 2776.0], [2, "20 mm \u00b7 \u00be Full Turn Spindle \u00b7 Triangle", "\u00be", "50001773", 2370.0], [2, "20 mm \u00b7 \u00be Full Turn Spindle \u00b7 Square", "\u00be", "50001774", 2370.0], [2, "20 mm \u00b7 \u00be Full Turn Spindle \u00b7 Round", "\u00be", "50001775", 2754.0], [2, "20 mm \u00b7 \u00be Full Turn Spindle \u00b7 Flora", "\u00be", "50001783", 2773.0], [2, "25 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Triangle", "1", "50001397", 2826.0], [2, "25 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Square", "1", "50001398", 2826.0], [2, "25 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Round", "1", "50001399", 3244.0], [2, "25 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Flora", "1", "50001657", 3265.0], [2, "25 mm \u00b7 \u00be Full Turn Spindle \u00b7 Triangle", "1", "50001400", 2822.0], [2, "25 mm \u00b7 \u00be Full Turn Spindle \u00b7 Square", "1", "50001401", 2822.0], [2, "25 mm \u00b7 \u00be Full Turn Spindle \u00b7 Round", "1", "50001402", 3241.0], [2, "25 mm \u00b7 \u00be Full Turn Spindle \u00b7 Flora", "1", "50001658", 3262.0], [3, "20 mm \u00b7 \u00bd Quarter Turn Spindle \u00b7 Triangle", "\u00be", "50001391", 1846.0], [3, "20 mm \u00b7 \u00bd Quarter Turn Spindle \u00b7 Square", "\u00be", "50001392", 1846.0], [3, "20 mm \u00b7 \u00bd Quarter Turn Spindle \u00b7 Round", "\u00be", "50001393", 2185.0], [3, "20 mm \u00b7 \u00bd Quarter Turn Spindle \u00b7 Flora", "\u00be", "50001655", 2208.0], [3, "20 mm \u00b7 \u00bd Full Turn Spindle \u00b7 Triangle", "\u00be", "50001394", 1853.0], [3, "20 mm \u00b7 \u00bd Full Turn Spindle \u00b7 Square", "\u00be", "50001395", 1853.0], [3, "20 mm \u00b7 \u00bd Full Turn Spindle \u00b7 Round", "\u00be", "50001396", 2197.0], [3, "20 mm \u00b7 \u00bd Full Turn Spindle \u00b7 Flora", "\u00be", "50001656", 2222.0], [3, "20 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Triangle", "\u00be", "50001776", 2110.0], [3, "20 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Square", "\u00be", "50001777", 2110.0], [3, "20 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Round", "\u00be", "50001778", 2515.0], [3, "20 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Flora", "\u00be", "50001784", 2545.0], [3, "20 mm \u00b7 \u00be Full Turn Spindle \u00b7 Triangle", "\u00be", "50001779", 2122.0], [3, "20 mm \u00b7 \u00be Full Turn Spindle \u00b7 Square", "\u00be", "50001780", 2122.0], [3, "20 mm \u00b7 \u00be Full Turn Spindle \u00b7 Round", "\u00be", "50001781", 2524.0], [3, "20 mm \u00b7 \u00be Full Turn Spindle \u00b7 Flora", "\u00be", "50001785", 2513.0], [3, "25 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Triangle", "1", "50001403", 2558.0], [3, "25 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Square", "1", "50001404", 2558.0], [3, "25 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Round", "1", "50001405", 2970.0], [3, "25 mm \u00b7 \u00be Quarter Turn Spindle \u00b7 Flora", "1", "50001659", 2993.0], [3, "25 mm \u00b7 \u00be Full Turn Spindle \u00b7 Triangle", "1", "50001406", 2510.0], [3, "25 mm \u00b7 \u00be Full Turn Spindle \u00b7 Square", "1", "50001407", 2510.0], [3, "25 mm \u00b7 \u00be Full Turn Spindle \u00b7 Round", "1", "50001408", 2925.0], [3, "25 mm \u00b7 \u00be Full Turn Spindle \u00b7 Flora", "1", "50001660", 2947.0], [4, "15 mm", "\u00bd", "70008278", 278.0], [4, "20 mm", "\u00be", "70008279", 349.0], [4, "25 mm", "1", "70008280", 521.0], [4, "32 mm", "1\u00bc", "70008281", 743.0], [4, "40 mm", "1\u00bd", "70008282", 878.0], [4, "50 mm", "2", "70008283", 1215.0], [4, "65 mm", "2\u00bd", "70008302", 1901.0], [4, "80 mm", "3", "70008303", 2453.0], [4, "100 mm", "4", "70008304", 3484.0], [4, "150 mm", "6", "70008305", 6113.0], [4, "219 mm", "8", "70008318", 9293.0], [5, "15 mm", "\u00bd", "70008284", 555.0], [5, "20 mm", "\u00be", "70008285", 698.0], [5, "25 mm", "1", "70008286", 1043.0], [5, "32 mm", "1\u00bc", "70008287", 1485.0], [5, "40 mm", "1\u00bd", "70008288", 1755.0], [5, "50 mm", "2", "70008289", 2430.0], [5, "65 mm", "2\u00bd", "70008306", 3803.0], [5, "80 mm", "3", "70008307", 4905.0], [5, "100 mm", "4", "70008308", 6968.0], [5, "150 mm", "6", "70008309", 12225.0], [5, "219 mm", "8", "70008320", 18585.0], [6, "15 mm", "\u00bd", "70000898", 19.0], [6, "20 mm", "\u00be", "70000899", 21.0], [6, "25 mm", "1", "70000900", 41.0], [6, "32 mm", "1\u00bc", "70000901", 64.0], [6, "40 mm", "1\u00bd", "70000902", 81.0], [6, "50 mm", "2", "70000903", 109.0], [6, "65 mm", "2\u00bd", "70000973", 346.0], [6, "80 mm", "3", "70000974", 503.0], [6, "100 mm", "4", "70000975", 859.0], [6, "150 mm", "6", "70002976", 2146.0], [7, "15 mm", "\u00bd", "70008290", 356.0], [7, "20 mm", "\u00be", "70008291", 446.0], [7, "25 mm", "1", "70008292", 679.0], [7, "32 mm", "1\u00bc", "70008293", 949.0], [7, "40 mm", "1\u00bd", "70008294", 1170.0], [7, "50 mm", "2", "70008295", 1601.0], [7, "65 mm", "2\u00bd", "70008310", 2434.0], [7, "80 mm", "3", "70008311", 3278.0], [7, "100 mm", "4", "70008312", 4804.0], [7, "150 mm", "6", "70008313", 9574.0], [7, "219 mm", "8", "70008319", 13991.0], [8, "15 mm", "\u00bd", "70008296", 713.0], [8, "20 mm", "\u00be", "70008297", 893.0], [8, "25 mm", "1", "70008298", 1358.0], [8, "32 mm", "1\u00bc", "70008299", 1898.0], [8, "40 mm", "1\u00bd", "70008300", 2340.0], [8, "50 mm", "2", "70008301", 3203.0], [8, "65 mm", "2\u00bd", "70008314", 4868.0], [8, "80 mm", "3", "70008315", 6555.0], [8, "100 mm", "4", "70008316", 9608.0], [8, "150 mm", "6", "70008317", 19148.0], [8, "219 mm", "8", "70008321", 27983.0], [9, "15 mm", "\u00bd", "70009060", 16.0], [9, "20 mm", "\u00be", "70009062", 20.0], [9, "25 mm", "1", "70009063", 39.0], [9, "32 mm", "1\u00bc", "70009064", 59.0], [9, "40 mm", "1\u00bd", "70009065", 78.0], [9, "50 mm", "2", "70009066", 106.0], [10, "20 x 15 mm", "\u00be x \u00bd", "70000904", 33.0], [10, "25 x 15 mm", "1 x \u00bd", "70000905", 49.0], [10, "25 x 20 mm", "1 x \u00be", "70000906", 50.0], [11, "15 mm", "\u00bd", "70000922", 19.0], [11, "20 mm", "\u00be", "70000923", 29.0], [11, "25 mm", "1", "70000924", 34.0], [11, "32 mm", "1\u00bc", "70000925", 51.0], [11, "40 mm", "1\u00bd", "70000926", 85.0], [11, "50 mm", "2", "70000927", 133.0], [11, "65 mm", "2\u00bd", "70000964", 305.0], [11, "80 mm", "3", "70000965", 439.0], [11, "100 mm", "4", "70000966", 790.0], [12, "65 mm", "2\u00bd", "70001054", 866.0], [12, "80 mm", "3", "70001053", 1354.0], [12, "100 mm", "4", "70001055", 2740.0], [13, "15 mm", "\u00bd", "70002790", 34.0], [13, "20 mm", "\u00be", "70002791", 55.0], [13, "25 mm", "1", "70002792", 91.0], [13, "32 mm", "1\u00bc", "70002793", 153.0], [13, "40 mm", "1\u00bd", "70003069", 209.0], [13, "50 mm", "2", "70003070", 274.0], [14, "15 mm", "\u00bd", "70000961", 65.0], [14, "20 mm", "\u00be", "70000962", 109.0], [14, "25 mm", "1", "70000963", 204.0], [14, "32 mm (F)", "1\u00bc", "70001065", 340.0], [14, "40 mm (F)", "1\u00bd", "70001066", 534.0], [14, "50 mm (F)", "2", "70001067", 801.0], [15, "15 mm", "\u00bd", "70000942", 20.0], [15, "20 mm", "\u00be", "70000943", 31.0], [15, "25 mm", "1", "70000944", 71.0], [15, "32 mm", "1\u00bc", "70000945", 81.0], [15, "40 mm", "1\u00bd", "70000946", 104.0], [15, "50 mm", "2", "70000947", 155.0], [15, "65 mm", "2\u00bd", "70000980", 470.0], [15, "80 mm", "3", "70000981", 694.0], [15, "100 mm", "4", "70000982", 1156.0], [15, "150 mm", "6", "70002978", 2733.0], [16, "15 mm", "\u00bd", "70009067", 20.0], [16, "20 mm", "\u00be", "70009068", 25.0], [16, "25 mm", "1", "70009069", 53.0], [16, "32 mm", "1\u00bc", "70009070", 74.0], [16, "40 mm", "1\u00bd", "70009071", 98.0], [16, "50 mm", "2", "70009072", 144.0], [16, "65 mm", "2\u00bd", "70000983", 288.0], [16, "80 mm", "3", "70000984", 441.0], [16, "100 mm", "4", "70000985", 786.0], [16, "150 mm", "6", "70000986", 1951.0], [17, "20 x 20 x 15 mm", "\u00be x \u00be x \u00bd", "70000822", 43.0], [17, "25 x 25 x 15 mm", "1 x 1 x \u00bd", "70000823", 65.0], [17, "25 x 25 x 20 mm", "1 x 1 x \u00be", "70000824", 69.0], [17, "32 x 32 x 15 mm", "1\u00bc x 1\u00bc x \u00bd", "70000825", 99.0], [17, "32 x 32 x 20 mm", "1\u00bc x 1\u00bc x \u00be", "70000826", 99.0], [17, "32 x 32 x 25 mm", "1\u00bc x 1\u00bc x 1", "70000827", 105.0], [17, "40 x 40 x 15 mm", "1\u00bd x 1\u00bd x \u00bd", "70000828", 125.0], [17, "40 x 40 x 20 mm", "1\u00bd x 1\u00bd x \u00be", "70000829", 126.0], [17, "40 x 40 x 25 mm", "1\u00bd x 1\u00bd x 1", "70000830", 128.0], [17, "40 x 40 x 32 mm", "1\u00bd x 1\u00bd x 1\u00bc", "70000831", 136.0], [17, "50 x 50 x 15 mm", "2 x 2 x \u00bd", "70000832", 186.0], [17, "50 x 50 x 20 mm", "2 x 2 x \u00be", "70000833", 190.0], [17, "50 x 50 x 25 mm", "2 x 2 x 1", "70000834", 195.0], [17, "50 x 50 x 32 mm", "2 x 2 x 1\u00bc", "70000835", 203.0], [17, "50 x 50 x 40 mm", "2 x 2 x 1\u00bd", "70000836", 206.0], [17, "65 x 65 x 20 mm", "2\u00bd x 2\u00bd x \u00be", "70000844", 426.0], [17, "65 x 65 x 25 mm", "2\u00bd x 2\u00bd x 1", "70000845", 413.0], [17, "65 x 65 x 32 mm", "2\u00bd x 2\u00bd x 1\u00bc", "70000846", 454.0], [17, "65 x 65 x 40 mm", "2\u00bd x 2\u00bd x 1\u00bd", "70000847", 426.0], [17, "65 x 65 x 50 mm", "2\u00bd x 2\u00bd x 2", "70000839", 451.0], [17, "80 x 80 x 50 mm", "3 x 3 x 2", "70000842", 748.0], [17, "80 x 80 x 65 mm", "3 x 3 x 2\u00bd", "70000840", 684.0]];
+
+/* ---- Group / Product : Add, Edit, Delete (browser me save: ashEdits) ---- */
+var BASE_T=TYPES.length,ORIG=[],HAD={},EXT0=1000,mode="c";
+var OV={};try{OV=JSON.parse(localStorage.getItem("ashEdits")||"{}")||{}}catch(e){OV={}}
+OV.at=OV.at||[];OV.dt=OV.dt||[];OV.dp=OV.dp||[];OV.ep=OV.ep||{};OV.ap=OV.ap||[];
+OV.at.forEach(function(a,j){TYPES[BASE_T+j]=[a[0],a[1]]});
+EXTT.forEach(function(t,j){TYPES[EXT0+j]=[t[0],t[1]]});
+EXTR.forEach(function(r){ITEMS.push(mkIt({ti:EXT0+r[0],size:r[1],inch:r[2],code:r[3],p:r[4],oc:r[3]}))});
+ORIG=ITEMS.slice();ORIG.forEach(function(it){it.oc=it.code;HAD[it.ti]=1});
+function saveOV(){try{localStorage.setItem("ashEdits",JSON.stringify(OV))}catch(e){}}
+function mkIt(o){var t=TYPES[o.ti],n={ti:o.ti,g:t[0],title:t[1],size:o.size,inch:o.inch,code:o.code,p:o.p,oc:o.oc,k:kOfG(t[0])};
+  n.hay=(t[1]+" "+GN[t[0]]+" "+n.size+" "+n.inch+" "+n.code+" "+(kOfG(t[0]).charAt(0)==="u"?"upvc":"cpvc")+" ashirvad ashirwad "+t[1].replace(/\s+/g,"")).toLowerCase().replace(/[\u00b0"\u00b7\u201d]/g," ");return n}
+function rebuildItems(){
+  ITEMS.length=0;
+  ORIG.forEach(function(it){
+    if(OV.dt.indexOf(it.ti)&gt;=0||OV.dp.indexOf(it.oc)&gt;=0)return;
+    var e=OV.ep[it.oc];
+    ITEMS.push(e?mkIt({ti:it.ti,size:e.size,inch:e.inch,code:e.code,p:e.p,oc:it.oc}):it)});
+  OV.ap.forEach(function(a){if(OV.dt.indexOf(a.ti)&gt;=0||!TYPES[a.ti])return;ITEMS.push(mkIt({ti:a.ti,size:a.size,inch:a.inch,code:a.code,p:+a.p,oc:a.id}))});
+  ITEMS.forEach(function(it){if(/^Elbow 45\u00b0/.test(TYPES[it.ti][1])&amp;&amp;it.hay.indexOf("shoe")&lt;0)it.hay+=" shoe 45 shoe45"});
+  CODEIX={};ITEMS.forEach(function(it){CODEIX[it.code]=it});
+}
+rebuildItems();
+var DN={cpipe:"CPVC Pipe",cfit:"CPVC Fittings",upipe:"UPVC Pipe",ufit:"UPVC Fittings"};
+var sub="pipe",fitCat=null,edIdx=-1,sel=null,cur=[],gst=18,addG=false,pEd=null,armK="",lsv=null;
+var NAMES={};try{NAMES=JSON.parse(localStorage.getItem("ashNames")||"{}")||{}}catch(e){NAMES={}}
+function saveN(){try{localStorage.setItem("ashNames",JSON.stringify(NAMES))}catch(e){}}
+function defName(ti){var t=TYPES[ti];if(ti&gt;=BASE_T)return t[1];if(PIPEG[t[0]]){var m=t[1].match(/(SDR [\d.]+|SCH \d+)/i),n=t[1].match(/(\d+) ?mtr/i);if(m&amp;&amp;n)return m[1].toUpperCase()+" "+n[1]+" MTR"}return t[0]==="f11"&amp;&amp;!/SDR|SCH/.test(t[1])?t[1]+" (SDR 11)":t[1]}
+function nkey(ti){return ti&gt;=BASE_T?"#"+ti:defName(ti)}
+function dd(ti){var d=defName(ti);return /^Elbow 45\u00b0/.test(TYPES[ti][1])?d.replace("Elbow 45\u00b0","Elbow 45\u00b0 / Shoe 45"):d}
+function dn(ti){return NAMES[nkey(ti)]||dd(ti)}
+var $=function(i){return document.getElementById(i)};
+function fmt(n){return Number(n).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function esc(t){return String(t).replace(/[&amp;&lt;&gt;"]/g,function(c){return{"&amp;":"&amp;amp;","&lt;":"&amp;lt;","&gt;":"&amp;gt;",'"':"&amp;quot;"}[c]})}
+/* ---- DISC TABLE (browser me save) : key = group (p11..) ya c:CODE ---- */
+var DT={};try{DT=JSON.parse(localStorage.getItem("ashDiscTable")||"{}")||{}}catch(e){DT={}}
+function dval(k){var v=parseFloat(DT[k]);return isNaN(v)||v&lt;0?0:(v&gt;100?100:v)}
+function applyDisc(it){
+  var sk="c:"+it.code,v,tag="Disc table \u00b7 ";
+  if(DT[sk]!==undefined&amp;&amp;DT[sk]!==""){v=dval(sk);tag+="Special \u00b7 "+it.code}else{v=dval(it.k);tag+=DN[it.k]}
+  $("d1").value=v;$("dTag").textContent=tag;
+}
+function bnd(it){return /^[CU]PVC\b/.test(TYPES[it.ti][1])?"":(it.k.charAt(0)==="u"?"UPVC ":"CPVC ")}
+function isFit(it){return it.k.slice(1)==="fit"}
+function curKind(){return (mode==="u"?"u":"c")+(sub==="pipe"?"pipe":"fit")}
+function label(it){return it.size+(it.inch?" ("+it.inch+'")':"")+" "+bnd(it)+(isFit(it)?dn(it.ti):"Pipe "+dn(it.ti))}
+function find(raw){
+  var q=raw.toLowerCase().replace(/[\u00b0"\u00b7\u201d]/g," ").replace(/\bmm\b/g," ").trim();
+  var tk=q.split(/\s+/).filter(Boolean);
+  return ITEMS.filter(function(it){return tk.every(function(t){
+    if(/^\d+$/.test(t))return new RegExp("(^|\\D)"+t+"(\\D|$)").test(it.hay)||(t.length&gt;=5&amp;&amp;it.code.indexOf(t)&gt;=0);
+    return it.hay.indexOf(t)&gt;=0})});
+}
+function same(a,b){return !!(a&amp;&amp;b&amp;&amp;a.code===b.code)}
+function itemH(it,i,showT){
+  return '&lt;button class="item'+(same(sel,it)?" sel":"")+'" data-i="'+i+'" type="button"&gt;&lt;span&gt;&lt;b&gt;'+esc(it.size)+'&lt;/b&gt;'+(it.inch?' ('+esc(it.inch)+'")':'')+(showT?' '+esc(bnd(it)+(isFit(it)?dn(it.ti):"Pipe "+dn(it.ti))):'')+'&lt;br&gt;&lt;span class="code"&gt;'+it.code+'&lt;/span&gt;&lt;/span&gt;&lt;b&gt;\u20b9 '+fmt(it.p)+'&lt;/b&gt;&lt;/button&gt;';
+}
+function edRow(ti){return '&lt;div class="crow"&gt;&lt;input class="edin" id="edIn" value="'+esc(dn(ti))+'"&gt;&lt;button class="edb" data-sv="'+ti+'" type="button"&gt;\u2713&lt;/button&gt;&lt;button class="edb" data-rs="'+ti+'" type="button"&gt;\u21ba&lt;/button&gt;&lt;button class="edb" data-cx="1" type="button"&gt;\u2715&lt;/button&gt;&lt;/div&gt;'}
+function groupsOf(kind){var o=[];for(var ti=0;ti&lt;TYPES.length;ti++){if(!TYPES[ti]||OV.dt.indexOf(ti)&gt;=0)continue;if(ti&lt;BASE_T&amp;&amp;!HAD[ti])continue;if(kOfG(TYPES[ti][0])!==kind)continue;o.push(ti)}return o}
+function delB(key,attr){var on=armK===key;return '&lt;button class="edb del'+(on?' arm':'')+'" '+attr+' type="button" aria-label="Delete"&gt;'+(on?'Pakka?':'\uD83D\uDDD1')+'&lt;/button&gt;'}
+function arm(key){armK=key;renderRes();setTimeout(function(){if(armK===key){armK="";if(pEd===null&amp;&amp;edIdx===-1&amp;&amp;!addG)renderRes()}},3000)}
+function pForm(it){
+  var v=function(x){return x==null?"":esc(x)};
+  return '&lt;div class="pf"&gt;&lt;div class="pfr"&gt;&lt;input class="edin" id="pfS" placeholder="Size (jaise 15 mm)" value="'+v(it&amp;&amp;it.size)+'"&gt;&lt;input class="edin" id="pfI" placeholder="Inch (jaise \u00bd)" value="'+v(it&amp;&amp;it.inch)+'"&gt;&lt;/div&gt;&lt;div class="pfr"&gt;&lt;input class="edin" id="pfC" inputmode="numeric" placeholder="Code" value="'+v(it&amp;&amp;it.code)+'"&gt;&lt;input class="edin" id="pfP" inputmode="decimal" placeholder="Price (MRP)" value="'+v(it?it.p:"")+'"&gt;&lt;/div&gt;&lt;div class="pfm" id="pfM"&gt;&lt;/div&gt;&lt;div class="pfb"&gt;&lt;button class="edb" data-ps="'+(it?esc(it.oc):"new")+'" type="button"&gt;\u2713 Save&lt;/button&gt;&lt;button class="edb" data-pc="1" type="button"&gt;\u2715 Band&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;'}
+function saveP(oc){
+  var s=($("pfS").value||"").trim(),i=($("pfI").value||"").trim(),c=($("pfC").value||"").trim(),p=parseFloat(String($("pfP").value).replace(/,/g,"")),m=$("pfM");
+  if(!s||!c||isNaN(p)||p&lt;0){m.textContent="Size, Code aur Price zaroori hain";return}
+  if(ITEMS.some(function(x){return x.code===c&amp;&amp;x.oc!==oc})){m.textContent="Ye code pehle se hai";return}
+  if(oc==="new"){OV.ap.push({id:"n"+Date.now(),ti:fitCat,size:s,inch:i,code:c,p:p})}
+  else{var a=null;OV.ap.forEach(function(x){if(x.id===oc)a=x});
+    if(a){a.size=s;a.inch=i;a.code=c;a.p=p}else OV.ep[oc]={size:s,inch:i,code:c,p:p}}
+  saveOV();rebuildItems();if(sel&amp;&amp;sel.oc===oc)sel=null;pEd=null;renderRes()}
+function delP(oc){
+  var it=null,k=-1;ITEMS.forEach(function(x){if(x.oc===oc)it=x});OV.ap.forEach(function(x,j){if(x.id===oc)k=j});
+  if(k&gt;=0)OV.ap.splice(k,1);else{if(OV.dp.indexOf(oc)&lt;0)OV.dp.push(oc);delete OV.ep[oc]}
+  saveOV();
+  if(it){var ck="c:"+it.code;if(DT[ck]!==undefined||(Array.isArray(DT._spc)&amp;&amp;DT._spc.indexOf(it.code)&gt;=0)){delete DT[ck];if(Array.isArray(DT._spc))DT._spc=DT._spc.filter(function(z){return z!==it.code});try{localStorage.setItem("ashDiscTable",JSON.stringify(DT))}catch(e){}}}
+  rebuildItems();if(sel&amp;&amp;sel.oc===oc)sel=null;renderRes()}
+function nameList(kind){
+  var cnt={};ITEMS.forEach(function(it){if(it.k===kind)cnt[it.ti]=(cnt[it.ti]||0)+1});
+  var ix=groupsOf(kind).sort(function(a,b){if(kind.slice(1)==="pipe")return a-b;return dn(a).toLowerCase()&lt;dn(b).toLowerCase()?-1:1});
+  var add=addG?'&lt;div class="crow"&gt;&lt;input class="edin" id="agIn" placeholder="Naye group ka naam"&gt;&lt;button class="edb" data-agsv="1" type="button"&gt;\u2713&lt;/button&gt;&lt;button class="edb" data-agcx="1" type="button"&gt;\u2715&lt;/button&gt;&lt;/div&gt;':'&lt;button class="edb" data-ag="1" type="button" style="width:100%;padding:10px;font-size:13px"&gt;+ Naya group&lt;/button&gt;';
+  return '&lt;div class="empty"&gt;'+(kind.slice(1)==="pipe"?"Pipe":"Fitting")+' ka naam chuniye (ya upar search karein). \u270e se naam badal sakte hain.&lt;/div&gt;'+add+ix.map(function(ti){
+    if(edIdx===ti)return edRow(ti);
+    return '&lt;div class="crow"&gt;&lt;button class="item" data-fc="'+ti+'" type="button"&gt;&lt;span&gt;&lt;b&gt;'+esc(dn(ti))+'&lt;/b&gt;&lt;/span&gt;&lt;span class="code"&gt;'+(cnt[ti]||0)+' size&lt;/span&gt;&lt;/button&gt;&lt;button class="edb" data-ed="'+ti+'" type="button"&gt;\u270e&lt;/button&gt;'+delB("g"+ti,'data-dg="'+ti+'"')+'&lt;/div&gt;'}).join("")
+    +(Object.keys(NAMES).length?'&lt;button class="edb" data-rsa="1" type="button" style="width:100%;padding:10px;font-size:13px"&gt;\u21ba Sab naam reset&lt;/button&gt;':"");
+}
+function saveName(ti){var x=$("edIn"),v=x?(x.value||"").trim():"",d=dd(ti),nk=nkey(ti);if(!v||v===d)delete NAMES[nk];else NAMES[nk]=v;saveN();edIdx=-1;renderRes();if(sel)$("selT").textContent=label(sel)}
+function renderRes(){
+  var v=$("q").value.trim(),h="";cur=[];
+  if(v){
+    var f=find(v);
+    if(!f.length)h='&lt;div class="empty"&gt;Koi match nahi&lt;/div&gt;';
+    else{cur=f.slice(0,200);cur.forEach(function(it,i){h+=itemH(it,i,true)});if(f.length&gt;200)h+='&lt;div class="empty"&gt;Pehle 200 dikh rahe hain, search chhota karo&lt;/div&gt;'}
+  }else if(fitCat===null){h=nameList(curKind())}
+  else{
+    h='&lt;div class="crow"&gt;&lt;button class="item" data-back="1" type="button"&gt;&lt;span&gt;&lt;b&gt;'+esc(dn(fitCat))+'&lt;/b&gt;&lt;/span&gt;&lt;b&gt;\u2190 Sab '+(sub==="pipe"?"pipe":"fitting")+'&lt;/b&gt;&lt;/button&gt;&lt;/div&gt;';
+    h+=pEd==="new"?pForm(null):'&lt;button class="edb" data-pa="1" type="button" style="width:100%;padding:10px;font-size:13px"&gt;+ Naya product&lt;/button&gt;';
+    var any=false;
+    ITEMS.forEach(function(it){if(it.ti===fitCat){any=true;cur.push(it);
+      if(pEd===it.oc)h+=pForm(it);
+      else h+='&lt;div class="crow"&gt;'+itemH(it,cur.length-1,true)+'&lt;button class="edb" data-pe="'+esc(it.oc)+'" type="button"&gt;\u270e&lt;/button&gt;'+delB("p"+it.oc,'data-pd="'+esc(it.oc)+'"')+'&lt;/div&gt;'}});
+    if(!any&amp;&amp;pEd!=="new")h+='&lt;div class="empty"&gt;Is group me abhi koi product nahi. Upar + Naya product se jodo.&lt;/div&gt;';
+  }
+  $("res").innerHTML=h;
+  if(v&amp;&amp;cur.length===1&amp;&amp;h.indexOf("Pehle 200")&lt;0)pick(cur[0],true);
+  else if(sel&amp;&amp;!cur.some(function(x){return same(sel,x)})&amp;&amp;v){sel=null;closeCalc()}
+}
+function openCalc(){$("calc").style.display="block";$("cbd").hidden=false}
+function closeCalc(){$("calc").style.display="none";$("cbd").hidden=true}
+function num(id){var v=parseFloat($(id).value);if(isNaN(v)||v&lt;0)v=0;if(v&gt;100)v=100;return v}
+function pick(it,silent){
+  sel=it;openCalc();
+  $("rng").textContent="ASHIRVAD \u00b7 "+GN[it.g].toUpperCase();
+  $("selT").textContent=label(it);$("selC").textContent=it.code;$("cp").textContent="COPY CODE";
+  $("pl").textContent="\u20b9 "+fmt(it.p);
+  applyDisc(it);
+  if(!silent)renderRes();
+  calc();
+}
+function calc(){
+  if(!sel)return;
+  var p=sel.p,d1=num("d1"),d2=num("d2"),d3=num("d3");
+  var a=p*(1-d1/100),b=a*(1-d2/100),c=b*(1-d3/100),g=c*(1+gst/100);
+  $("net").textContent="\u20b9 "+fmt(g);
+  $("td").textContent=fmt((1-(1-d1/100)*(1-d2/100)*(1-d3/100))*100)+" %";
+  $("bk").innerHTML="Price list: "+fmt(p)+"&lt;br&gt;DISC "+d1+"% \u2192 "+fmt(a)+"&lt;br&gt;A/D "+d2+"% \u2192 "+fmt(b)+"&lt;br&gt;C/D "+d3+"% \u2192 "+fmt(c)+"&lt;br&gt;GST "+gst+"% \u2192 &lt;b&gt;"+fmt(g)+"&lt;/b&gt;";
+  try{localStorage.setItem("ashSelfit",JSON.stringify({d2:d2,d3:d3,g:gst}))}catch(e){}
+}
+function setG(v){gst=v;$("g0").classList.toggle("on",v===0);$("g18").classList.toggle("on",v===18);calc()}
+$("q").addEventListener("input",renderRes);
+function setSub(m){sub=m;fitCat=null;edIdx=-1;addG=false;pEd=null;armK="";sel=null;closeCalc();$("q").value="";$("sPIPE").classList.toggle("on",m==="pipe");$("sFIT").classList.toggle("on",m==="fit");renderRes()}
+$("sPIPE").onclick=function(){setSub("pipe")};$("sFIT").onclick=function(){setSub("fit")};
+function setMode(m){mode=m;fitCat=null;edIdx=-1;addG=false;pEd=null;armK="";sel=null;lsv=null;closeCalc();$("q").value="";$("mCPVC").classList.toggle("on",m==="c");$("mSCH").classList.toggle("on",m==="u");document.body.classList.toggle("um",m==="u");renderRes()}
+$("mCPVC").onclick=function(){setMode("c")};$("mSCH").onclick=function(){setMode("u")};
+$("res").addEventListener("click",function(e){
+  var t=e.target;if(!t||!t.closest)return;
+  var fc=t.closest("[data-fc]");if(fc){lsv={r:$("res").scrollTop,w:window.pageYOffset||0};fitCat=+fc.getAttribute("data-fc");edIdx=-1;pEd=null;armK="";renderRes();$("res").scrollTop=0;return}
+  if(t.closest("[data-back]")){fitCat=null;sel=null;pEd=null;armK="";closeCalc();renderRes();if(lsv){$("res").scrollTop=lsv.r;try{window.scrollTo(0,lsv.w)}catch(e){}}return}
+  var ed=t.closest("[data-ed]");if(ed){edIdx=+ed.getAttribute("data-ed");renderRes();var x=$("edIn");if(x){x.focus();x.select()}return}
+  var sv=t.closest("[data-sv]");if(sv){saveName(+sv.getAttribute("data-sv"));return}
+  var rs=t.closest("[data-rs]");if(rs){delete NAMES[nkey(+rs.getAttribute("data-rs"))];saveN();edIdx=-1;renderRes();if(sel)$("selT").textContent=label(sel);return}
+  if(t.closest("[data-cx]")){edIdx=-1;renderRes();return}
+  if(t.closest("[data-rsa]")){NAMES={};saveN();edIdx=-1;renderRes();if(sel)$("selT").textContent=label(sel);return}
+  var ag=t.closest("[data-ag]");if(ag){addG=true;edIdx=-1;pEd=null;armK="";renderRes();var x1=$("agIn");if(x1)x1.focus();return}
+  if(t.closest("[data-agcx]")){addG=false;renderRes();return}
+  var agsv=t.closest("[data-agsv]");if(agsv){var nm=($("agIn").value||"").trim();if(!nm){$("agIn").focus();return}
+    var gk=(mode==="u"?"xu":"x")+(sub==="pipe"?"p":"f"),ni=BASE_T+OV.at.length;OV.at.push([gk,nm]);TYPES[ni]=[gk,nm];saveOV();addG=false;renderRes();return}
+  var dg=t.closest("[data-dg]");if(dg){var gt=+dg.getAttribute("data-dg");
+    if(armK!=="g"+gt){arm("g"+gt);return}
+    armK="";if(OV.dt.indexOf(gt)&lt;0)OV.dt.push(gt);saveOV();rebuildItems();if(sel&amp;&amp;sel.ti===gt){sel=null;closeCalc()}renderRes();return}
+  if(t.closest("[data-pa]")){pEd="new";armK="";renderRes();var y1=$("pfS");if(y1)y1.focus();return}
+  var pe=t.closest("[data-pe]");if(pe){pEd=pe.getAttribute("data-pe");armK="";renderRes();var y2=$("pfS");if(y2)y2.focus();return}
+  if(t.closest("[data-pc]")){pEd=null;renderRes();return}
+  var ps=t.closest("[data-ps]");if(ps){saveP(ps.getAttribute("data-ps"));return}
+  var pd=t.closest("[data-pd]");if(pd){var poc=pd.getAttribute("data-pd");if(armK!=="p"+poc){arm("p"+poc);return}armK="";delP(poc);return}
+  var b=t.closest(".item");if(b&amp;&amp;b.dataset.i!==undefined)pick(cur[+b.dataset.i])});
+["d1","d2","d3"].forEach(function(i){$(i).addEventListener("input",calc)});
+document.querySelectorAll(".stp button").forEach(function(b){b.addEventListener("click",function(){
+  var el=$(b.dataset.s),v=(parseFloat(el.value)||0)+parseFloat(b.dataset.d);
+  el.value=Math.max(0,Math.min(100,Math.round(v*100)/100));calc()})});
+$("g0").onclick=function(){setG(0)};$("g18").onclick=function(){setG(18)};
+$("cclose").onclick=closeCalc;$("cbd").onclick=closeCalc;
+$("cp").onclick=function(){
+  var t=$("selC").textContent,b=$("cp");
+  function ok(){b.textContent="COPIED \u2713";setTimeout(function(){b.textContent="COPY CODE"},1500)}
+  function fb(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(a)}
+  if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
+};
+$("back").onclick=function(){try{parent.postMessage({ash:"close"},"*")}catch(e){}};
+try{var sv=JSON.parse(localStorage.getItem("ashSelfit")||"null");if(sv){$("d2").value=sv.d2||0;$("d3").value=sv.d3||0;gst=sv.g===0?0:18}}catch(e){}
+/* ---- DISC TABLE panel ---- */
+(function(){
+  var v=$("dtv"),body=$("dtBody"),closedS={},rt=null,svT=null;
+  function isC(k){return closedS[k]===undefined?true:closedS[k]}
+  function rowH(k,label){return '&lt;div class="dtr"&gt;&lt;label for="dt_'+k+'"&gt;'+label+'&lt;/label&gt;&lt;span class="dtin"&gt;&lt;input id="dt_'+k+'" data-k="'+k+'" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="0" value="'+(DT[k]===undefined?"":DT[k])+'"&gt;&lt;i&gt;%&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;'}
+  function spCodes(){var a=Array.isArray(DT._spc)?DT._spc.slice():[];Object.keys(DT).forEach(function(k){if(k.indexOf("c:")===0){var c=k.slice(2);if(a.indexOf(c)&lt;0)a.push(c)}});return a}
+  function spcBlock(g){
+    var h='&lt;div class="dtsub"&gt;Special product (alag disc) \u00b7 code se search&lt;/div&gt;&lt;div class="dtr"&gt;&lt;input class="spq" data-sq="'+g+'" type="search" placeholder="Code ya naam likho (jaise 70000538)" autocomplete="off"&gt;&lt;/div&gt;&lt;div class="spres" data-sr="'+g+'"&gt;&lt;/div&gt;';
+    var list=spCodes().filter(function(c){var it=CODEIX[c];return it&amp;&amp;it.k===g});
+    if(list.length)list.forEach(function(c){var it=CODEIX[c];
+      h+='&lt;div class="dtr spc"&gt;&lt;span class="spd"&gt;&lt;b&gt;'+esc(c)+'&lt;/b&gt;&lt;small&gt;'+esc(label(it))+'&lt;/small&gt;&lt;/span&gt;&lt;span class="dtin"&gt;&lt;input id="dt_c:'+c+'" data-k="c:'+c+'" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="0" value="'+(DT["c:"+c]===undefined?"":DT["c:"+c])+'"&gt;&lt;i&gt;%&lt;/i&gt;&lt;/span&gt;&lt;button type="button" class="sprm" data-rc="'+c+'" aria-label="Hatao"&gt;\u2715&lt;/button&gt;&lt;/div&gt;'});
+    else h+='&lt;div class="dtnote" style="padding:8px 12px;margin:0"&gt;Abhi koi special product nahi. Upar code likho aur list me se chuno. Khali = Other wala disc.&lt;/div&gt;';
+    return h}
+  function sugs(inp){
+    var g=inp.getAttribute("data-sq"),box=body.querySelector('[data-sr="'+g+'"]'),q=inp.value.toLowerCase().replace(/[\u00b0"]/g," ").trim();
+    if(!box)return;if(q.length&lt;2){box.innerHTML="";return}
+    var tk=q.split(/\s+/).filter(function(t){return t&amp;&amp;t!=="mm"}),have=spCodes(),out=[];
+    for(var j=0;j&lt;ITEMS.length&amp;&amp;out.length&lt;8;j++){var it=ITEMS[j];if(it.k!==g||have.indexOf(it.code)&gt;=0)continue;
+      var ok=true;for(var t=0;t&lt;tk.length;t++)if(it.hay.indexOf(tk[t])&lt;0){ok=false;break}
+      if(ok)out.push(it)}
+    box.innerHTML=out.length?out.map(function(it){return '&lt;button type="button" class="spsug" data-add="'+it.code+'"&gt;&lt;span&gt;&lt;b&gt;'+esc(it.code)+'&lt;/b&gt;&lt;small&gt;'+esc(label(it))+'&lt;/small&gt;&lt;/span&gt;&lt;span&gt;\u20b9 '+fmt(it.p)+'&lt;/span&gt;&lt;/button&gt;'}).join(""):'&lt;div class="dtnote" style="padding:6px 12px;margin:0"&gt;Is section me koi product nahi mila&lt;/div&gt;'}
+  function build(){
+    var h='&lt;p class="dtnote"&gt;Yahan jo DISC % daloge wahi product select karne par DISC % me apne aap aayega. Khali = 0. Har badlav apne aap save hota hai, upar SAVE se pakka kar sakte ho. Jis section ka disc chahiye uske naam par dabao. Har section me special product ko code se search karke Add karo aur uska alag disc rakho.&lt;/p&gt;';
+    [["cpipe","CPVC Pipe"],["cfit","CPVC Fittings"],["upipe","UPVC Pipe"],["ufit","UPVC Fittings"]].forEach(function(gr){var k=gr[0];
+      h+='&lt;div class="dts'+(isC(k)?" closed":"")+'" data-g="'+k+'"&gt;&lt;h3 class="dtsh"&gt;&lt;span&gt;'+esc(gr[1])+'&lt;/span&gt;&lt;i class="chev"&gt;\u25be&lt;/i&gt;&lt;/h3&gt;&lt;div class="dtsb"&gt;'+rowH(k,"&lt;b&gt;Other&lt;/b&gt; &lt;small&gt;(special product ke alawa sab)&lt;/small&gt;")+spcBlock(k)+'&lt;/div&gt;&lt;/div&gt;'});
+    h+='&lt;button id="dtSave2" class="dtsave2" type="button"&gt;SAVE&lt;/button&gt;';
+    body.innerHTML=h}
+  function save(){var ok=false;try{var j=JSON.stringify(DT);localStorage.setItem("ashDiscTable",j);ok=localStorage.getItem("ashDiscTable")===j}catch(e){ok=false}return ok}
+  function doSave(){var ok=save(),b1=$("dtSave"),b2=$("dtSave2"),t=ok?"\u2713 Saved":"Save nahi hua";
+    b1.textContent=t;if(b2)b2.textContent=ok?"\u2713 Saved":"Save nahi hua (is browser me storage band hai)";
+    clearTimeout(svT);svT=setTimeout(function(){b1.textContent="SAVE";var c=$("dtSave2");if(c)c.textContent="SAVE"},1800)}
+  function rebuild(){var st=body.scrollTop;build();body.scrollTop=st}
+  function refresh(){if(sel){applyDisc(sel);calc()}}
+  function setK(k,val){if(val===""||val===null)delete DT[k];else DT[k]=val;save();if(sel&amp;&amp;(sel.k===k||k==="c:"+sel.code)){applyDisc(sel);calc()}}
+  body.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute)return;if(t.classList&amp;&amp;t.classList.contains("spq")){sugs(t);return}if(t.getAttribute("data-k"))setK(t.getAttribute("data-k"),t.value)});
+  body.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;
+    if(t.id==="dtSave2"){doSave();return}
+    var ad=t.closest("button[data-add]");
+    if(ad){var cd=ad.getAttribute("data-add"),a2=spCodes();if(a2.indexOf(cd)&lt;0)a2.push(cd);DT._spc=a2;save();rebuild();var f2=$("dt_c:"+cd);if(f2)f2.focus();return}
+    var rc=t.closest("button[data-rc]");
+    if(rc){var c2=rc.getAttribute("data-rc");delete DT["c:"+c2];DT._spc=spCodes().filter(function(z){return z!==c2});save();rebuild();refresh();return}
+    var sh=t.closest(".dtsh");
+    if(sh){var sec=sh.parentNode;sec.classList.toggle("closed");closedS[sec.getAttribute("data-g")]=sec.classList.contains("closed")}});
+  $("dtBtn").addEventListener("click",function(){build();v.hidden=false;body.scrollTop=0});
+  $("dtX").addEventListener("click",function(){v.hidden=true});
+  $("dtSave").addEventListener("click",doSave);
+  $("dtReset").addEventListener("click",function(){var b=$("dtReset");
+    if(rt){clearTimeout(rt);rt=null;b.textContent="Reset";DT={};save();build();refresh();return}
+    b.textContent="Pakka? Dobara dabao";rt=setTimeout(function(){rt=null;b.textContent="Reset"},3000)});
+})();
+setG(gst);renderRes();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</textarea>
 <textarea id="astSrc" hidden>&lt;!DOCTYPE html>
 &lt;html lang="hi">
 &lt;head>
@@ -595,6 +1009,9 @@ h1{font-size:17px;margin:4px 0 2px}
 .net small{display:block;opacity:.85;font-size:12px}
 .net .v{font-size:34px;font-weight:800}
 .bk{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.6}
+.tdv{text-align:center;line-height:1.15;padding:4px 8px;border-radius:10px;background:rgba(34,197,94,.14)}
+.tdv small{display:block;font-size:10.5px;font-weight:700;color:var(--mut)}
+.tdv b{font-size:18px;color:var(--ok)}
 .empty{color:var(--mut);font-size:13px;padding:6px 0}
 
 .pimgrow{display:flex;align-items:center;justify-content:center;gap:10px}
@@ -706,7 +1123,7 @@ h1{font-size:17px;margin:4px 0 2px}
 &lt;div class="stp">&lt;button data-s="d3" data-d="-1">−&lt;/button>&lt;input id="d3" type="number" inputmode="decimal" min="0" max="100" step="any" value="0">&lt;button data-s="d3" data-d="1">+&lt;/button>&lt;/div>&lt;/div>
 
 &lt;div class="row">&lt;span class="lbl">GST %&lt;/span>
-&lt;div class="gst">&lt;button id="g0">0&lt;/button>&lt;button id="g18">18&lt;/button>&lt;/div>&lt;/div>
+&lt;div class="gst">&lt;button id="g0">0&lt;/button>&lt;button id="g18">18&lt;/button>&lt;/div>&lt;div class="tdv">&lt;small>TOTAL DISC&lt;/small>&lt;b id="td">-&lt;/b>&lt;/div>&lt;/div>
 
 &lt;div class="net">&lt;small>NET RATE (per pc)&lt;/small>&lt;div class="v" id="net">&lt;/div>&lt;/div>
 &lt;div class="bk" id="bk">&lt;/div>
@@ -1031,7 +1448,7 @@ function calc(){
   if(!sel)return;
   var p=pr(sel),d1=num("d1"),d2=num("d2"),d3=num("d3");
   var a=p*(1-d1/100),b=a*(1-d2/100),c=b*(1-d3/100),g=c*(1+gst/100);
-  $("net").textContent="₹ "+fmt(g);
+  $("net").textContent="₹ "+fmt(g);$("td").textContent=fmt((1-(1-d1/100)*(1-d2/100)*(1-d3/100))*100)+" %";
   $("bk").innerHTML="Price list: "+fmt(p)+"&lt;br>DISC "+d1+"% → "+fmt(a)+"&lt;br>A/D "+d2+"% → "+fmt(b)+"&lt;br>C/D "+d3+"% → "+fmt(c)+"&lt;br>GST "+gst+"% → &lt;b>"+fmt(g)+"&lt;/b>";
   try{localStorage.setItem("astSelfit",JSON.stringify({d1:d1,d2:d2,d3:d3,g:gst}))}catch(e){}
 }
@@ -1479,9 +1896,9 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 <div id="kc">
 <div class="hcard acc" id="acc_k2"><button class="acch" type="button"><span>2) Bill Calculation</span><span class="sum" id="sum_k2"></span><span class="chev">›</span></button><div class="accb"><div class="ba"><small>BILL AMOUNT</small><div class="rw2"><input id="b8" type="text" inputmode="decimal" value="0" data-plain="1"><input id="b8g" type="text" value="18"></div></div><div class="fr"><label>BASIC</label><b class="out" id="b8bs">-</b></div><div class="fr rw two"><input id="b8ad" type="text" value="0" data-cyc="5" data-lab="AD"><input id="b8cd" type="text" value="0" data-cyc="5" data-lab="CD"></div><div class="fr rw"><div class="oc l"><small>DISC AMOUNT</small><b class="out" id="b8dc">-</b></div><div class="oc"><small>TOTAL BILL PAYABLE</small><b class="out" id="b8tt">-</b></div></div><div class="fm">BASIC = Bill ÷ 1.18 (GST button ON/green). GST OFF/red = Bill hi BASIC hai (GST upar se jodha jayega). DISC AMOUNT = BASIC × (1 − (1−AD%) × (1−CD%)). TOTAL BILL PAYABLE = (BASIC + 18% GST) − Disc Amount. AD / CD button dabao: 0 (red) → 1…5 (green) → 0.</div></div></div>
 <div class="hcard acc" id="acc_k3"><button class="acch" type="button"><span>3) Purchase Disc + MU &gt; Sale Disc</span><span class="sum" id="sum_k3"></span><span class="chev">›</span></button><div class="accb"><div class="fr"><label for="pd1">Purchase Disc %</label><input id="pd1" type="text" inputmode="decimal" value="52.5"></div><div class="fr rw two"><input id="ad1" type="text" value="3.5" data-cyc="5" data-lab="AD"><input id="cd1" type="text" value="0" data-cyc="5" data-lab="CD"></div><div class="fr rw "><input id="gst1" type="text" value="0"><div class="oc c"><small>GST g÷(100+g)</small><b class="out" id="gstEq">-</b></div><div class="oc "><small>TOTAL Disc</small><b class="out" id="td1">-</b></div></div><div class="fr rw "><div class="oc l"><small>SALE DISC</small><b class="out" id="sd1">-</b></div><div class="cell"><small>MU %</small><input id="mu1" type="text" inputmode="decimal" value="20"></div></div></div></div>
-<div class="hcard acc" id="acc_k4"><button class="acch" type="button"><span>4) Purch List Disc + MU &gt; Sale List</span><span class="sum" id="sum_k4"></span><span class="chev">›</span></button><div class="accb"><div class="fr"><label for="pl">Purch list</label><input id="pl" type="text" inputmode="decimal" value="0" data-plain="1"></div><div class="fr rw pr"><div class="cell"><small>P-Disc %</small><input id="pd2" type="text" inputmode="decimal" value="0"></div><div class="cell"><small>A/D %</small><input id="ad2" type="text" inputmode="decimal" value="0"></div></div><div class="fr rw "><input id="gst2" type="text" value="0"><div class="oc "><small>TOTAL</small><b class="out" id="tot2">-</b></div></div><div class="fr rw "><div class="oc l"><small>SALE RATE</small><b class="out" id="sr">-</b></div><div class="cell"><small>MU %</small><input id="mu2" type="text" inputmode="decimal" value="15"></div></div><div class="fr rw "><div class="oc l"><small>SALE LIST FINAL</small><b class="out" id="slf">-</b></div><div class="cell"><small>Disc %</small><input id="sld" type="text" inputmode="decimal" value="0"></div></div></div></div>
+<div class="hcard acc" id="acc_k4"><button class="acch" type="button"><span>4) Purch List Disc + MU &gt; Sale List</span><span class="sum" id="sum_k4"></span><span class="chev">›</span></button><div class="accb"><div class="fr"><label for="pl">Purch list</label><input id="pl" type="text" inputmode="decimal" value="0" data-plain="1"></div><div class="fr rw pr"><div class="cell"><small>P-Disc %</small><input id="pd2" type="text" inputmode="decimal" value="0"></div><div class="cell"><small>A/D %</small><input id="ad2" type="text" inputmode="decimal" value="0"></div></div><div class="fr rw "><input id="gst2" type="text" value="0"><div class="oc c"><small>TOTAL DISC</small><b class="out" id="td2">-</b></div><div class="oc "><small>TOTAL</small><b class="out" id="tot2">-</b></div></div><div class="fr rw "><div class="oc l"><small>SALE RATE</small><b class="out" id="sr">-</b></div><div class="cell"><small>MU %</small><input id="mu2" type="text" inputmode="decimal" value="15"></div></div><div class="fr rw "><div class="oc l"><small>SALE LIST FINAL</small><b class="out" id="slf">-</b></div><div class="cell"><small>Disc %</small><input id="sld" type="text" inputmode="decimal" value="0"></div></div></div></div>
 <div class="hcard acc" id="acc_k6"><button class="acch" type="button"><span>6) ELE BEND Calculation</span><span class="sum" id="sum_k6"></span><span class="chev">›</span></button><div class="accb"><div class="fr rw pr"><div class="cell"><small>Weight</small><input id="wt" type="text" inputmode="decimal" value="27.5"></div><div class="cell"><small>Rate</small><input id="rt" type="text" inputmode="decimal" value="98"></div></div><div class="fr rw "><div class="oc l"><small>COST BDL</small><b class="out" id="cb">-</b></div><div class="cell"><small>Labour</small><input id="lb" type="text" inputmode="decimal" value="650"></div></div><div class="fr rw pr"><div class="cell"><small>Pipe Qty</small><input id="pq" type="text" inputmode="decimal" value="50"></div><div class="cell"><small>Casting</small><input id="ct" type="text" inputmode="decimal" value="17"></div></div><div class="fr rw "><div class="oc l"><small>COST PER PC</small><b class="out" id="cpp">-</b></div><div class="cell"><small>MU %</small><input id="mu4" type="text" inputmode="decimal" value="20"></div></div><div class="fr rw "><div class="oc l"><small id="k6lab">BASIC</small><b class="out" id="k6out">-</b></div><input id="gst4" type="text" value="18"></div><div class="fr rw pr"><div class="oc l"><small>FINAL NET RATE</small><b class="out" id="fnr">-</b></div><div class="cell"><small>List</small><input id="sl4" type="text" inputmode="decimal" value="8"></div><div class="cell"><small>Disc</small><input id="sd4" type="text" inputmode="decimal" value="38"></div></div><div class="fm">COST BDL = Rate × Weight + Labour. Cost per pc = BDL ÷ (Pipe Qty × Casting). GST OFF = BASIC (Cost ÷ (1−MU)), GST ON = INCLUDING RATE (Basic × (1+GST)). Disc apne aap neeche round hota hai, +/− se badal sakte ho. Final = List × (1−Disc) × (1+GST).</div></div></div>
-<div class="hcard acc" id="acc_k7"><button class="acch" type="button"><span>7) Orient to other Brand compare</span><span class="sum" id="sum_k7"></span><span class="chev">›</span></button><div class="accb"><div class="fr rw two"><input id="s5g" type="text" value="18"><input id="s5sync" type="checkbox" checked></div><div class="vb"><div class="ks">Orient Plast</div><div class="fr"><label for="s5l1">List<b id="s5sz" style="margin-left:6px">110/6</b></label><input id="s5l1" type="text" inputmode="decimal" value="1600"></div><div class="fr rw three"><div class="cell"><small>Disc</small><input id="s5d1" type="text" inputmode="decimal" value="47"></div><input id="s5a1" type="text" value="3" data-cyc="7" data-lab="AD"><input id="s5c1" type="text" value="0" data-cyc="7" data-lab="CD"></div><div class="fr"><label>Net Rate</label><b class="out" id="s5n1">-</b></div></div><div class="vb"><div class="ks">Truplast</div><div class="fr"><label for="s5l2">List<b id="s5sz2" style="margin-left:6px">110/6</b></label><input id="s5l2" type="text" inputmode="decimal" value="1190"></div><div class="fr rw three"><div class="cell"><small>Disc</small><input id="s5d2" type="text" inputmode="decimal" value="26"></div><input id="s5a2" type="text" value="3" data-cyc="7" data-lab="AD"><input id="s5c2" type="text" value="0" data-cyc="7" data-lab="CD"></div><div class="fr"><label>Net Rate</label><b class="out" id="s5n2">-</b></div></div><div class="vb"><div class="ks">Neroplast</div><div class="fr"><label for="s5l3">List<b id="s5sz3" style="margin-left:6px">110/6</b></label><input id="s5l3" type="text" inputmode="decimal" value="1503"></div><div class="fr rw three"><div class="cell"><small>Disc</small><input id="s5d3" type="text" inputmode="decimal" value="44"></div><input id="s5a3" type="text" value="3" data-cyc="7" data-lab="AD"><input id="s5c3" type="text" value="0" data-cyc="7" data-lab="CD"></div><div class="fr"><label>Net Rate</label><b class="out" id="s5n3">-</b></div></div><div class="fr"><label>Sasta (kam Net Rate)</label><span class="out best" id="s5best">-</span></div><div class="fm">Net Rate = List × (1−Disc) × (1−AD) × (1−CD) × (1+GST). List Sync hara ho to teeno list ek saath badalti hain.</div></div></div>
+<div class="hcard acc" id="acc_k7"><button class="acch" type="button"><span>7) Orient to other Brand compare</span><span class="sum" id="sum_k7"></span><span class="chev">›</span></button><div class="accb"><div class="fr rw three"><input id="s5g" type="text" value="18"><input id="s5sync" type="checkbox" checked><button type="button" class="gt gp" id="k7adt">AD/CD Unhide</button></div><div class="vb"><div class="ks">Orient Plast<b id="s5sz" style="margin-left:8px">110/6</b></div><div class="fr rw pr"><div class="cell"><small>List</small><input id="s5l1" type="text" inputmode="decimal" value="1600"></div><div class="cell"><small>Disc</small><input id="s5d1" type="text" inputmode="decimal" value="47"></div></div><div class="fr rw two k7adr" style="display:none"><input id="s5a1" type="text" value="3" data-cyc="7" data-lab="AD"><input id="s5c1" type="text" value="0" data-cyc="7" data-lab="CD"></div><div class="fr"><label>Net Rate</label><b class="out" id="s5n1">-</b></div></div><div class="vb"><div class="ks">Truplast<b id="s5sz2" style="margin-left:8px">110/6</b></div><div class="fr rw pr"><div class="cell"><small>List</small><input id="s5l2" type="text" inputmode="decimal" value="1190"></div><div class="cell"><small>Disc</small><input id="s5d2" type="text" inputmode="decimal" value="26"></div></div><div class="fr rw two k7adr" style="display:none"><input id="s5a2" type="text" value="3" data-cyc="7" data-lab="AD"><input id="s5c2" type="text" value="0" data-cyc="7" data-lab="CD"></div><div class="fr"><label>Net Rate</label><b class="out" id="s5n2">-</b></div></div><div class="vb"><div class="ks">Neroplast<b id="s5sz3" style="margin-left:8px">110/6</b></div><div class="fr rw pr"><div class="cell"><small>List</small><input id="s5l3" type="text" inputmode="decimal" value="1503"></div><div class="cell"><small>Disc</small><input id="s5d3" type="text" inputmode="decimal" value="44"></div></div><div class="fr rw two k7adr" style="display:none"><input id="s5a3" type="text" value="3" data-cyc="7" data-lab="AD"><input id="s5c3" type="text" value="0" data-cyc="7" data-lab="CD"></div><div class="fr"><label>Net Rate</label><b class="out" id="s5n3">-</b></div></div><div class="fr"><label>Sasta (kam Net Rate)</label><span class="out best" id="s5best">-</span></div><div class="fm">Net Rate = List × (1−Disc) × (1−AD) × (1−CD) × (1+GST). List Sync hara ho to teeno list ek saath badalti hain.</div></div></div>
 <div class="hcard" id="acc_k11_old" style="display:none"><button class="acch" type="button"><span>11) ASTRAL to other Brand compare</span><span class="sum" id="sum_k11"></span><span class="chev">›</span></button><div class="accb"><div class="fr rw two"><input id="q11g" type="text" value="18"><input id="q11sync" type="checkbox" checked></div><div class="vb"><div class="ks" id="q11tbh">ASTRAL (Disc 1.10.2026) Table <span class="q11c">▾</span></div><div class="fr"><label for="q11l1">List<b id="q11sz" style="margin-left:6px">110/6</b></label><input id="q11l1" type="text" inputmode="decimal" value="3252"></div><div class="fr"><label for="q11d1">Disc %</label><input id="q11d1" type="text" inputmode="decimal" value="42.75"></div><div class="fr rw pr"><div class="cell"><small>AD</small><input id="q11a1" type="text" inputmode="decimal" value="17"></div><div class="cell"><small>CD</small><input id="q11c1" type="text" inputmode="decimal" value="0"></div></div><div class="fr rw pr"><div class="cell"><small>SPL DISC</small><input id="q11s1" type="text" inputmode="decimal" value="0"></div><div class="oc"><small>Total Disc</small><b class="out" id="q11td1">-</b></div><div class="oc"><small>Net Rate 1</small><b class="out" id="q11n1">-</b></div></div></div><div class="vb"><div class="ks">Finolex</div><div class="fr"><label for="q11l2">List<b id="q11sz2" style="margin-left:6px">110/6</b><b id="q11ty" style="margin-left:6px">AGRI</b></label><input id="q11l2" type="text" inputmode="decimal" value="3486"></div><div class="fr rw pr"><div class="cell"><small>PLUM</small><input id="q11pl" type="text" inputmode="decimal" value="59.30"></div><div class="cell"><small>AGRI</small><input id="q11ag" type="text" inputmode="decimal" value="55.70"></div></div><div class="fr rw pr"><div class="cell"><small>AD</small><input id="q11a2" type="text" inputmode="decimal" value="0"></div><div class="cell"><small>CD</small><input id="q11c2" type="text" inputmode="decimal" value="0"></div></div><div class="fr rw pr"><div class="cell"><small>SPL DISC</small><input id="q11s2" type="text" inputmode="decimal" value="0"></div><div class="oc"><small>Total Disc</small><b class="out" id="q11td2">-</b></div><div class="oc"><small>Net Rate 2</small><b class="out" id="q11n2">-</b></div></div></div><div class="vb"><div class="ks" id="q11tbh3">BPC ASTRAL (W.E.F. 01.10.2026) Table <span class="q11c">▾</span></div><div class="fr"><label for="q11l3">List<b id="q11sz3" style="margin-left:6px">110/6</b></label><input id="q11l3" type="text" inputmode="decimal" value="3252"></div><div class="fr"><label for="q11d3">Disc % (size ke hisaab se)</label><input id="q11d3" type="text" inputmode="decimal" value="49.5"></div><div class="fr rw pr"><div class="cell"><small>AD</small><input id="q11a3" type="text" inputmode="decimal" value="0"></div><div class="cell"><small>CD</small><input id="q11c3" type="text" inputmode="decimal" value="0"></div></div><div class="fr rw pr"><div class="cell"><small>SPL DISC</small><input id="q11s3" type="text" inputmode="decimal" value="0"></div><div class="oc"><small>Total Disc</small><b class="out" id="q11td3">-</b></div><div class="oc"><small>Net Rate 3</small><b class="out" id="q11n3">-</b></div></div></div><div class="fr"><label>Sasta (kam Net Rate)</label><span class="out best" id="q11best">-</span></div><div class="fm">Astral: List × (1−Disc) × (1−AD) × (1−CD) × (1+GST). Finolex: 15 kg par PLUM, 6 / 4 kg par AGRI disc apne aap lagta hai. BPC Astral: disc BPC list (01.10.2026) se size ke hisaab se apne aap lagta hai. Jis size ki list nahi hai wahan Net Rate "-" aata hai. List Sync hara ho to teeno list ek saath badalti hain.</div></div></div>
 <div class="hcard acc" id="acc_k8"><button class="acch" type="button"><span>8) ASTRAL Fab Bend calculation</span><span class="sum" id="sum_k8"></span><span class="chev">›</span></button><div class="accb"><div class="fr"><label for="s6l">List<b id="s6sz" style="margin-left:6px">110mm 6kg</b></label><input id="s6l" type="text" inputmode="decimal" value="3252"></div><div class="fr"><label for="s6d">DISCOUNT %</label><input id="s6d" type="text" inputmode="decimal" value="55.83"></div><div class="fr"><label>BASIC</label><b class="out" id="s6basic">-</b></div><div class="fr rw pr"><div class="cell"><small>Cutting</small><input id="s6c" type="text" inputmode="decimal" value="10"></div><div class="cell"><small>Labour</small><input id="s6lb" type="text" inputmode="decimal" value="35"></div></div><div class="fr"><label>COST</label><b class="out" id="s6cost">-</b></div><div class="fr"><label for="s6mu">MU %</label><input id="s6mu" type="text" inputmode="decimal" value="20"></div><div class="fr rw "><input id="gst6" type="text" value="18"><div class="oc "><small id="s6sgl">SALE GST</small><b class="out" id="s6sg">-</b></div></div><div class="fr rw "><div class="oc l"><small>SALE LIST FINAL</small><b class="out" id="s6slf">-</b></div><div class="cell"><small>Disc %</small><input id="s6fd" type="text" inputmode="decimal" value="0"></div></div><div class="fr"><label for="s6sl">Sale List</label><input id="s6sl" type="text" inputmode="decimal" value="320"></div><div class="fr"><label for="s6sd">Discount %</label><input id="s6sd" type="text" inputmode="decimal" value="35"></div><div class="fr"><label>Net Rate</label><b class="out" id="s6net">-</b></div><div class="fm">BASIC = List × (1−Disc). COST = BASIC ÷ Cutting + Labour. SALE GST (GST ON) ya BASIC (GST OFF) = COST ÷ (1−MU) × (1+GST). Net Rate = Sale List × (1−Discount) × (1+GST).</div></div></div>
 </div></div>
@@ -2606,6 +3023,15 @@ function setTab(t){
 $("tAll").onclick=function(){if(TAB==="all"){view="home";render();window.scrollTo(0,0)}else setTab("all")};
 $("tSo").onclick=function(){setTab("so")};
 var AST_CAT=null,AST_ADV=false;
+/* Astral DISC TABLE (iframe ki DT) se disc: product select karne par jo DISC % aata hai wahi yahan aayega */
+function astDisc(w,x){
+  try{
+    if(x.cp){var sk="c:"+w.CP[x.i][4];return (w.DT[sk]!==undefined&&w.DT[sk]!=="")?w.dval(sk):w.dval(w.dkey(x));}
+    var t=x.c===1?"4":x.c===2?"6":x.c===6?"PL":null;
+    if(t){var k2="pv"+w.MM[x.r]+"_"+t;if(w.DT[k2]!==undefined&&w.DT[k2]!=="")return w.dval(k2);}
+    return w.dval("pvo");
+  }catch(e){return 0}
+}
 function astEnsure(){
   var box=$("as");
   if(!box.firstChild){var f=document.createElement("iframe");f.title="Astral Price List";f.addEventListener("load",function(){AST_CAT=null;if(TAB==="so")SO.input()});f.srcdoc=$("astSrc").value;box.appendChild(f)}
@@ -2618,14 +3044,13 @@ function astCat(){
   var o=[],strip=function(h){return String(h).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim()};
   for(var r=0;r<w.MM.length;r++)for(var c=0;c<7;c++){
     var p=w.P[r][c];if(typeof p!=="number")continue;
-    var d=w.disc(r,c),k=w.code(r,c),b=w.BAL&&w.BAL[k];
-    o.push({code:k,bal:b?b[0]:"",bn:(w.BALN&&w.BALN[k])||"",name:w.MM[r]+'mm ('+w.INCH[r]+'") PVC PIPE '+w.KG[c]+(c===6?"":" kgf")+" ASTRAL",list:p,disc:b?b[1]:(d===null?w.DEF:d),group:"ASTRAL PVC"+(b?" · "+b[0]:""),unit:"",packing:"",syn:"pipe aquasafe",ast:true});
+    var d=astDisc(w,{r:r,c:c}),k=w.code(r,c),b=w.BAL&&w.BAL[k];
+    o.push({code:k,bal:b?b[0]:"",bn:(w.BALN&&w.BALN[k])||"",name:w.MM[r]+'mm ('+w.INCH[r]+'") PVC PIPE '+w.KG[c]+(c===6?"":" kgf")+" ASTRAL",list:p,disc:d,group:"ASTRAL PVC"+(b?" · "+b[0]:""),unit:"",packing:"",syn:"pipe aquasafe",ast:true});
   }
   w.CP.forEach(function(c,i){
     var l=Number(c[5]);if(!isFinite(l)||!c[4])return;
-    var d=w.isFit(c)?0:(w.CPD[w.cpKey(c)]||{})[c[0]];
-    if(d===undefined)d=c[6]==="U"?38.5:w.CPDEF;
-    var bb=w.BAL&&w.BAL[c[4]];if(bb)d=bb[1];
+    var d=astDisc(w,{cp:1,i:i});
+    var bb=w.BAL&&w.BAL[c[4]];
     var mk=c[6]||"",T={"":["CPVC","PRO"],F:["CPVC","PRO"],U:["UPVC","AQUARIUS"],G:["UPVC","AQUARIUS"],P:["PVC","AQUASAFE"],S:["SWR","DRAIN MASTER"],Q:["SWR","DRAIN MASTER"]}[mk]||["",""];
     var pipe=(mk===""||mk==="U"||mk==="Q"),item=String(w.dn(c[2]))+(mk===""||mk==="U"?" "+c[3]+" MTR":"");
     var sz=String(c[0]).replace(/\s*x\s*/gi," x ")+"mm"+(c[1]?' ('+c[1]+'")':"");
@@ -2722,7 +3147,7 @@ function calc(){
   const g=v("gst1");t("gstEq",g/(100+g)*100,"%");
   const net=100*(1-v("pd1")/100)*(1-v("ad1")/100)*(1-v("cd1")/100)*(1+g/100);
   t("td1",100-net,"%");t("sd1",100-net/(1-v("mu1")/100),"%");
-  const tot=v("pl")*(1-v("pd2")/100)*(1-v("ad2")/100)*(1+v("gst2")/100);t("tot2",tot);
+  const tot=v("pl")*(1-v("pd2")/100)*(1-v("ad2")/100)*(1+v("gst2")/100);t("tot2",tot);t("td2",100-100*(1-v("pd2")/100)*(1-v("ad2")/100),"%");
   const sr=tot/(1-v("mu2")/100);t("sr",sr);t("slf",sr/(1-v("sld")/100));
   const cb=v("rt")*v("wt")+v("lb");t("cb",cb);
   const cpp=cb/(v("pq")*v("ct"));t("cpp",cpp);
@@ -2755,7 +3180,7 @@ function calc(){
   t("s6basic",bs);t("s6cost",cs);const sg=sb6*(1+v("gst6")/100);t("s6sg",sg);t("s6slf",sg/(1-v("s6fd")/100));
   t("s6net",v("s6sl")*(1-v("s6sd")/100)*(1+v("gst6")/100));
   [["k2","b8tt"],["k3","sd1"],["k4","sr"],["k6","fnr"],["k7","s5best"],["k8","s6net"],["k11","q11best"]].forEach(x=>{E("sum_"+x[0]).textContent=x[0]==="k7"?w:x[0]==="k11"?w11:E(x[1]).textContent;});
-  refresh();
+  refresh();if(window.__k6)window.__k6();
   try{const o={};IDS.forEach(id=>o[id]=E(id).value);o.s5sync=E("s5sync").checked?1:0;o.q11sync=E("q11sync").checked?1:0;localStorage.setItem("kc_v1",JSON.stringify(o));}catch(e){}
 }
 function mkBtn(txt,fn){const b=document.createElement("button");b.type="button";b.className="stp";b.textContent=txt;b.addEventListener("click",fn);return b;}
@@ -2849,6 +3274,107 @@ function mkTbl(hid,id,key,col,title){
 }
 mkTbl("q11tbh","q11l1","q11tb_v1","AD %","ASTRAL (Disc 1.10.2026) Table");
 mkTbl("q11tbh3","q11l3","q11tb3_v1","DISC %","BPC ASTRAL (W.E.F. 01.10.2026) Table");
+/* ---- 8) Fab Bend: Size / List / DISC table (List par double click/tap se khulta hai, SAVE se pakka) ---- */
+(function(){
+  const c=TB.s6l,T=c.t,K8="s6tb_v1",DEF=T.map(r=>[r[1],r[2]]);
+  const ld=()=>{try{const sv=JSON.parse(localStorage.getItem(K8)||"null");if(sv&&sv.length===T.length)sv.forEach((r,i)=>{if(isFinite(r[0])&&isFinite(r[1])){T[i][1]=r[0];T[i][2]=r[1];}});}catch(e){}};
+  ld();
+  let saved=T.map(r=>[r[1],r[2]]),dirty=false,tm=null;
+  const nf=x=>Number(x).toLocaleString("en-IN",{maximumFractionDigits:2});
+  const pn=document.createElement("div");pn.className="c10m q11tbp noprint";pn.hidden=true;document.body.appendChild(pn);
+  const sv=()=>{try{localStorage.setItem(K8,JSON.stringify(T.map(r=>[r[1],r[2]])));return true;}catch(e){return false;}};
+  const setSv=t=>{const b=pn.querySelector(".tbsv");if(b)b.textContent=t||(dirty?"💾 Save ●":"💾 Save");};
+  function syncCur(){const k=c.k;if(k<0)return;c.i.value=T[k][1];E(c.lab).textContent=T[k][0];if(c.fill)c.fill(T[k]);calc();}
+  function revert(){saved.forEach((r,i)=>{T[i][1]=r[0];T[i][2]=r[1];});dirty=false;syncCur();}
+  function doSave(){if(sv()){saved=T.map(r=>[r[1],r[2]]);dirty=false;setSv("✓ Saved");}else setSv("Save nahi hua");clearTimeout(tm);tm=setTimeout(()=>setSv(),1600);}
+  function close(){if(pn.hidden)return;if(dirty){if(confirm("Badlav Save nahi hua. Save kar du?"))doSave();else revert();}pn.hidden=true;document.documentElement.style.overflow="";}
+  function draw(){
+    const sc=pn.querySelector(".tbs"),st=sc?sc.scrollTop:0;
+    let h='<div class="c10top"><b>ASTRAL Fab Bend · Size / List / DISC</b><button type="button" class="tbx" aria-label="Band karo">✕</button></div><div class="tbs"><table><thead><tr><th>Size</th><th>List</th><th>DISC %</th></tr></thead><tbody>';
+    T.forEach((r,i)=>{h+='<tr data-k="'+i+'"'+(i===c.k?' class="sel"':'')+'><td>'+r[0]+'</td><td><input data-i="'+i+'" data-f="1" inputmode="decimal" value="'+r[1]+'"></td><td><input data-i="'+i+'" data-f="2" inputmode="decimal" value="'+r[2]+'"></td></tr>';});
+    h+='</tbody></table></div><div class="tbf"><button type="button" class="tbr">Reset</button><button type="button" class="tbc">Copy</button><button type="button" class="tbsv" style="background:var(--pri);color:var(--bg);border-color:var(--pri);font-weight:800">💾 Save</button></div>';
+    pn.innerHTML=h;
+    const n=pn.querySelector(".tbs");n.scrollTop=st;
+    const cur=pn.querySelector("tr.sel");if(cur&&!st)cur.scrollIntoView({block:"center"});
+    setSv();
+  }
+  pn.addEventListener("click",e=>{
+    if(e.target.closest(".tbx")){close();return;}
+    if(e.target.closest(".tbsv")){doSave();return;}
+    if(e.target.closest(".tbr")){if(confirm("Sab List aur DISC original (code wali) par wapas karein?")){DEF.forEach((d,i)=>{T[i][1]=d[0];T[i][2]=d[1];});try{localStorage.removeItem(K8);}catch(x){}saved=DEF.map(d=>[d[0],d[1]]);dirty=false;syncCur();draw();}return;}
+    if(e.target.closest(".tbc")){const t="Size\tList\tDISC\n"+T.map(r=>r[0]+"\t"+r[1]+"\t"+r[2]).join("\n"),b=e.target.closest(".tbc");const ok=()=>{b.textContent="Copied ✓";setTimeout(()=>{b.textContent="Copy";},1400);};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>{});else{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(x){}a.remove();}return;}
+    const td=e.target.closest("tbody tr td:first-child");
+    if(td){const k=+td.parentNode.dataset.k;c.k=k;syncCur();pn.querySelectorAll("tr.sel").forEach(x=>x.classList.remove("sel"));td.parentNode.classList.add("sel");}
+  });
+  pn.addEventListener("input",e=>{
+    const inp=e.target.closest("input[data-i]");if(!inp)return;
+    const x=parseFloat(String(inp.value).replace(",","."));if(!isFinite(x)||x<0)return;
+    const i=+inp.dataset.i;T[i][+inp.dataset.f]=x;dirty=true;setSv();if(i===c.k)syncCur();
+  });
+  pn.addEventListener("focusin",e=>{if(e.target.tagName==="INPUT"){try{e.target.select();}catch(x){}}});
+  function open(){const a=document.activeElement;if(a&&a.blur)a.blur();draw();pn.hidden=false;document.documentElement.style.overflow="hidden";}
+  /* double click / double tap: List wali line par (+ / − button chhod kar) */
+  const row=E("s6l").closest(".fr");let lt=0;
+  row.addEventListener("click",e=>{if(e.target.closest(".stp"))return;const n=Date.now();if(n-lt<400){lt=0;open();}else lt=n;});
+  const fm=E("acc_k8").querySelector(".fm");if(fm)fm.textContent+=" List wali line par double click / double tap karo: Size, List, DISC ka table khulega (badal kar Save dabao).";
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pn.hidden)close();});
+})();
+/* ---- 6) ELE BEND: Size / Weight / Qty / Casting / Labour / List table (Size wali line par double click/tap) ---- */
+(function(){
+  const K6="k6tb_v1",DEF=()=>[{n:"Standard",w:"27.5",q:"50",c:"17",l:"650",s:"8"}];
+  let R=DEF();try{const sv=JSON.parse(localStorage.getItem(K6)||"null");if(Array.isArray(sv)&&sv.length)R=sv;}catch(e){}
+  let saved=JSON.stringify(R),dirty=false,tm=null,sel=-1;
+  const F=[["w","wt"],["q","pq"],["c","ct"],["l","lb"],["s","sl4"]];
+  const esc=t=>String(t==null?"":t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+  const body=E("acc_k6").querySelector(".accb");
+  body.insertAdjacentHTML("afterbegin",'<div class="fr" id="k6szr" style="flex-wrap:nowrap"><span style="flex:none">Size</span><b class="out" id="k6sz" style="flex:1;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">-</b><button type="button" id="k6next" aria-label="Agla size" style="flex:none;width:40px;height:36px;margin-right:6px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--pri);font-size:18px;line-height:1;padding:0">🔁</button><button type="button" id="k6menu" aria-label="Size table kholo" style="flex:none;width:40px;height:36px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--pri);font-size:20px;font-weight:800;line-height:1;padding:0">☰</button></div>');
+  const same=r=>F.every(f=>(parseFloat(r[f[0]])||0)===v(f[1]));
+  window.__k6=()=>{const r=R.find(same);E("k6sz").textContent=r?(r.n||"-"):"custom";};
+  function use(i){const r=R[i];if(!r)return;sel=i;F.forEach(f=>{E(f[1]).value=r[f[0]];});manual4=false;calc();}
+  const st=document.createElement("style");st.textContent=".k6p td input{width:74px;padding:6px 4px;font-size:15px}.k6p td input.nm{width:112px;text-align:left}.k6p td button{border:1px solid var(--ln);background:var(--bg);color:var(--pri);border-radius:8px;padding:6px 10px;font-weight:800}.k6p th{white-space:nowrap}.k6p td:first-child,.k6p th:first-child{text-align:center}";document.head.appendChild(st);
+  const pn=document.createElement("div");pn.className="c10m q11tbp k6p noprint";pn.hidden=true;document.body.appendChild(pn);
+  const setSv=t=>{const b=pn.querySelector(".tbsv");if(b)b.textContent=t||(dirty?"💾 Save ●":"💾 Save");};
+  const store=()=>{try{localStorage.setItem(K6,JSON.stringify(R));return true;}catch(e){return false;}};
+  function doSave(){if(store()){saved=JSON.stringify(R);dirty=false;setSv("✓ Saved");}else setSv("Save nahi hua");clearTimeout(tm);tm=setTimeout(()=>setSv(),1600);}
+  function close(){if(pn.hidden)return;if(dirty){if(confirm("Badlav Save nahi hua. Save kar du?"))doSave();else{R=JSON.parse(saved);sel=R.findIndex(same);calc();}}pn.hidden=true;document.documentElement.style.overflow="";}
+  function draw(){
+    const sc=pn.querySelector(".tbs"),top=sc?sc.scrollTop:0;
+    let h='<div class="c10top"><b>ELE BEND · Size Table</b><button type="button" class="tbx" aria-label="Band karo">✕</button></div><div class="tbs"><table><thead><tr><th>Use</th><th>Size</th><th>Weight</th><th>Qty</th><th>Casting</th><th>Labour</th><th>List</th><th></th></tr></thead><tbody>';
+    R.forEach((r,i)=>{h+='<tr data-i="'+i+'"'+(i===sel?' class="sel"':'')+'><td><button type="button" class="k6u">Use</button></td><td><input class="nm" data-f="n" value="'+esc(r.n)+'"></td>'+["w","q","c","l","s"].map(f=>'<td><input data-f="'+f+'" inputmode="decimal" value="'+esc(r[f])+'"></td>').join("")+'<td><button type="button" class="k6d" aria-label="Hatao">✕</button></td></tr>';});
+    h+='</tbody></table></div><div class="tbf"><button type="button" class="k6a">＋ Add size</button><button type="button" class="tbr">Reset</button><button type="button" class="tbc">Copy</button><button type="button" class="tbsv" style="background:var(--pri);color:var(--bg);border-color:var(--pri);font-weight:800">💾 Save</button></div>';
+    pn.innerHTML=h;pn.querySelector(".tbs").scrollTop=top;setSv();
+  }
+  pn.addEventListener("click",e=>{
+    const t=e.target,tr=t.closest("tr[data-i]"),i=tr?+tr.dataset.i:-1;
+    if(t.closest(".tbx")){close();return;}
+    if(t.closest(".tbsv")){doSave();return;}
+    if(t.closest(".k6u")){use(i);pn.querySelectorAll("tr.sel").forEach(x=>x.classList.remove("sel"));tr.classList.add("sel");return;}
+    if(t.closest(".k6d")){if(R.length<2){alert("Kam se kam ek size rehna chahiye.");return;}if(!confirm("Ye size hata du?"))return;R.splice(i,1);sel=-1;dirty=true;draw();return;}
+    if(t.closest(".k6a")){R.push({n:"New size",w:E("wt").value,q:E("pq").value,c:E("ct").value,l:E("lb").value,s:E("sl4").value});dirty=true;draw();const x=pn.querySelector("tbody tr:last-child input");if(x){x.scrollIntoView({block:"center"});x.focus();}return;}
+    if(t.closest(".tbr")){if(confirm("Table original par wapas karein? (saare size hat jayenge)")){R=DEF();try{localStorage.removeItem(K6);}catch(x){}saved=JSON.stringify(R);dirty=false;sel=-1;calc();draw();}return;}
+    if(t.closest(".tbc")){const b=t.closest(".tbc"),x="Size\tWeight\tQty\tCasting\tLabour\tList\n"+R.map(r=>[r.n,r.w,r.q,r.c,r.l,r.s].join("\t")).join("\n"),ok=()=>{b.textContent="Copied ✓";setTimeout(()=>{b.textContent="Copy";},1400);};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(ok,()=>{});else{const a=document.createElement("textarea");a.value=x;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(z){}a.remove();}}
+  });
+  pn.addEventListener("input",e=>{
+    const inp=e.target.closest("input[data-f]"),tr=e.target.closest("tr[data-i]");if(!inp||!tr)return;
+    const i=+tr.dataset.i,f=inp.dataset.f;R[i][f]=inp.value.replace(",",".");dirty=true;setSv();
+    if(i===sel&&f!=="n")use(i);else window.__k6();
+  });
+  pn.addEventListener("focusin",e=>{if(e.target.tagName==="INPUT"){try{e.target.select();}catch(x){}}});
+  function open(){const a=document.activeElement;if(a&&a.blur)a.blur();sel=R.findIndex(same);draw();pn.hidden=false;document.documentElement.style.overflow="hidden";}
+  let lt=0;E("k6szr").addEventListener("click",e=>{if(e.target.closest("#k6menu")){open();return;}if(e.target.closest("#k6next")){const cur=R.findIndex(same);use((cur<0?0:cur+1)%R.length);return;}const n=Date.now();if(n-lt<400){lt=0;open();}else lt=n;});
+  const fm=E("acc_k6").querySelector(".fm");if(fm)fm.textContent+=" Size ke baju ☰ button dabao (ya Size line par double tap karo): Size, Weight, Qty, Casting, Labour, List ka table khulega. Use dabane par saari values bhar jayengi (List badalne par DISC apne aap nikalega).";
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pn.hidden)close();});
+  window.__k6();
+})();
+/* ---- 7) AD/CD hide-unhide ---- */
+(function(){
+  const b=E("k7adt"),rows=document.querySelectorAll("#acc_k7 .k7adr");let on=false;
+  try{on=localStorage.getItem("k7ad_v1")==="1";}catch(e){}
+  const ap=()=>{rows.forEach(r=>{r.style.display=on?"":"none";});b.textContent=on?"AD/CD Hide":"AD/CD Unhide";b.classList.toggle("on",on);};
+  b.addEventListener("click",()=>{on=!on;try{localStorage.setItem("k7ad_v1",on?"1":"0");}catch(e){}ap();});ap();
+})();
 try{const o=JSON.parse(localStorage.getItem("kc_v1")||"null");if(o){Object.keys(o).forEach(id=>{if(E(id)&&o[id]!=="")E(id).value=o[id];});
   ["s5l1","s5l2","s5l3","s6l","q11l1","q11l2","q11l3"].forEach(id=>{const c=TB[id],k=c.t.findIndex(x=>x[1]===(parseFloat(E(id).value)||0));c.k=k;E(c.lab).textContent=k>=0?c.t[k][0]:"custom";});
   E("s5sync").checked=o.s5sync!==0;E("q11sync").checked=o.q11sync!==0;{if(E("q11sync").checked){const k0=TB.q11l1.k;if(k0>=0)["q11l2","q11l3"].forEach(id=>{const c=TB[id];if(c.t[k0][1]===(parseFloat(E(id).value)||0)){c.k=k0;E(c.lab).textContent=c.t[k0][0];}});}const c2=TB.q11l2;if(c2.k>=0)typ2=c2.t[c2.k][2];}manual4=o.sd4!==undefined;}}catch(e){}
@@ -3488,7 +4014,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
     "#acc_k13 .k13nmi{flex:1 1 100%;min-width:0;padding:7px 8px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);font-size:14px;font-weight:700}"+
     "#acc_k13 .k13tbw{border:1px solid var(--pri);border-radius:14px;margin:8px 0;overflow:hidden;background:var(--card)}"+"#acc_k13 .k13tbh{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;color:var(--pri);font-size:14px;border-bottom:1px solid var(--ln)}"+"#acc_k13 .k13tbh button{border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:10px;padding:5px 12px;font-weight:800}"+"#acc_k13 .k13tbs{overflow-x:auto;max-height:60vh;overflow-y:auto}"+"#acc_k13 .k13tbs table{width:100%;border-collapse:collapse;font-size:13px}"+"#acc_k13 .k13tbs th{position:sticky;top:0;background:var(--bg);color:var(--pri);font-size:11px;text-transform:uppercase;padding:7px 5px;text-align:right}"+"#acc_k13 .k13tbs th:first-child,#acc_k13 .k13tbs td:first-child{text-align:left}"+"#acc_k13 .k13tbs td{padding:5px;border-top:1px solid var(--ln);text-align:right}"+"#acc_k13 .k13tbs td:first-child{font-weight:700;min-width:96px;line-height:1.2}"+"#acc_k13 .k13tbs td:last-child{font-weight:800;color:var(--ok);white-space:nowrap}"+"#acc_k13 .k13tbs input{width:66px;padding:7px 5px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);font-size:15px;text-align:right;outline:none}"+"#acc_k13 .k13x.arm{background:#d62828;color:#fff;border-color:#d62828}";
   document.head.appendChild(st);
-  root.insertAdjacentHTML("beforeend",'<div class="hcard acc" id="acc_k13"><button class="acch" type="button"><span>13) CPVC Comparison</span><span class="sum" id="sum_k13"></span><span class="chev">›</span></button><div class="accb"><div id="k13c"></div></div></div>\n');
+  root.insertAdjacentHTML("beforeend",'<div class="hcard acc" id="acc_k13"><button class="acch" type="button"><span>5) CPVC Comparison</span><span class="sum" id="sum_k13"></span><span class="chev">›</span></button><div class="accb"><div id="k13c"></div></div></div>\n');
   const box=G("acc_k13");
   const eff=(i,b)=>b?(1-S.aB/100)*(1-S.cB/100):(1-S.aA/100)*(1-S.cA/100);
   function netA(it){const m=num(it.am);return m>0?m*(1-num(it.ad)/100)*eff(it,0)*(1+S.gst/100):NaN;}
@@ -3571,9 +4097,24 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
   const num=x=>{const n=parseFloat(String(x).replace(",","."));return isNaN(n)?0:n;};
   const ROWS=[["20/15",432,0,435,"P",432,40.5],["25/15",570,17.72,591,"P",570,51],["32/15",864,18.71,888,"P",864,51.5],["40/15",1152,16.12,1170,"P",1152,50],["50/15",1488,16.06,1497,"P",1488,50],["40/6",492,8,504,"A",492,45],["50/6",738,8,756,"A",738,45],["63/6",1200,8,1200,"A",1200,45],["75/6",1614,17,1671,"A",1614,50],["90/6",2334,8,2409,"A",2334,45],["110/6",3252,17,3486,"A",3252,49.5],["125/6",4512,0,4602,"A",4512,40.5],["140/6",5592,16.59,5706,"A",5592,50.5],["160/6",7038,16.35,7383,"A",7038,50.5],["180/6",9324,17.68,9495,"A",9324,51],["200/6",11436,16.1,11634,"A",11436,50],["225/6",14478,0,0,"A",14478,40.5],["250/6",18078,0,19026,"A",18078,40.5],["280/6",22488,0,23820,"A",22488,40.5],["315/6",29928,0,30348,"A",29928,40.5],["63/4",822,15.42,834,"A",822,49.5],["75/4",1140,17.63,1182,"A",1140,48.5],["90/4",1572,14.55,1653,"A",1572,49],["110/4",2232,17,2403,"A",2232,49],["125/4",3144,0,0,"A",3144,40.5],["140/4",3834,17.08,3912,"A",3834,50.5],["160/4",4950,15.92,5106,"A",4950,50],["180/4",6654,19.78,6624,"A",6654,52.5],["200/4",7902,17.27,8037,"A",7902,51],["225/4",10266,0,0,"A",10266,40.5],["250/4",12588,0,0,"A",12588,40.5],["280/4",14898,0,0,"A",14898,40.5],["315/4",19464,0,0,"A",19464,40.5]];
   const mk=r=>({n:String(r[0]),al:String(r[1]),aad:String(r[2]),fl:String(r[3]),ft:r[4],bl:String(r[5]),bd:String(r[6]),o:false});
-  const DEF=()=>({gst:18,hide:true,set:false,aD:"42.75",aC:"0",aS:"0",fP:"59.30",fA:"55.70",fAd:"0",fC:"0",fS:"0",bAd:"0",bC:"0",bS:"0",items:ROWS.map(mk)});
+  const DEF=()=>({gst:18,hide:false,set:false,sel:[1,1,1],cmp:false,nm:["Astral","Finolex","BPC"],ex:[],aD:"42.75",aC:"0",aS:"0",fP:"59.30",fA:"55.70",fAd:"0",fC:"0",fS:"0",bAd:"0",bC:"0",bS:"0",items:ROWS.map(mk)});
   let S=DEF();
   try{const sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&Array.isArray(sv.items)&&sv.items.length)S=Object.assign(DEF(),sv);}catch(e){}
+  S.set=false;S.hide=false;
+  /* Supreme PVC Pipes ISI - Price List (Effective 18.05.2026), per length */
+  if(!S.sup1){const SUP={"20/10":198,"20/15":414,"25/10":312,"25/15":558,"32/10":510,"32/15":834,"40/6":468,"40/10":762,"40/15":1146,"50/6":714,"50/10":1182,"50/15":1488,"63/4":792,"63/6":1146,"63/10":1740,"75/4":1116,"75/6":1596,"75/10":2484,"90/4":1548,"90/6":2262,"90/10":3552,"110/4":2274,"110/6":3264,"110/10":5298,"125/4":3168,"125/6":4548,"125/10":6960,"140/4":3762,"140/6":5514,"140/10":8640,"160/4":4920,"160/6":6960,"160/10":11160,"180/4":6312,"180/6":9078,"180/10":14526,"200/4":7728,"200/6":11340,"200/10":17700,"225/4":9882,"225/6":14358,"225/10":22398,"250/4":12078,"250/6":17646,"250/10":28374,"280/4":15612,"280/6":23202,"280/10":36216,"315/4":19620,"315/6":28812,"315/10":45900,"355/4":26190,"355/6":38910,"400/4":33510,"400/6":48708,"450/4":42120,"450/6":61890};
+    if(!Array.isArray(S.ex))S.ex=[];if(!Array.isArray(S.sel))S.sel=[1,1,1];
+    if(!S.ex.some(e=>e.id==="sup")){S.ex.push({id:"sup",n:"Supreme"});}
+    while(S.sel.length<3+S.ex.length)S.sel.push(1);
+    const have={};S.items.forEach(it=>{have[it.n]=it;});
+    Object.keys(SUP).forEach(k=>{let it=have[k];if(!it){it={n:k,al:"0",aad:"0",fl:"0",ft:"A",bl:"0",bd:"0",o:false};S.items.push(it);have[k]=it;}
+      it.x=it.x||{};if(!it.x.sup)it.x.sup={l:String(SUP[k]),d:"0"};else it.x.sup.l=String(SUP[k]);});
+    S.sup1=1;}
+  if(!S.sup2){if(S.supD===undefined||S.supD==="0")S.supD="49";S.sup2=1;}
+  if(!S.fl||typeof S.fl!=="object")S.fl={};if(S.fo===undefined)S.fo="";
+  if(!S.fl["0"])S.fl["0"]=["D","C","S"];if(!S.fl["1"])S.fl["1"]=["A","C","S"];if(!S.fl["2"])S.fl["2"]=["A","C","S"];
+  S.ex.forEach(e=>{if(!S.fl[e.id])S.fl[e.id]=e.id==="sup"?["D","A","C"]:["A","C","S"];});
+  if(!Array.isArray(S.nm)||S.nm.length!==3)S.nm=["Astral","Finolex","BPC"];if(!Array.isArray(S.ex))S.ex=[];if(!Array.isArray(S.sel))S.sel=[1,1,1];while(S.sel.length<3+S.ex.length)S.sel.push(1);S.sel.length=3+S.ex.length;
   const st=document.createElement("style");
   st.textContent=
     "#acc_n11 .nbar{display:flex;gap:6px;align-items:center;margin:8px 0}"+
@@ -3605,38 +4146,97 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
     "#acc_n11 .nnet b{font-size:15px}"+
     "#acc_n11 .nfoot{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin-top:8px;gap:8px}"+
     "#acc_n11 .nnmi{flex:1 1 100%;text-align:left;font-weight:700}"+
+    "#acc_n11 .ncols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}"+
+    "#acc_n11 .ncol{min-width:0}"+
+    "#acc_n11 .ncol small{display:block;font-size:9.5px;font-weight:800;color:var(--mut);text-transform:uppercase;margin:4px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
+    "#acc_n11 .ncol input{padding:7px 2px;font-size:15px;border-radius:9px}"+
+    "#acc_n11 .ncol .stx{display:flex;gap:2px}#acc_n11 .ncol .stx input{flex:1;width:0;min-width:0}"+
+    "#acc_n11 .ncol .stp{width:22px;height:34px;font-size:15px;border-radius:8px}"+
+    "#acc_n11 .ncol .nty{width:100%;height:34px;padding:0 2px;font-size:12px;border-radius:9px;min-width:0}"+
+    "#acc_n11 .ncol .nnet{margin-top:6px;padding:5px 2px;border-radius:10px;background:rgba(34,197,94,.14);text-align:center;font-size:inherit}"+
+    "#acc_n11 .ncol .nnet small{text-align:center;margin:0 0 1px}"+
+    "#acc_n11 .ncol .nnet b{font-size:16px;color:var(--ok)}"+
+    "#acc_n11 .ng2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}"+
+    "#acc_n11 .ng2 .gt{padding:9px 4px;font-size:13px;min-width:0}"+
+    "#acc_n11 .ng2 label{display:block;font-size:10px;font-weight:800;color:var(--mut);text-transform:uppercase}"+
+    "#acc_n11 .nbn{grid-column:span 2;font-size:12px;font-weight:800;color:var(--pri);margin-top:4px}"+
+    "#acc_n11 .nbn.r{margin-top:6px}"+
+    "#acc_n11 .ng3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:start}"+
+    "#acc_n11 .nc3{min-width:0}"+
+    "#acc_n11 .nc3 h5{margin:2px 0 4px;font-size:12px;color:var(--pri);text-transform:uppercase;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
+    "#acc_n11 .nc3 label{display:block;font-size:9.5px;font-weight:800;color:var(--mut);text-transform:uppercase;margin:4px 0 2px}"+
+    "#acc_n11 .nc3 input{padding:7px 2px;font-size:15px}"+
+    "#acc_n11 .pmx{display:flex;gap:2px;align-items:center}"+
+    "#acc_n11 .pmx .stp{width:26px;height:34px;font-size:16px;border-radius:8px}"+
+    "#acc_n11 .pmv{flex:1;min-width:0;text-align:center;font-size:15px;color:var(--tx)}"+
+    "#acc_n11 .nc3 .nadd{width:100%;margin-top:6px;padding:7px 2px;font-size:12px;min-width:0}"+
+    "#acc_n11 .nchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}"+
+    "#acc_n11 .nc3 .nchip{flex:1 1 40%;padding:6px 2px;font-size:11px;min-width:0}"+
     "#acc_n11 .nx.arm{background:#d62828;color:#fff;border-color:#d62828}";
   document.head.appendChild(st);
   root.insertAdjacentHTML("beforeend",'<div class="hcard acc" id="acc_n11"><button class="acch" type="button"><span>11) ASTRAL to other Brand compare</span><span class="sum" id="sum_n11"></span><span class="chev">›</span></button><div class="accb"><div id="n11c"></div></div></div>\n');
   const box=G("acc_n11");
   const gm=1,pc=x=>1-num(x)/100;
+  const on=(bk,f)=>(S.fl[bk]||[]).indexOf(f)>-1;
+  const FK=(bk,f)=>{const m=bk==="0"?{D:"aD",A:"aA",C:"aC",S:"aS"}:bk==="1"?{D:"fD",A:"fAd",C:"fC",S:"fS"}:bk==="2"?{D:"bD",A:"bAd",C:"bC",S:"bS"}:{D:bk==="sup"?"supD":"xd_"+bk,A:"xa_"+bk,C:"xc_"+bk,S:"xs_"+bk};return m[f];};
+  const GP=(bk,f)=>on(bk,f)?pc(S[FK(bk,f)]):1;
   function nets(it){
     const g=1+S.gst/100;
-    const A=num(it.al)>0?num(it.al)*pc(S.aD)*pc(it.aad)*pc(S.aC)*pc(S.aS)*g:NaN;
-    const F=num(it.fl)>0?num(it.fl)*pc(it.ft==="P"?S.fP:S.fA)*pc(S.fAd)*pc(S.fC)*pc(S.fS)*g:NaN;
-    const B=num(it.bl)>0?num(it.bl)*pc(it.bd)*pc(S.bAd)*pc(S.bC)*pc(S.bS)*g:NaN;
-    return [A,F,B];
+    const A=num(it.al)>0?num(it.al)*GP("0","D")*pc(it.aad)*GP("0","A")*GP("0","C")*GP("0","S")*g:NaN;
+    const F=num(it.fl)>0?num(it.fl)*pc(it.ft==="P"?S.fP:S.fA)*GP("1","D")*GP("1","A")*GP("1","C")*GP("1","S")*g:NaN;
+    const B=num(it.bl)>0?num(it.bl)*pc(it.bd)*GP("2","D")*GP("2","A")*GP("2","C")*GP("2","S")*g:NaN;
+    return [A,F,B].concat(S.ex.map(e=>{const x=getx(it,e.id);return num(x.l)>0?num(x.l)*(e.id==="sup"?1:pc(x.d))*GP(e.id,"D")*GP(e.id,"A")*GP(e.id,"C")*GP(e.id,"S")*g:NaN;}));
   }
-  const NAMES=["Astral","Finolex","BPC"];
+  const NAMES=()=>S.nm.concat(S.ex.map(e=>e.n)),NB=()=>3+S.ex.length;
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
   const inp=(id,f,v)=>'<div><label>'+id+'</label><input data-s="'+f+'" inputmode="decimal" value="'+esc(v)+'"></div>';
-  function render(){
+  function getx(it,id){it.x=it.x||{};return it.x[id]||(it.x[id]={l:"0",d:"0"});}
+  function exRows(it,i){return S.ex.map((e,xi)=>{const x=getx(it,e.id);
+    return '<div class="nr"><b>'+esc(e.n)+'</b><div><small>List</small><input data-x="'+e.id+'" data-xf="l" data-i="'+i+'" inputmode="decimal" value="'+esc(x.l)+'"></div><div><small>Disc %</small><span class="stx"><button type="button" class="stp" data-act="stepx" data-x="'+e.id+'" data-s="-0.5" data-i="'+i+'">−</button><input data-x="'+e.id+'" data-xf="d" data-i="'+i+'" inputmode="decimal" value="'+esc(x.d)+'"><button type="button" class="stp" data-act="stepx" data-x="'+e.id+'" data-s="0.5" data-i="'+i+'">+</button></span></div><div class="nnet">Net <b id="n11ne'+xi+'_'+i+'">-</b></div></div>';}).join("");}
+
+  function stp(f,i,v,x){const d=x?'data-x="'+x+'" data-xf="'+f+'"':'data-f="'+f+'"';
+    return '<span class="stx"><button type="button" class="stp" data-act="'+(x?'stepx':'step')+'" '+(x?'data-x="'+x+'"':'data-f="'+f+'"')+' data-s="-0.5" data-i="'+i+'">\u2212</button><input '+d+' data-i="'+i+'" inputmode="decimal" value="'+esc(v)+'"><button type="button" class="stp" data-act="'+(x?'stepx':'step')+'" '+(x?'data-x="'+x+'"':'data-f="'+f+'"')+' data-s="0.5" data-i="'+i+'">+</button></span>';}
+  function ncol(nm,listIn,lab2,sec,netId){
+    return '<div class="ncol"><small>'+esc(nm)+' List</small>'+listIn+'<small>'+lab2+'</small>'+sec+'<div class="nnet"><small>Net Rate</small><b id="'+netId+'">-</b></div></div>';}
+  function cols(it,i){const nmz=NAMES();
+    let h=ncol(nmz[0],'<input data-f="al" data-i="'+i+'" inputmode="decimal" value="'+esc(it.al)+'">','AD %',stp("aad",i,it.aad),"n11na"+i);
+    h+=ncol(nmz[1],'<input data-f="fl" data-i="'+i+'" inputmode="decimal" value="'+esc(it.fl)+'">','Type','<button type="button" class="gt g18 nty" data-act="ft" data-i="'+i+'" id="n11ft'+i+'"></button>',"n11nf"+i);
+    h+=ncol(nmz[2],'<input data-f="bl" data-i="'+i+'" inputmode="decimal" value="'+esc(it.bl)+'">','Disc %',stp("bd",i,it.bd),"n11nb"+i);
+    S.ex.forEach((e,xi)=>{const x=getx(it,e.id);
+      h+=ncol(e.n,'<input data-x="'+e.id+'" data-xf="l" data-i="'+i+'" inputmode="decimal" value="'+esc(x.l)+'">',e.id==="sup"?'Disc % (sab)':'Disc %',e.id==="sup"?'<div class="pmx"><b class="pmv supdv">'+esc(S.supD)+'</b></div>':stp("d",i,x.d,e.id),"n11ne"+xi+"_"+i);});
+    return h;}
+  function cmpBar(){
+    const nm=NAMES(),on=nm.filter((n,k)=>S.sel[k]).join(" vs ");
+    let h='<div class="nbar"><button type="button" class="gt gp'+(S.cmp?" on":"")+'" data-act="cmp">Compare: '+esc(on)+' ▾</button></div>';
+    if(S.cmp){
+      h+=nm.map((n,k)=>'<div class="nbar"><button type="button" class="gt '+(S.sel[k]?"g18":"g0r")+'" data-act="sel" data-k="'+k+'" style="flex:none;width:44px;min-width:44px">'+(S.sel[k]?"✓":"—")+'</button><input data-nm="'+k+'" value="'+esc(n)+'" placeholder="Brand naam">'+(k>=3?(S.ex[k-3].id!=="sup"?'<input data-xd="'+S.ex[k-3].id+'" inputmode="decimal" placeholder="Sab Disc %" style="max-width:86px"><button type="button" class="gt" data-act="delx" data-k="'+(k-3)+'" style="flex:none;width:40px;min-width:40px">✕</button>':'<button type="button" class="gt" data-act="delx" data-k="'+(k-3)+'" style="flex:none;width:40px;min-width:40px">✕</button>'):'')+'</div>').join("");
+      h+='<div class="nbar"><button type="button" class="gt gp" data-act="addx">+ Naya Brand Add</button></div>';
+    }
+    return h;
+  }
+  function render(){const nmz=NAMES();
     let h='<div class="nbar"><button type="button" class="gt '+(S.gst===18?"g18":"g0")+'" data-act="gst">GST '+(S.gst===18?18:0)+'</button><button type="button" class="gt gp'+(S.hide?"":" on")+'" data-act="hide">'+(S.hide?"List Unhide":"List Hide")+'</button></div>'+
-      '<div class="nbar"><button type="button" class="gt gp'+(S.set?" on":"")+'" data-act="set">'+(S.set?"Disc/AD/CD Hide":"Disc/AD/CD Unhide")+'</button><button type="button" class="gt gp" data-act="all">Open/Close</button></div>';
+      '<div class="nbar"><button type="button" class="gt gp'+(S.set?" on":"")+'" data-act="set">'+(S.set?"Disc/AD/CD Hide":"Disc/AD/CD Unhide")+'</button><button type="button" class="gt gp" data-act="all">Open/Close</button></div>'+cmpBar();
     if(S.set){
-      h+='<div class="nset"><h5>Astral</h5><div class="ng">'+inp("Disc %","aD",S.aD)+inp("CD %","aC",S.aC)+inp("SPL Disc","aS",S.aS)+'</div>'+
-        '<h5>Finolex</h5><div class="ng">'+inp("Plum %","fP",S.fP)+inp("Agri %","fA",S.fA)+inp("AD %","fAd",S.fAd)+inp("CD %","fC",S.fC)+inp("SPL Disc","fS",S.fS)+'</div>'+
-        '<h5>BPC Astral</h5><div class="ng">'+inp("AD %","bAd",S.bAd)+inp("CD %","bC",S.bC)+inp("SPL Disc","bS",S.bS)+'</div></div>';
+      const LB={D:"Disc %",A:"AD",C:"CD",S:"SPL"},val=k=>S[k]===undefined?"0":S[k];
+      const pm=(l,f)=>'<div><label>'+l+'</label><span class="pmx"><button type="button" class="stp" data-act="gs" data-k="'+f+'" data-s="-0.5">\u2212</button><b class="pmv" id="n11pm_'+f+'">'+(Math.round(num(S[f])*100)/100)+'</b><button type="button" class="stp" data-act="gs" data-k="'+f+'" data-s="0.5">+</button></span></div>';
+      const colB=(bk,n,top)=>{const fs=["D","A","C","S"].filter(f=>on(bk,f)).map(f=>f==="D"?inp(LB[f],FK(bk,f),val(FK(bk,f))):pm(LB[f],FK(bk,f)));
+        let c='<div class="nc3"><h5>'+esc(n)+'</h5>'+(top||"")+fs.join("")+'<button type="button" class="gt gp nadd'+(S.fo===bk?" on":"")+'" data-act="fe" data-b="'+bk+'">\uff0b Add</button>';
+        if(S.fo===bk)c+='<div class="nchips">'+["D","A","C","S"].map(f=>'<button type="button" class="gt nchip '+(on(bk,f)?"g18":"g0r")+'" data-act="ft2" data-b="'+bk+'" data-f="'+f+'">'+LB[f].replace(" %","")+'</button>').join("")+'</div>';
+        return c+'</div>';};
+      h+='<div class="nset"><div class="ng3">'+
+        colB("0",nmz[0])+
+        colB("1",nmz[1],inp("Plum %","fP",S.fP)+inp("Agri %","fA",S.fA))+
+        colB("2",nmz[2])+
+        S.ex.map(e=>colB(e.id,e.n)).join("")+
+        '</div></div>';
     }
     if(!S.hide){
       S.items.forEach((it,i)=>{
-        h+='<div class="nb'+(it.o?" open":"")+'" id="n11b'+i+'"><div class="nh"><div class="nt"><div class="nnm" id="n11nm'+i+'">'+esc(it.n)+'</div><div class="ns"><span>Astral <b id="n11a'+i+'">-</b></span><span>Finolex <b id="n11f'+i+'">-</b></span><span>BPC <b id="n11b_'+i+'">-</b></span></div></div>'+
+        h+='<div class="nb'+(it.o?" open":"")+'" id="n11b'+i+'"><div class="nh"><div class="nt"><div class="nnm" id="n11nm'+i+'">'+esc(it.n)+'</div><div class="ns"><span>'+esc(nmz[0])+' <b id="n11a'+i+'">-</b></span><span>'+esc(nmz[1])+' <b id="n11f'+i+'">-</b></span><span>'+esc(nmz[2])+' <b id="n11b_'+i+'">-</b></span>'+S.ex.map((e,xi)=>'<span>'+esc(e.n)+' <b id="n11e'+xi+'_'+i+'">-</b></span>').join("")+'</div></div>'+
           '<div class="ndw"><div class="ndk" id="n11k'+i+'">-</div><div class="ndf" id="n11w'+i+'"></div></div>'+
           '<button type="button" class="ntg" data-act="tg" data-i="'+i+'" id="n11tg'+i+'">'+(it.o?IC_CLOSE:IC_OPEN)+'</button></div>'+
-          '<div class="nbd">'+
-          '<div class="nr"><b>Astral</b><div><small>List</small><input data-f="al" data-i="'+i+'" inputmode="decimal" value="'+esc(it.al)+'"></div><div><small>AD %</small><span class="stx"><button type="button" class="stp" data-act="step" data-f="aad" data-s="-0.5" data-i="'+i+'">−</button><input data-f="aad" data-i="'+i+'" inputmode="decimal" value="'+esc(it.aad)+'"><button type="button" class="stp" data-act="step" data-f="aad" data-s="0.5" data-i="'+i+'">+</button></span></div><div class="nnet">Net <b id="n11na'+i+'">-</b></div></div>'+
-          '<div class="nr"><b>Finolex</b><div><small>List</small><input data-f="fl" data-i="'+i+'" inputmode="decimal" value="'+esc(it.fl)+'"></div><div><small>Type</small><button type="button" class="gt g18" style="width:100%;padding:9px 4px;font-size:14px" data-act="ft" data-i="'+i+'" id="n11ft'+i+'"></button></div><div class="nnet">Net <b id="n11nf'+i+'">-</b></div></div>'+
-          '<div class="nr"><b>BPC</b><div><small>List</small><input data-f="bl" data-i="'+i+'" inputmode="decimal" value="'+esc(it.bl)+'"></div><div><small>Disc %</small><span class="stx"><button type="button" class="stp" data-act="step" data-f="bd" data-s="-0.5" data-i="'+i+'">−</button><input data-f="bd" data-i="'+i+'" inputmode="decimal" value="'+esc(it.bd)+'"><button type="button" class="stp" data-act="step" data-f="bd" data-s="0.5" data-i="'+i+'">+</button></span></div><div class="nnet">Net <b id="n11nb'+i+'">-</b></div></div>'+
+          '<div class="nbd"><div class="ncols">'+cols(it,i)+'</div>'+
           '<div class="nfoot"><input class="nnmi" data-f="n" data-i="'+i+'" value="'+esc(it.n)+'" placeholder="Size / Item"><button type="button" class="p9mini" data-act="sv" data-i="'+i+'">'+IC_SAVE+' Save</button><button type="button" class="p9mini nx" data-act="del" data-i="'+i+'">✕ Delete</button></div></div></div>';
       });
     }
@@ -3646,26 +4246,30 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
     G("n11c").innerHTML=h;upd();
   }
   function upd(){
-    const cnt=[0,0,0];let tot=0;
+    const NBn=NB(),nmz=NAMES(),cnt=new Array(NBn).fill(0);let tot=0;
+    box.querySelectorAll(".supdv").forEach(e=>{e.textContent=S.supD;});
     S.items.forEach((it,i)=>{
-      const n=nets(it),fin=n.filter(isFinite);
+      const n=nets(it).map((x,k)=>S.sel[k]?x:NaN),fin=n.filter(isFinite);
       if(fin.length){const mn=Math.min.apply(null,fin);n.forEach((x,k)=>{if(x===mn)cnt[k]++;});tot++;}
       const ea=G("n11a"+i);if(!ea)return;
-      const ids=["n11a","n11f","n11b_"],nid=["n11na","n11nf","n11nb"];
+      const ids=[],nid=[];for(let k=0;k<NBn;k++){ids.push(k===0?"n11a":k===1?"n11f":k===2?"n11b_":"n11e"+(k-3)+"_");nid.push(k===0?"n11na":k===1?"n11nf":k===2?"n11nb":"n11ne"+(k-3)+"_");}
       const mx=fin.length>1?Math.max.apply(null,fin):NaN,mn2=fin.length>1?Math.min.apply(null,fin):NaN;
       n.forEach((x,k)=>{const e=G(ids[k]+i);e.textContent=isFinite(x)?f2(x):"-";e.className=isFinite(x)&&fin.length>1&&mx!==mn2?(x===mn2?"w":x===mx?"l":""):"";const ne=G(nid[k]+i);if(ne)ne.textContent=isFinite(x)?f2(x):"-";});
+      ids.forEach((_,k)=>{const sp=G(ids[k]+i).parentNode;if(sp)sp.style.display=S.sel[k]?"":"none";const rw=G("n11b"+i).querySelectorAll(".ncol")[k];if(rw)rw.style.display=S.sel[k]?"":"none";});{const cg=G("n11b"+i).querySelector(".ncols");if(cg)cg.style.gridTemplateColumns="repeat("+Math.max(1,Math.min(3,S.sel.filter(Boolean).length))+",minmax(0,1fr))";}
       const dk=G("n11k"+i),dw=G("n11w"+i);
-      if(fin.length>1){const srt=fin.slice().sort((p,q)=>p-q),d=srt[1]-srt[0];const w=NAMES.filter((nm,k)=>n[k]===srt[0]).join(" = ");dk.textContent=d>0.004?f2(d):"0.00";dw.textContent=w;}
-      else if(fin.length===1){dk.textContent="";dw.textContent=NAMES[n.findIndex(isFinite)]+" only";}
+      if(fin.length>1){const srt=fin.slice().sort((p,q)=>p-q),d=srt[1]-srt[0];const w=nmz.filter((nm,k)=>n[k]===srt[0]).join(" = ");dk.textContent=d>0.004?f2(d):"0.00";dw.textContent=w;}
+      else if(fin.length===1){dk.textContent="";dw.textContent=nmz[n.findIndex(isFinite)]+" only";}
       else{dk.textContent="-";dw.textContent="";}
       const ft=G("n11ft"+i);if(ft){ft.textContent=it.ft==="P"?"PLUM":"AGRI";}
     });
-    const t=tot?"Astral "+cnt[0]+" · Finolex "+cnt[1]+" · BPC "+cnt[2]:"-";
-    const be=G("n11best");if(be)be.textContent=t;const sm=G("sum_n11");if(sm)sm.textContent=tot?"A"+cnt[0]+" F"+cnt[1]+" B"+cnt[2]:"";
+    const t=tot?nmz.map((nm,k)=>S.sel[k]?nm+" "+cnt[k]:"").filter(Boolean).join(" · "):"-";
+    const be=G("n11best");if(be)be.textContent=t;const sm=G("sum_n11");if(sm)sm.textContent=tot?nmz.map((nm,k)=>S.sel[k]?nm.charAt(0).toUpperCase()+cnt[k]:"").filter(Boolean).join(" "):"";
     save();
   }
   box.addEventListener("input",e=>{
     const i=e.target.closest("input");if(!i)return;
+    if(i.hasAttribute("data-nm")||i.hasAttribute("data-xd"))return;
+    const xid=i.getAttribute("data-x");if(xid){const it0=S.items[+i.getAttribute("data-i")];if(it0){getx(it0,xid)[i.getAttribute("data-xf")]=i.value;upd();}return;}
     const s=i.getAttribute("data-s");
     if(s){S[s]=i.value;upd();return;}
     const f=i.getAttribute("data-f");if(!f)return;
@@ -3673,10 +4277,23 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
     it[f]=i.value;if(f==="n"){const nm=G("n11nm"+i.getAttribute("data-i"));if(nm)nm.textContent=i.value;}
     upd();
   });
+  box.addEventListener("change",e=>{const i=e.target.closest("input");if(!i)return;
+    if(i.hasAttribute("data-nm")){const k=+i.getAttribute("data-nm"),v=i.value.trim();if(v){if(k<3)S.nm[k]=v;else if(S.ex[k-3])S.ex[k-3].n=v;}render();return;}
+    if(i.hasAttribute("data-xd")){const id=i.getAttribute("data-xd"),d=String(Math.max(0,num(i.value)));S.items.forEach(it=>{getx(it,id).d=d;});render();}
+  });
   box.addEventListener("focusin",e=>{const i=e.target.closest("input");if(i&&i.getAttribute("data-f")!=="n"){try{i.select();}catch(x){}}});
   box.addEventListener("click",e=>{
     const b=e.target.closest("[data-act]");if(!b)return;
     const act=b.getAttribute("data-act"),k=+b.getAttribute("data-i"),it=S.items[k];
+    if(act==="g"){const f=b.getAttribute("data-k"),v=num(S[f]);S[f]=String(v>=5?0:Math.floor(v)+1);const nv=num(S[f]);b.className="gt ngb "+(nv>0?"g18":"g0r");b.textContent=b.getAttribute("data-t")+" "+nv;upd();return;}
+    if(act==="gs"){const f=b.getAttribute("data-k");S[f]=String(Math.max(0,Math.round((num(S[f])+(+b.getAttribute("data-s")))*100)/100));const e=G("n11pm_"+f);if(e)e.textContent=S[f];upd();return;}
+    if(act==="fe"){const bb=b.getAttribute("data-b");S.fo=S.fo===bb?"":bb;render();return;}
+    if(act==="ft2"){const bb=b.getAttribute("data-b"),ff=b.getAttribute("data-f"),ar=S.fl[bb]||(S.fl[bb]=[]),ix=ar.indexOf(ff);if(ix>-1)ar.splice(ix,1);else ar.push(ff);render();return;}
+    if(act==="addx"){const nid="e"+Date.now().toString(36);S.fl[nid]=["A","C","S"];S.ex.push({id:nid,n:"New Brand"});S.sel.push(1);S.cmp=true;render();return;}
+    if(act==="delx"){const xi=+b.getAttribute("data-k"),e0=S.ex[xi];if(!e0||!confirm(e0.n+" brand hata du?"))return;delete S.fl[e0.id];delete S["xd_"+e0.id];delete S["xa_"+e0.id];delete S["xc_"+e0.id];delete S["xs_"+e0.id];S.ex.splice(xi,1);S.sel.splice(3+xi,1);S.items.forEach(x=>{if(x.x)delete x.x[e0.id];});if(S.sel.filter(Boolean).length<2)S.sel=S.sel.map(()=>1);render();return;}
+    if(act==="stepx"&&it){const id=b.getAttribute("data-x"),x=getx(it,id);x.d=String(Math.max(0,Math.round((num(x.d)+(+b.getAttribute("data-s")))*100)/100));box.querySelectorAll('input[data-x="'+id+'"][data-xf="d"][data-i="'+k+'"]').forEach(y=>y.value=x.d);upd();return;}
+    if(act==="cmp"){S.cmp=!S.cmp;render();return;}
+    if(act==="sel"){const q=+b.getAttribute("data-k");if(S.sel[q]&&S.sel.filter(Boolean).length<=2)return;S.sel[q]=S.sel[q]?0:1;render();return;}
     if(act==="gst"){S.gst=S.gst===18?0:18;render();return;}
     if(act==="hide"){S.hide=!S.hide;render();return;}
     if(act==="set"){S.set=!S.set;render();return;}
@@ -3695,12 +4312,377 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
   });
   render();
 })();
+/* ---- 13) Ashirwad: Astral jaisa view (search + list, product dabane par calculator) ---- */
+(function(){
+  const root=document.getElementById("kc");if(!root)return;
+  root.insertAdjacentHTML("beforeend",'<div class="hcard acc" id="acc_ash13"><button class="acch" type="button"><span>13) Ashirwad</span><span class="sum" id="sum_ash13"></span><span class="chev">\u203a</span></button><div class="accb"></div></div>\n');
+  const L=document.createElement("div");L.id="ashv";L.className="noprint";
+  L.style.cssText="display:none;position:fixed;left:0;right:0;top:0;bottom:var(--navh,72px);z-index:40;background:var(--bg)";
+  document.body.appendChild(L);
+  let isOpen=false,pushed=false;
+  function openAsh(){
+    L.style.setProperty("--navh",document.getElementById("bnav").offsetHeight+"px");
+    if(!L.firstChild){const f=document.createElement("iframe");f.title="Ashirwad Price List";f.style.cssText="width:100%;height:100%;border:0;display:block;background:var(--bg)";f.srcdoc=document.getElementById("ashSrc").value;L.appendChild(f)}
+    L.style.display="block";isOpen=true;document.documentElement.style.overflow="hidden";
+    try{history.pushState({ov:"ash"},"");pushed=true}catch(e){pushed=false}
+  }
+  function hideAsh(){L.style.display="none";isOpen=false;document.documentElement.style.overflow=""}
+  function closeAsh(){if(!isOpen)return;hideAsh();if(pushed){pushed=false;try{history.back()}catch(e){}}}
+  window.__openAsh=openAsh;
+  window.addEventListener("message",function(e){if(e.data&&e.data.ash==="close")closeAsh()});
+  window.addEventListener("popstate",function(e){if(isOpen&&!(e.state&&e.state.ov==="ash")){pushed=false;hideAsh()}});
+  document.getElementById("bnav").addEventListener("click",function(){if(isOpen){pushed=false;hideAsh()}});
+  window.addEventListener("resize",function(){if(isOpen)L.style.setProperty("--navh",document.getElementById("bnav").offsetHeight+"px")});
+})();
+/* ---- 14) Orient Pipe: bp ORIENT PLAST FRLS PVC PIPES (Price List + Net Rate, screenshot jaisa) ---- */
+(function(){
+  const root=document.getElementById("kc"),G=id=>document.getElementById(id);
+  if(!root)return;
+  const st=document.createElement("style");
+  st.textContent=
+    ".o14w{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}"+
+    ".o14t{flex:1 1 280px;min-width:0;width:100%;border-collapse:collapse;table-layout:fixed;font-family:Arial,Helvetica,sans-serif;color:#000}"+
+    ".o14t td,.o14t th{border:1px solid #fff;text-align:center;font-weight:800;font-size:15px;height:42px;padding:0;color:#000}"+
+    ".o14t .o14a{background:#a4c2f4;font-size:15px;letter-spacing:.4px}"+
+    ".o14t .o14g{background:#b6d7a8;letter-spacing:.4px}"+
+    ".o14t .o14s{background:#4a86e8;color:#fff;font-size:16px}"+
+    ".o14t .o14r0 td{background:#f9cb9c}.o14t .o14r1 td{background:#fff2cc}"+
+    ".o14t td.o14n{font-size:14px}"+
+    ".o14t input{display:block;width:100%;height:42px;box-sizing:border-box;border:0;background:transparent;text-align:center;font:inherit;font-weight:800;color:#000;padding:0;outline:0;border-radius:0}"+
+    ".o14t input:focus{background:rgba(255,255,255,.75)}"+
+    ".o14t.o14net{border:3px solid #000}"+
+    ".o14t .o14s input{color:#fff}.o14t .o14s input:focus{background:rgba(0,0,0,.2)}"+
+    ".o14d{flex:1 1 200px;min-width:0;display:grid;grid-template-columns:1fr 46px 84px 46px;font-family:Arial,Helvetica,sans-serif}"+
+    ".o14d b,.o14d input{display:flex;align-items:center;justify-content:center;height:42px;box-sizing:border-box;border:1px solid #fff;background:#b6d7a8;color:#000;font-weight:800;font-size:15px;text-align:center;margin:0;padding:0;border-radius:0;outline:0;min-width:0;width:100%}"+
+    ".o14d input:focus{background:#d4eac9}"+
+    ".o14d button{height:42px;border:1px solid #fff;background:#93c47d;color:#000;font-size:24px;font-weight:800;line-height:1;padding:0;margin:0;border-radius:0;min-width:0}"+
+    ".o14d button:active{background:#6aa84f}"+
+    ".o14bar .rs{margin-left:auto;display:flex;align-items:center;gap:8px}.o14bar .rs .p9mini{margin-left:0}"+
+    ".o14shot{width:40px;height:40px;border-radius:50%;padding:0;border:0;color:#fff;font-size:20px;line-height:1;background:linear-gradient(145deg,#19c2b0,#0b7f93);box-shadow:0 4px 12px rgba(11,127,147,.4),inset 0 1px 0 rgba(255,255,255,.4)}.o14shot:active{transform:scale(.92)}"+
+    "#acc_k14>.acch{display:none}"+
+    ".o14sh{font-weight:800;font-size:15px;color:var(--pri);letter-spacing:.4px;margin:2px 0 10px}.o14sec2{margin-top:26px;padding-top:16px;border-top:2px solid var(--ln)}"+
+    ".o14bar{display:flex;align-items:center;gap:8px;margin-top:12px}.o14bar span{font-weight:800;font-size:13px;color:var(--mut)}";
+  document.head.appendChild(st);
+  const CL=["#e06666","#38761d","#ff6d01","#0000ff"];
+  const DEF={p:[["55.00","75.00"],["80.00","110.00"],["85.00","120.00"],["92.00","140.00"]],d:49,a:0,c:0,g:18,t:"bp ORIENT PLAST FRLS PVC PIPES",nt:"bp ORIENT PLAST FRLS PVC PIPES",nr:"NET RATE",l:"PRICE LIST",z:"SIZE",h:["19 MM","25 MM"],n:["ROSE","GREEN","ORANGE","BLUE"]};
+  let S=JSON.parse(JSON.stringify(DEF));
+  try{let x=JSON.parse(localStorage.getItem("k14_v2")||"null");if(!x){x=JSON.parse(localStorage.getItem("k14_v1")||"null");if(x){x.a=0;x.c=0}}if(x&&Array.isArray(x.p)&&x.p.length===4){if(x.nt===undefined&&x.t!==undefined)x.nt=x.t;S=Object.assign(S,x)}}catch(e){}
+  const stp=(f,l)=>'<b>'+l+'</b><button type="button" data-f="'+f+'" data-s="-1" aria-label="minus">\u2212</button><input id="o14_'+f+'" inputmode="decimal"><button type="button" data-f="'+f+'" data-s="1" aria-label="plus">+</button>';
+  const inp=(id,st)=>'<input id="'+id+'" type="text" autocomplete="off"'+(st?' style="'+st+'"':'')+'>';
+  const pHead='<tr><th colspan="3" class="o14a">'+inp("o14tt")+'</th></tr><tr><th colspan="3" class="o14a">'+inp("o14lb")+'</th></tr>';
+  const pSz='<tr><th class="o14s">'+inp("o14sz")+'</th><th class="o14s">'+inp("o14h0")+'</th><th class="o14s">'+inp("o14h1")+'</th></tr>';
+  const nHead='<tr><th colspan="3" class="o14a">'+inp("o14nt")+'</th></tr><tr><th colspan="3" class="o14g">'+inp("o14nr")+'</th></tr>';
+  const nSz='<tr><th class="o14s" id="o14nsz"></th><th class="o14s" id="o14nh0"></th><th class="o14s" id="o14nh1"></th></tr>';
+  const priceRows=[0,1,2,3].map(i=>'<tr class="o14r'+(i%2)+'"><td>'+inp("o14nm"+i,"color:"+CL[i])+'</td>'+
+    '<td><input id="o14p'+i+'0" inputmode="decimal"></td><td><input id="o14p'+i+'1" inputmode="decimal"></td></tr>').join("");
+  const netRows=[0,1,2,3].map(i=>'<tr class="o14r'+(i%2)+'"><td style="color:'+CL[i]+'" id="o14nn'+i+'"></td>'+
+    '<td class="o14n" id="o14n'+i+'0">-</td><td class="o14n" id="o14n'+i+'1">-</td></tr>').join("");
+  root.insertAdjacentHTML("beforeend",'<div class="hcard acc" id="acc_k14"><button class="acch" type="button"><span style="display:flex;align-items:center;gap:8px"><img src="data:image/png;base64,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" alt="" style="width:32px;height:auto;border-radius:6px;flex:none">14) Orient Pipe</span><span class="sum" id="sum_k14"></span><span class="chev">›</span></button><div class="accb"><div id="o14sec"><div class="o14sh">ORIENT ELE PIPE</div>'+
+    '<div class="o14w">'+
+    '<div class="o14d">'+stp("d","DISCOUNT &gt;")+stp("a","A/D")+stp("c","C/D")+'</div>'+
+    '<table class="o14t">'+pHead+pSz+priceRows+'</table>'+
+    '<table class="o14t o14net">'+nHead+nSz+netRows+'</table>'+
+    '</div>'+
+    '<div class="o14bar"><span>GST</span><button type="button" class="gb" id="o14_g0">0</button><button type="button" class="gb" id="o14_g18">18</button><span class="rs"><button type="button" class="o14shot" id="o14_shot" aria-label="Screenshot" title="Screenshot">\uD83D\uDCF8</button><button type="button" class="p9mini" id="o14_rs">Reset</button></span></div>'+
+    '</div></div></div>\n');
+  const num=v=>{const x=parseFloat(String(v).replace(",","."));return isNaN(x)?0:x};
+  const fmt=x=>x.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const todayS=()=>{const d=new Date(),z=x=>x<10?"0"+x:""+x;return z(d.getDate())+"-"+z(d.getMonth()+1)+"-"+d.getFullYear()};
+  function shownr(){const i=G("o14nr");if(!i||document.activeElement===i)return;i.value=(String(S.nr).trim()+" "+todayS()).trim()}
+  function paint(){
+    G("o14_d").value=S.d;G("o14_a").value=S.a;G("o14_c").value=S.c;
+    G("o14nt").value=S.nt;shownr();G("o14tt").value=S.t;G("o14lb").value=S.l;G("o14sz").value=S.z;G("o14h0").value=S.h[0];G("o14h1").value=S.h[1];for(let i=0;i<4;i++)G("o14nm"+i).value=S.n[i];
+    for(let i=0;i<4;i++)for(let j=0;j<2;j++)G("o14p"+i+j).value=S.p[i][j];
+  }
+  function calc(){shownr();
+    G("o14_g0").className="gb"+(S.g===0?" on":"");G("o14_g18").className="gb"+(S.g===18?" on":"");
+    G("o14nsz").textContent=S.z;G("o14nh0").textContent=S.h[0];G("o14nh1").textContent=S.h[1];for(let i=0;i<4;i++)G("o14nn"+i).textContent=S.n[i];
+    const k=(1-num(S.d)/100)*(1-num(S.a)/100)*(1-num(S.c)/100)*(1+S.g/100);
+    for(let i=0;i<4;i++)for(let j=0;j<2;j++){
+      const raw=String(G("o14p"+i+j).value).trim();
+      G("o14n"+i+j).textContent=raw===""?"-":fmt(Math.round(num(raw)*k*100+1e-6)/100);
+    }
+  }
+  function save(){try{localStorage.setItem("k14_v2",JSON.stringify(S))}catch(e){}}
+  function read(){
+    S.d=G("o14_d").value;S.a=G("o14_a").value;S.c=G("o14_c").value;
+    S.nt=G("o14nt").value;if(document.activeElement===G("o14nr"))S.nr=G("o14nr").value;S.t=G("o14tt").value;S.l=G("o14lb").value;S.z=G("o14sz").value;S.h=[G("o14h0").value,G("o14h1").value];S.n=[0,1,2,3].map(i=>G("o14nm"+i).value);
+    for(let i=0;i<4;i++)for(let j=0;j<2;j++)S.p[i][j]=G("o14p"+i+j).value;
+  }
+  const box=G("o14sec");
+  box.addEventListener("input",e=>{if(e.target.closest("input")){if(e.target.id==="o14tt")G("o14nt").value=G("o14tt").value;read();calc();save()}});
+  box.addEventListener("focusin",e=>{const i=e.target.closest("input");if(i){if(i.id==="o14nr")i.value=S.nr;try{i.select()}catch(x){}}});box.addEventListener("focusout",e=>{if(e.target.id==="o14nr")shownr()});
+  box.addEventListener("focusout",e=>{const i=e.target.closest("input");if(i&&/^o14p\d\d$/.test(i.id)){const r=String(i.value).trim();if(r!==""){i.value=num(r).toFixed(2);read();calc();save()}}});
+  async function shoot(){
+    if(typeof SHOT==="undefined")return;
+    SHOT.toast("Screenshot ban raha hai\u2026",8000);
+    try{
+      const src=box.querySelector(".o14net"),W=380,pad=14;
+      const wrap=document.createElement("div");wrap.setAttribute("xmlns","http://www.w3.org/1999/xhtml");
+      wrap.style.cssText="width:"+W+"px;box-sizing:border-box;padding:"+pad+"px;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;";
+      const c=src.cloneNode(true);const oi=src.querySelectorAll("input");c.querySelectorAll("input").forEach((x,k)=>{x.parentNode.replaceChild(document.createTextNode(oi[k].value),x)});c.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));c.style.cssText+=";width:100%;";
+      const sty=document.createElement("style");sty.textContent=SHOT.css();
+      const nt=document.createElement("div");nt.style.cssText="text-align:right;font-size:5px;line-height:6px;height:6px;margin:-8px 0 2px;color:#c4c4c4;font-family:Arial,Helvetica,sans-serif;font-weight:400;letter-spacing:.2px";nt.textContent=[S.d,S.a,S.c].map(v=>(String(v==null?"":v).trim()||"0")).join(",");wrap.appendChild(sty);wrap.appendChild(nt);wrap.appendChild(c);
+      const holder=document.createElement("div");holder.style.cssText="position:absolute;left:-12000px;top:0;visibility:hidden;width:"+W+"px";
+      holder.appendChild(wrap);document.body.appendChild(holder);
+      const H=Math.ceil(wrap.getBoundingClientRect().height);
+      const xml=new XMLSerializer().serializeToString(wrap);holder.remove();
+      const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject x="0" y="0" width="100%" height="100%">'+xml+'</foreignObject></svg>';
+      const img=new Image();
+      await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(new Error("image load"));img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});
+      const sc=3,cv=document.createElement("canvas");cv.width=W*sc;cv.height=H*sc;
+      const cx=cv.getContext("2d");cx.fillStyle="#ffffff";cx.fillRect(0,0,cv.width,cv.height);cx.scale(sc,sc);cx.drawImage(img,0,0,W,H);
+      const blob=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error("toBlob")),"image/png"));
+      await SHOT.shareBlob(blob,"BALAJI_OrientPipe_NetRate_"+SHOT.stamp()+".png","Orient Pipe Net Rate");
+    }catch(e){SHOT.toast("Screenshot nahi ban paya: "+(e&&e.message||e),4000)}
+  }
+  box.addEventListener("click",e=>{
+    const sb=e.target.closest("button[data-f]");
+    if(sb){const i=G("o14_"+sb.getAttribute("data-f"));i.value=Math.max(0,Math.round((num(i.value)+(+sb.getAttribute("data-s")))*100)/100);read();calc();save();return}
+    if(e.target.closest("#o14_shot")){shoot();return}
+    if(e.target.closest("#o14_g0")){S.g=0;calc();save();return}
+    if(e.target.closest("#o14_g18")){S.g=18;calc();save();return}
+    if(e.target.closest("#o14_rs")){S=JSON.parse(JSON.stringify(DEF));paint();calc();save()}
+  });
+  paint();calc();
+})();
+/* ---- 15) Orient Water Pipe: bp ORIENT PLAST Water PVC PIPES (Price List + Net Rate, screenshot jaisa) ---- */
+(function(){
+  const root=document.getElementById("kc"),G=id=>document.getElementById(id);
+  if(!root)return;
+  const host=document.querySelector("#acc_k14 .accb");if(!host)return;
+  const st=document.createElement("style");
+  st.textContent=
+    ".w15w{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}"+
+    ".w15t{flex:1 1 280px;min-width:0;width:100%;border-collapse:collapse;table-layout:fixed;font-family:Arial,Helvetica,sans-serif;color:#000}"+
+    ".w15t td,.w15t th{border:1px solid #fff;text-align:center;font-weight:400;font-size:15px;height:38px;padding:0;color:#000}"+
+    ".w15t th{font-weight:800}"+
+    ".w15t .w15a{background:#a4c2f4;letter-spacing:.3px}"+
+    ".w15t .w15g{background:#93c47d}"+
+    ".w15t .w15s{background:#4a86e8;color:#fff}"+
+    ".w15t .w15r0 td{background:#f9cb9c}.w15t .w15r1 td{background:#fff2cc}"+
+    ".w15t input{display:block;width:100%;height:38px;box-sizing:border-box;border:0;background:transparent;text-align:center;font:inherit;color:#000;padding:0;outline:0;border-radius:0}"+
+    ".w15t input:focus{background:rgba(255,255,255,.75)}"+
+    ".w15t .w15s input{color:#fff}.w15t .w15s input:focus{background:rgba(0,0,0,.2)}"+
+    ".w15d{flex:1 1 200px;min-width:0;display:grid;grid-template-columns:1fr 46px 84px 46px;font-family:Arial,Helvetica,sans-serif}"+
+    ".w15d b,.w15d input{display:flex;align-items:center;justify-content:center;height:42px;box-sizing:border-box;border:1px solid #fff;background:#b6d7a8;color:#000;font-weight:800;font-size:15px;text-align:center;margin:0;padding:0;border-radius:0;outline:0;min-width:0;width:100%}"+
+    ".w15d input:focus{background:#d4eac9}"+
+    ".w15d button{height:42px;border:1px solid #fff;background:#93c47d;color:#000;font-size:24px;font-weight:800;line-height:1;padding:0;margin:0;border-radius:0;min-width:0}"+
+    ".w15d button:active{background:#6aa84f}"+
+    ".w15bar{display:flex;align-items:center;gap:8px;margin-top:12px}.w15bar span.l{font-weight:800;font-size:13px;color:var(--mut)}"+
+    ".w15bar .rs{margin-left:auto;display:flex;align-items:center;gap:8px}.w15bar .rs .p9mini{margin-left:0}"+
+    ".w15shot{width:40px;height:40px;border-radius:50%;padding:0;border:0;color:#fff;font-size:20px;line-height:1;background:linear-gradient(145deg,#19c2b0,#0b7f93);box-shadow:0 4px 12px rgba(11,127,147,.4),inset 0 1px 0 rgba(255,255,255,.4)}.w15shot:active{transform:scale(.92)}";
+  document.head.appendChild(st);
+  const R=10;
+  const DEF={p:[["","375.00"],["","575.00"],["","775.00"],["575.00","975.00"],["775.00",""],["975.00",""],["1250.00",""],["1600.00",""],["3700.00",""],["4350.00",""]],
+    d:49,a:0,c:0,g:18,t:"bp ORIENT PLAST Water PVC PIPES",nt:"bp ORIENT PLAST Water PVC PIPES",nr:"NET RATE",l:"PRICE LIST",z:"SIZE",h:["6 KG","15 kg"],
+    n:["25MM","32MM","40MM","50MM","63MM","75MM","90MM","110MM","140MM","160MM"]};
+  let S=JSON.parse(JSON.stringify(DEF));
+  try{const x=JSON.parse(localStorage.getItem("k15_v1")||"null");if(x&&Array.isArray(x.p)&&x.p.length===R&&Array.isArray(x.n)&&x.n.length===R){if(x.nt===undefined&&x.t!==undefined)x.nt=x.t;S=Object.assign(S,x)}}catch(e){}
+  const inp=(id,st)=>'<input id="'+id+'" type="text" autocomplete="off"'+(st?' style="'+st+'"':'')+'>';
+  const stp=(f,l)=>'<b>'+l+'</b><button type="button" data-f="'+f+'" data-s="-1" aria-label="minus">\u2212</button><input id="w15_'+f+'" inputmode="decimal"><button type="button" data-f="'+f+'" data-s="1" aria-label="plus">+</button>';
+  const idx=[...Array(R).keys()];
+  const pHead='<tr><th colspan="3" class="w15a">'+inp("w15tt")+'</th></tr><tr><th colspan="3" class="w15a">'+inp("w15lb")+'</th></tr>';
+  const pSz='<tr><th class="w15s">'+inp("w15sz")+'</th><th class="w15s">'+inp("w15h0")+'</th><th class="w15s">'+inp("w15h1")+'</th></tr>';
+  const nHead='<tr><th colspan="3" class="w15a">'+inp("w15nt")+'</th></tr><tr><th colspan="3" class="w15g">'+inp("w15nr")+'</th></tr>';
+  const nSz='<tr><th class="w15s" id="w15nsz"></th><th class="w15s" id="w15nh0"></th><th class="w15s" id="w15nh1"></th></tr>';
+  const priceRows=idx.map(i=>'<tr class="w15r'+(i%2)+'"><td>'+inp("w15nm"+i)+'</td><td><input id="w15p'+i+'0" inputmode="decimal"></td><td><input id="w15p'+i+'1" inputmode="decimal"></td></tr>').join("");
+  const netRows=idx.map(i=>'<tr class="w15r'+(i%2)+'"><td id="w15nn'+i+'"></td><td id="w15q'+i+'0"></td><td id="w15q'+i+'1"></td></tr>').join("");
+  host.insertAdjacentHTML("beforeend",'<div id="w15sec" class="o14sec2"><div class="o14sh">ORIENT WATER PIPE</div>'+
+    '<div class="w15w">'+
+    '<div class="w15d">'+stp("d","DISCOUNT &gt;")+stp("a","A/D")+stp("c","C/D")+'</div>'+
+    '<table class="w15t">'+pHead+pSz+priceRows+'</table>'+
+    '<table class="w15t w15net">'+nHead+nSz+netRows+'</table>'+
+    '</div>'+
+    '<div class="w15bar"><span class="l">GST</span><button type="button" class="gb" id="w15_g0">0</button><button type="button" class="gb" id="w15_g18">18</button><span class="rs"><button type="button" class="w15shot" id="w15_shot" aria-label="Screenshot" title="Screenshot">\uD83D\uDCF8</button><button type="button" class="p9mini" id="w15_rs">Reset</button></span></div>'+
+    '</div>\n');
+  const num=v=>{const x=parseFloat(String(v).replace(",","."));return isNaN(x)?0:x};
+  const fmt=x=>x.toFixed(2);
+  const todayS=()=>{const d=new Date(),z=x=>x<10?"0"+x:""+x;return z(d.getDate())+"-"+z(d.getMonth()+1)+"-"+d.getFullYear()};
+  function shownr(){const i=G("w15nr");if(!i||document.activeElement===i)return;i.value=(String(S.nr).trim()+" "+todayS()).trim()}
+  function paint(){
+    G("w15_d").value=S.d;G("w15_a").value=S.a;G("w15_c").value=S.c;
+    G("w15nt").value=S.nt;shownr();G("w15tt").value=S.t;G("w15lb").value=S.l;G("w15sz").value=S.z;G("w15h0").value=S.h[0];G("w15h1").value=S.h[1];
+    for(let i=0;i<R;i++){G("w15nm"+i).value=S.n[i];for(let j=0;j<2;j++)G("w15p"+i+j).value=S.p[i][j]}
+  }
+  function calc(){shownr();
+    G("w15_g0").className="gb"+(S.g===0?" on":"");G("w15_g18").className="gb"+(S.g===18?" on":"");
+    G("w15nsz").textContent=S.z;G("w15nh0").textContent=S.h[0];G("w15nh1").textContent=S.h[1];
+    const k=(1-num(S.d)/100)*(1-num(S.a)/100)*(1-num(S.c)/100)*(1+S.g/100);
+    for(let i=0;i<R;i++){
+      G("w15nn"+i).textContent=S.n[i];
+      for(let j=0;j<2;j++){
+        const raw=String(S.p[i][j]).trim();
+        G("w15q"+i+j).textContent=raw===""?"":fmt(Math.round(num(raw)*k*100+1e-6)/100);
+      }
+    }
+  }
+  function save(){try{localStorage.setItem("k15_v1",JSON.stringify(S))}catch(e){}}
+  function read(){
+    S.d=G("w15_d").value;S.a=G("w15_a").value;S.c=G("w15_c").value;
+    S.nt=G("w15nt").value;if(document.activeElement===G("w15nr"))S.nr=G("w15nr").value;S.t=G("w15tt").value;S.l=G("w15lb").value;S.z=G("w15sz").value;S.h=[G("w15h0").value,G("w15h1").value];
+    S.n=idx.map(i=>G("w15nm"+i).value);
+    S.p=idx.map(i=>[G("w15p"+i+"0").value,G("w15p"+i+"1").value]);
+  }
+  const box=G("w15sec");
+  async function shoot(){
+    if(typeof SHOT==="undefined")return;
+    SHOT.toast("Screenshot ban raha hai\u2026",8000);
+    try{
+      const src=box.querySelector(".w15net"),W=380,pad=14;
+      const wrap=document.createElement("div");wrap.setAttribute("xmlns","http://www.w3.org/1999/xhtml");
+      wrap.style.cssText="width:"+W+"px;box-sizing:border-box;padding:"+pad+"px;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;";
+      const c=src.cloneNode(true);const oi=src.querySelectorAll("input");c.querySelectorAll("input").forEach((x,k)=>{x.parentNode.replaceChild(document.createTextNode(oi[k].value),x)});c.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));c.style.cssText+=";width:100%;";
+      const sty=document.createElement("style");sty.textContent=SHOT.css();
+      const nt=document.createElement("div");nt.style.cssText="text-align:right;font-size:5px;line-height:6px;height:6px;margin:-8px 0 2px;color:#c4c4c4;font-family:Arial,Helvetica,sans-serif;font-weight:400;letter-spacing:.2px";nt.textContent=[S.d,S.a,S.c].map(v=>(String(v==null?"":v).trim()||"0")).join(",");wrap.appendChild(sty);wrap.appendChild(nt);wrap.appendChild(c);
+      const holder=document.createElement("div");holder.style.cssText="position:absolute;left:-12000px;top:0;visibility:hidden;width:"+W+"px";
+      holder.appendChild(wrap);document.body.appendChild(holder);
+      const H=Math.ceil(wrap.getBoundingClientRect().height);
+      const xml=new XMLSerializer().serializeToString(wrap);holder.remove();
+      const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject x="0" y="0" width="100%" height="100%">'+xml+'</foreignObject></svg>';
+      const img=new Image();
+      await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(new Error("image load"));img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});
+      const sc=3,cv=document.createElement("canvas");cv.width=W*sc;cv.height=H*sc;
+      const cx=cv.getContext("2d");cx.fillStyle="#ffffff";cx.fillRect(0,0,cv.width,cv.height);cx.scale(sc,sc);cx.drawImage(img,0,0,W,H);
+      const blob=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error("toBlob")),"image/png"));
+      await SHOT.shareBlob(blob,"BALAJI_OrientWater_NetRate_"+SHOT.stamp()+".png","Orient Water Pipe Net Rate");
+    }catch(e){SHOT.toast("Screenshot nahi ban paya: "+(e&&e.message||e),4000)}
+  }
+  box.addEventListener("input",e=>{if(e.target.closest("input")){if(e.target.id==="w15tt")G("w15nt").value=G("w15tt").value;read();calc();save()}});
+  box.addEventListener("focusin",e=>{const i=e.target.closest("input");if(i){if(i.id==="w15nr")i.value=S.nr;try{i.select()}catch(x){}}});box.addEventListener("focusout",e=>{if(e.target.id==="w15nr")shownr()});
+  box.addEventListener("focusout",e=>{const i=e.target.closest("input");if(i&&/^w15p\d\d$/.test(i.id)){const r=String(i.value).trim();if(r!==""){i.value=num(r).toFixed(2);read();calc();save()}}});
+  box.addEventListener("click",e=>{
+    const sb=e.target.closest("button[data-f]");
+    if(sb){const i=G("w15_"+sb.getAttribute("data-f"));i.value=Math.max(0,Math.round((num(i.value)+(+sb.getAttribute("data-s")))*100)/100);read();calc();save();return}
+    if(e.target.closest("#w15_shot")){shoot();return}
+    if(e.target.closest("#w15_g0")){S.g=0;calc();save();return}
+    if(e.target.closest("#w15_g18")){S.g=18;calc();save();return}
+    if(e.target.closest("#w15_rs")){S=JSON.parse(JSON.stringify(DEF));paint();calc();save()}
+  });
+  paint();calc();
+})();
+/* ---- 14) Orient Super Deluxe (14 ke andar, Water ke neeche): 4 KG / Deluxe ---- */
+(function(){
+  const root=document.getElementById("kc"),G=id=>document.getElementById(id);
+  if(!root)return;
+  const host=document.querySelector("#acc_k14 .accb");if(!host)return;
+  const st=document.createElement("style");
+  st.textContent=
+    ".x16w{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}"+
+    ".x16t{flex:1 1 280px;min-width:0;width:100%;border-collapse:collapse;table-layout:fixed;font-family:Arial,Helvetica,sans-serif;color:#000}"+
+    ".x16t td,.x16t th{border:1px solid #fff;text-align:center;font-weight:400;font-size:15px;height:38px;padding:0;color:#000}"+
+    ".x16t th{font-weight:800}"+
+    ".x16t .x16a{background:#a4c2f4;letter-spacing:.3px}"+
+    ".x16t .x16g{background:#93c47d}"+
+    ".x16t .x16s{background:#4a86e8;color:#fff}"+
+    ".x16net .x16r0 td:first-child,.x16net .x16r1 td:first-child{font-weight:800}"+
+    ".x16t .x16r0 td{background:#f9cb9c}.x16t .x16r1 td{background:#fff2cc}"+
+    ".x16t input{display:block;width:100%;height:38px;box-sizing:border-box;border:0;background:transparent;text-align:center;font:inherit;color:#000;padding:0;outline:0;border-radius:0}"+
+    ".x16t input:focus{background:rgba(255,255,255,.75)}"+
+    ".x16t .x16s input{color:#fff}.x16t .x16s input:focus{background:rgba(0,0,0,.2)}"+
+    ".x16d{flex:1 1 200px;min-width:0;display:grid;grid-template-columns:1fr 46px 84px 46px;font-family:Arial,Helvetica,sans-serif}"+
+    ".x16d b,.x16d input{display:flex;align-items:center;justify-content:center;height:42px;box-sizing:border-box;border:1px solid #fff;background:#b6d7a8;color:#000;font-weight:800;font-size:15px;text-align:center;margin:0;padding:0;border-radius:0;outline:0;min-width:0;width:100%}"+
+    ".x16d input:focus{background:#d4eac9}"+
+    ".x16d button{height:42px;border:1px solid #fff;background:#93c47d;color:#000;font-size:24px;font-weight:800;line-height:1;padding:0;margin:0;border-radius:0;min-width:0}"+
+    ".x16d button:active{background:#6aa84f}"+
+    ".x16bar{display:flex;align-items:center;gap:8px;margin-top:12px}.x16bar span.l{font-weight:800;font-size:13px;color:var(--mut)}"+
+    ".x16bar .rs{margin-left:auto;display:flex;align-items:center;gap:8px}.x16bar .rs .p9mini{margin-left:0}"+
+    ".x16shot{width:40px;height:40px;border-radius:50%;padding:0;border:0;color:#fff;font-size:20px;line-height:1;background:linear-gradient(145deg,#19c2b0,#0b7f93);box-shadow:0 4px 12px rgba(11,127,147,.4),inset 0 1px 0 rgba(255,255,255,.4)}.x16shot:active{transform:scale(.92)}";
+  document.head.appendChild(st);
+  const R=12;
+  const DEF={p:[["","410.00"],["","625.00"],["","825.00"],["","1125.00"],["575.00","825.00"],["775.00","1200.00"],["1050.00","1500.00"],["1250.00","2200.00"],["2825.00","4050.00"],["3300.00","5050.00"],["4700.00","5950.00"],["5650.00","7900.00"]],
+    d:49,a:0,c:0,g:18,t:"bp ORIENT PLAST Water PVC PIPES",nt:"bp ORIENT PLAST Water PVC PIPES",nr:"NET RATE",l:"PRICE LIST",z:"SIZE",h:["4 KG","Deluxe"],
+    n:["25 MM","32 MM","40 MM","50 MM","63 MM","75 MM","90 MM","110 MM","140 MM","160 MM","180 MM","200 MM"]};
+  let S=JSON.parse(JSON.stringify(DEF));
+  try{const x=JSON.parse(localStorage.getItem("k16_v1")||"null");if(x&&Array.isArray(x.p)&&x.p.length===R&&Array.isArray(x.n)&&x.n.length===R){if(x.nt===undefined&&x.t!==undefined)x.nt=x.t;S=Object.assign(S,x)}}catch(e){}
+  const inp=(id,st)=>'<input id="'+id+'" type="text" autocomplete="off"'+(st?' style="'+st+'"':'')+'>';
+  const stp=(f,l)=>'<b>'+l+'</b><button type="button" data-f="'+f+'" data-s="-1" aria-label="minus">\u2212</button><input id="x16_'+f+'" inputmode="decimal"><button type="button" data-f="'+f+'" data-s="1" aria-label="plus">+</button>';
+  const idx=[...Array(R).keys()];
+  const pHead='<tr><th colspan="3" class="x16a">'+inp("x16tt")+'</th></tr><tr><th colspan="3" class="x16a">'+inp("x16lb")+'</th></tr>';
+  const pSz='<tr><th class="x16s">'+inp("x16sz")+'</th><th class="x16s">'+inp("x16h0")+'</th><th class="x16s">'+inp("x16h1")+'</th></tr>';
+  const nHead='<tr><th colspan="3" class="x16a">'+inp("x16nt")+'</th></tr><tr><th colspan="3" class="x16g">'+inp("x16nr")+'</th></tr>';
+  const nSz='<tr><th class="x16s" id="x16nsz"></th><th class="x16s" id="x16nh0"></th><th class="x16s" id="x16nh1"></th></tr>';
+  const priceRows=idx.map(i=>'<tr class="x16r'+(i%2)+'"><td>'+inp("x16nm"+i)+'</td><td><input id="x16p'+i+'0" inputmode="decimal"></td><td><input id="x16p'+i+'1" inputmode="decimal"></td></tr>').join("");
+  const netRows=idx.map(i=>'<tr class="x16r'+(i%2)+'"><td id="x16nn'+i+'"></td><td id="x16q'+i+'0"></td><td id="x16q'+i+'1"></td></tr>').join("");
+  host.insertAdjacentHTML("beforeend",'<div id="x16sec" class="o14sec2"><div class="o14sh">ORIENT SUPER DELUXE</div>'+
+    '<div class="x16w">'+
+    '<div class="x16d">'+stp("d","Discount")+stp("a","A/D")+stp("c","C/D")+'</div>'+
+    '<table class="x16t">'+pHead+pSz+priceRows+'</table>'+
+    '<table class="x16t x16net">'+nHead+nSz+netRows+'</table>'+
+    '</div>'+
+    '<div class="x16bar"><span class="l">GST</span><button type="button" class="gb" id="x16_g0">0</button><button type="button" class="gb" id="x16_g18">18</button><span class="rs"><button type="button" class="x16shot" id="x16_shot" aria-label="Screenshot" title="Screenshot">\uD83D\uDCF8</button><button type="button" class="p9mini" id="x16_rs">Reset</button></span></div>'+
+    '</div>\n');
+  const num=v=>{const x=parseFloat(String(v).replace(",","."));return isNaN(x)?0:x};
+  const fmt=x=>x.toFixed(2);
+  const todayS=()=>{const d=new Date(),z=x=>x<10?"0"+x:""+x;return z(d.getDate())+"-"+z(d.getMonth()+1)+"-"+d.getFullYear()};
+  function shownr(){const i=G("x16nr");if(!i||document.activeElement===i)return;i.value=(String(S.nr).trim()+" "+todayS()).trim()}
+  function paint(){
+    G("x16_d").value=S.d;G("x16_a").value=S.a;G("x16_c").value=S.c;
+    G("x16nt").value=S.nt;shownr();G("x16tt").value=S.t;G("x16lb").value=S.l;G("x16sz").value=S.z;G("x16h0").value=S.h[0];G("x16h1").value=S.h[1];
+    for(let i=0;i<R;i++){G("x16nm"+i).value=S.n[i];for(let j=0;j<2;j++)G("x16p"+i+j).value=S.p[i][j]}
+  }
+  function calc(){shownr();
+    G("x16_g0").className="gb"+(S.g===0?" on":"");G("x16_g18").className="gb"+(S.g===18?" on":"");
+    G("x16nsz").textContent=S.z;G("x16nh0").textContent=S.h[0];G("x16nh1").textContent=S.h[1];
+    const k=(1-num(S.d)/100)*(1-num(S.a)/100)*(1-num(S.c)/100)*(1+S.g/100);
+    for(let i=0;i<R;i++){
+      G("x16nn"+i).textContent=S.n[i];
+      for(let j=0;j<2;j++){
+        const raw=String(S.p[i][j]).trim();
+        G("x16q"+i+j).textContent=raw===""?"":fmt(Math.round(num(raw)*k*100+1e-6)/100);
+      }
+    }
+  }
+  function save(){try{localStorage.setItem("k16_v1",JSON.stringify(S))}catch(e){}}
+  function read(){
+    S.d=G("x16_d").value;S.a=G("x16_a").value;S.c=G("x16_c").value;
+    S.nt=G("x16nt").value;if(document.activeElement===G("x16nr"))S.nr=G("x16nr").value;S.t=G("x16tt").value;S.l=G("x16lb").value;S.z=G("x16sz").value;S.h=[G("x16h0").value,G("x16h1").value];
+    S.n=idx.map(i=>G("x16nm"+i).value);
+    S.p=idx.map(i=>[G("x16p"+i+"0").value,G("x16p"+i+"1").value]);
+  }
+  const box=G("x16sec");
+  async function shoot(){
+    if(typeof SHOT==="undefined")return;
+    SHOT.toast("Screenshot ban raha hai\u2026",8000);
+    try{
+      const src=box.querySelector(".x16net"),W=380,pad=14;
+      const wrap=document.createElement("div");wrap.setAttribute("xmlns","http://www.w3.org/1999/xhtml");
+      wrap.style.cssText="width:"+W+"px;box-sizing:border-box;padding:"+pad+"px;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;";
+      const c=src.cloneNode(true);const oi=src.querySelectorAll("input");c.querySelectorAll("input").forEach((x,k)=>{x.parentNode.replaceChild(document.createTextNode(oi[k].value),x)});c.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));c.style.cssText+=";width:100%;";
+      const sty=document.createElement("style");sty.textContent=SHOT.css();
+      const nt=document.createElement("div");nt.style.cssText="text-align:right;font-size:5px;line-height:6px;height:6px;margin:-8px 0 2px;color:#c4c4c4;font-family:Arial,Helvetica,sans-serif;font-weight:400;letter-spacing:.2px";nt.textContent=[S.d,S.a,S.c].map(v=>(String(v==null?"":v).trim()||"0")).join(",");wrap.appendChild(sty);wrap.appendChild(nt);wrap.appendChild(c);
+      const holder=document.createElement("div");holder.style.cssText="position:absolute;left:-12000px;top:0;visibility:hidden;width:"+W+"px";
+      holder.appendChild(wrap);document.body.appendChild(holder);
+      const H=Math.ceil(wrap.getBoundingClientRect().height);
+      const xml=new XMLSerializer().serializeToString(wrap);holder.remove();
+      const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject x="0" y="0" width="100%" height="100%">'+xml+'</foreignObject></svg>';
+      const img=new Image();
+      await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(new Error("image load"));img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});
+      const sc=3,cv=document.createElement("canvas");cv.width=W*sc;cv.height=H*sc;
+      const cx=cv.getContext("2d");cx.fillStyle="#ffffff";cx.fillRect(0,0,cv.width,cv.height);cx.scale(sc,sc);cx.drawImage(img,0,0,W,H);
+      const blob=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error("toBlob")),"image/png"));
+      await SHOT.shareBlob(blob,"BALAJI_OrientSuperDeluxe_NetRate_"+SHOT.stamp()+".png","Orient Super Deluxe Net Rate");
+    }catch(e){SHOT.toast("Screenshot nahi ban paya: "+(e&&e.message||e),4000)}
+  }
+  box.addEventListener("input",e=>{if(e.target.closest("input")){if(e.target.id==="x16tt")G("x16nt").value=G("x16tt").value;read();calc();save()}});
+  box.addEventListener("focusin",e=>{const i=e.target.closest("input");if(i){if(i.id==="x16nr")i.value=S.nr;try{i.select()}catch(x){}}});box.addEventListener("focusout",e=>{if(e.target.id==="x16nr")shownr()});
+  box.addEventListener("focusout",e=>{const i=e.target.closest("input");if(i&&/^x16p\d+$/.test(i.id)){const r=String(i.value).trim();if(r!==""){i.value=num(r).toFixed(2);read();calc();save()}}});
+  box.addEventListener("click",e=>{
+    const sb=e.target.closest("button[data-f]");
+    if(sb){const i=G("x16_"+sb.getAttribute("data-f"));i.value=Math.max(0,Math.round((num(i.value)+(+sb.getAttribute("data-s")))*100)/100);read();calc();save();return}
+    if(e.target.closest("#x16_shot")){shoot();return}
+    if(e.target.closest("#x16_g0")){S.g=0;calc();save();return}
+    if(e.target.closest("#x16_g18")){S.g=18;calc();save();return}
+    if(e.target.closest("#x16_rs")){S=JSON.parse(JSON.stringify(DEF));paint();calc();save()}
+  });
+  paint();calc();
+})();
 /* ---- Calculator Grid View (1 se 13, har ek ka alag icon) ---- */
 (function(){
   const hc=document.getElementById("hc");
   if(!hc)return;
   /* Icon aur chhota naam yahan se badal sakte ho: number:[icon,naam] */
-  const ICONS={1:["🚿","Garden Hose"],2:["🧾","Bill Calc"],3:["🏷️","Purchase Disc"],4:["📋","Purch List"],6:["🔧","ELE Bend"],7:["⚖️","Orient vs Brand"],8:["📐","Astral Fab Bend"],9:["🔖","List Discount"],10:["🧮","Calculator"],11:["🆚","Astral vs Brand"],12:["📏","Length"],13:["🟠","CPVC Compare"]};
+  const ICONS={1:["🚿","Garden Hose"],2:["🧾","Bill Calc"],3:["🏷️","Purchase Disc"],4:["📋","Purch List"],6:["🔧","ELE Bend"],7:["⚖️","Orient vs Brand"],8:["📐","Astral Fab Bend"],9:["🔖","List Discount"],10:["🧮","Calculator"],11:["🆚","Astral vs Brand"],12:["📏","Length"],5:["🟠","CPVC Compare"],13:["🏭","Ashirwad"],14:["🟧","Orient Pipe"]};
   const accs=[document.getElementById("acc1")].concat([].slice.call(document.querySelectorAll("#kc>.acc"))).filter(Boolean);
   const list=accs.map(a=>{
     const t=(a.querySelector(".acch>span")||{}).textContent||"";
@@ -3731,7 +4713,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
   function showGrid(){clearSel();hc.classList.remove("k-one");hc.classList.add("k-grid");}
   function openOne(n){
     const o=list.filter(x=>x.n===n)[0];if(!o)return;
-    if(n===10){const b=o.a.querySelector(".acch");if(b)b.click();return;}
+    if(n===10){const b=o.a.querySelector(".acch");if(b)b.click();return;}if(n===13){if(window.__openAsh)window.__openAsh();return;}
     clearSel();o.a.classList.add("k-sel","open");
     hc.classList.remove("k-grid");hc.classList.add("k-one");
     document.getElementById("kbt").textContent=n+") "+((ICONS[n]||[])[1]||o.t);
