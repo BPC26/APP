@@ -6647,7 +6647,7 @@ st.textContent+="#o14tabs{overflow-x:auto;-webkit-overflow-scrolling:touch}#o14t
       ks.forEach(k=>cols.push({t:lbl(g,k),w:k===1?100:84,a:"r",b:1}));
       const body=rows.map((o,i)=>{const r=[String(i+1),o.n];if(g.sl)r.push(fmt(o.L));if(g.sd)r.push(fd(o.d));ks.forEach(k=>r.push(fmt(o.v[k])));return r});
       const title=String(g.title).trim()||"Group Net Rate";
-      const blob=PDFX.build(title,"Products: "+rows.length+"   |   "+dstr()+"   |   "+(g.gst?"GST "+g.gst+"% ke saath":"bina GST"),cols,body);
+      const blob=PDFX.build(title,"Products: "+rows.length+"   |   "+dstr()+"   |   "+(g.gst?"Net Rate including GST "+g.gst+"%":"Net Rate bina GST"),cols,body);
       const nm=title.replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,30)||"GroupNetRate";
       await shareFiles([new File([blob],"BALAJI_"+nm+"_"+SHOT.stamp()+".pdf",{type:"application/pdf"})],title);
     }catch(e){SHOT.toast("PDF nahi ban payi: "+(e&&e.message||e),4000)}
