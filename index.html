@@ -4397,10 +4397,10 @@ const BXT=(function(){
   const num=x=>{const n=parseFloat(String(x).replace(",","."));return isNaN(n)?0:n;};
   const ROWS=[["20/15",432,0,435,"P",432,41.5],["25/15",570,17.72,591,"P",570,52],["32/15",864,18.71,888,"P",864,52.5],["40/15",1152,16.12,1170,"P",1152,51],["50/15",1488,16.06,1497,"P",1488,51],["40/6",492,8,504,"A",492,46],["50/6",738,8,756,"A",738,46],["63/6",1200,8,1200,"A",1200,46],["75/6",1614,17,1671,"A",1614,51.5],["90/6",2334,8,2409,"A",2334,46],["110/6",3252,17,3486,"A",3252,51.5],["125/6",4512,0,4602,"A",4512,41.5],["140/6",5592,16.59,5706,"A",5592,51.5],["160/6",7038,16.35,7383,"A",7038,51],["180/6",9324,17.68,9495,"A",9324,52],["200/6",11436,16.1,11634,"A",11436,51],["225/6",14478,0,0,"A",14478,41.5],["250/6",18078,0,19026,"A",18078,41.5],["280/6",22488,0,23820,"A",22488,41.5],["315/6",29928,0,30348,"A",29928,41.5],["63/4",822,15.42,834,"A",822,50.5],["75/4",1140,17.63,1182,"A",1140,52],["90/4",1572,14.55,1653,"A",1572,50],["110/4",2232,17,2403,"A",2232,51.5],["125/4",3144,0,0,"A",3144,41.5],["140/4",3834,17.08,3912,"A",3834,51.5],["160/4",4950,15.92,5106,"A",4950,51],["180/4",6654,19.78,6624,"A",6654,53],["200/4",7902,17.27,8037,"A",7902,51.5],["225/4",10266,0,0,"A",10266,41.5],["250/4",12588,0,0,"A",12588,41.5],["280/4",14898,0,0,"A",14898,41.5],["315/4",19464,0,0,"A",19464,41.5]];
   const mk=r=>({n:String(r[0]),al:String(r[1]),aad:String(r[2]),fl:String(r[3]),ft:r[4],bl:String(r[5]),bd:String(r[6]),o:false});
-  const DEF=()=>({gst:18,hide:false,set:false,sel:[1,1,1],cmp:false,nm:["Astral","Finolex","BPC"],ex:[],aD:"42.75",aC:"0",aS:"0",fP:"59.30",fA:"55.70",fAd:"0",fC:"0",fS:"0",bAd:"0",bC:"0",bS:"0",items:ROWS.map(mk)});
+  const DEF=()=>({gst:18,hide:false,set:false,hb:{},sel:[1,1,1],cmp:false,nm:["Astral","Finolex","BPC"],ex:[],aD:"42.75",aC:"0",aS:"0",fP:"59.30",fA:"55.70",fAd:"0",fC:"0",fS:"0",bAd:"0",bC:"0",bS:"0",items:ROWS.map(mk)});
   let S=DEF();
   try{const sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&Array.isArray(sv.items)&&sv.items.length)S=Object.assign(DEF(),sv);}catch(e){}
-  function norm(){S.set=false;S.hide=true;S.sh=false;if(S.bpc2!==1){const ND={"20/15":41.5,"25/15":52,"32/15":52.5,"40/15":51,"50/15":51,"40/6":46,"50/6":46,"63/6":46,"75/6":51.5,"90/6":46,"110/6":51.5,"125/6":41.5,"140/6":51.5,"160/6":51,"180/6":52,"200/6":51,"225/6":41.5,"250/6":41.5,"280/6":41.5,"315/6":41.5,"63/4":50.5,"75/4":52,"90/4":50,"110/4":51.5,"125/4":41.5,"140/4":51.5,"160/4":51,"180/4":53,"200/4":51.5,"225/4":41.5,"250/4":41.5,"280/4":41.5,"315/4":41.5};S.items.forEach(x=>{if(ND[x.n]!==undefined)x.bd=String(ND[x.n]);});S.bpc2=1;}
+  function norm(){S.set=false;S.hide=true;S.sh=false;if(!S.hb||typeof S.hb!=="object")S.hb={};if(S.bpc2!==1){const ND={"20/15":41.5,"25/15":52,"32/15":52.5,"40/15":51,"50/15":51,"40/6":46,"50/6":46,"63/6":46,"75/6":51.5,"90/6":46,"110/6":51.5,"125/6":41.5,"140/6":51.5,"160/6":51,"180/6":52,"200/6":51,"225/6":41.5,"250/6":41.5,"280/6":41.5,"315/6":41.5,"63/4":50.5,"75/4":52,"90/4":50,"110/4":51.5,"125/4":41.5,"140/4":51.5,"160/4":51,"180/4":53,"200/4":51.5,"225/4":41.5,"250/4":41.5,"280/4":41.5,"315/4":41.5};S.items.forEach(x=>{if(ND[x.n]!==undefined)x.bd=String(ND[x.n]);});S.bpc2=1;}
   if(!S.nd1){S.items.forEach(x=>{if(num(x.aad)<=0)x.hd=true;});S.nd1=1;}
   /* Supreme PVC Pipes ISI - Price List (Effective 18.05.2026), per length */
   if(!S.sup1){const SUP={"20/10":198,"20/15":414,"25/10":312,"25/15":558,"32/10":510,"32/15":834,"40/6":468,"40/10":762,"40/15":1146,"50/6":714,"50/10":1182,"50/15":1488,"63/4":792,"63/6":1146,"63/10":1740,"75/4":1116,"75/6":1596,"75/10":2484,"90/4":1548,"90/6":2262,"90/10":3552,"110/4":2274,"110/6":3264,"110/10":5298,"125/4":3168,"125/6":4548,"125/10":6960,"140/4":3762,"140/6":5514,"140/10":8640,"160/4":4920,"160/6":6960,"160/10":11160,"180/4":6312,"180/6":9078,"180/10":14526,"200/4":7728,"200/6":11340,"200/10":17700,"225/4":9882,"225/6":14358,"225/10":22398,"250/4":12078,"250/6":17646,"250/10":28374,"280/4":15612,"280/6":23202,"280/10":36216,"315/4":19620,"315/6":28812,"315/10":45900,"355/4":26190,"355/6":38910,"400/4":33510,"400/6":48708,"450/4":42120,"450/6":61890};
@@ -4488,7 +4488,20 @@ const BXT=(function(){
     "#acc_n11 .n11t button{display:block;width:100%;height:40px;border:0;border-radius:0;background:transparent;font:inherit;font-size:13px;font-weight:800;color:#000;padding:0;margin:0}"+
     "#acc_n11 .n11tgb{display:flex;align-items:center;justify-content:center;width:100%;height:38px;border:1px dashed var(--ln);border-radius:10px;background:transparent;color:var(--mut);font-weight:800;font-size:13px;margin:8px 0}"+
     "@media(max-width:600px){#acc_n11 .n11t tr>:first-child{position:sticky;left:0;z-index:2;box-shadow:1px 0 0 rgba(0,0,0,.18)}}"+
-    "#acc_n11 .nx.arm{background:#d62828;color:#fff;border-color:#d62828}";
+    "#acc_n11 .nx.arm{background:#d62828;color:#fff;border-color:#d62828}"+
+    "#acc_n11 .n11dp{display:flex;gap:2px;align-items:flex-start;background:#1b2130;padding:5px;border-radius:12px;overflow-x:auto}"+
+    "#acc_n11 .n11dc{flex:1 1 0;min-width:80px;border-radius:7px;color:#000;overflow:hidden;align-self:stretch}"+
+    "#acc_n11 .n11dc.hid{align-self:flex-start}"+
+    "#acc_n11 .n11bn{display:block;width:100%;border:0;border-bottom:2px solid #fff;border-radius:0;background:transparent;color:#000;font-family:inherit;font-size:14px;font-weight:800;text-transform:uppercase;padding:12px 2px;line-height:1.15;cursor:pointer;word-break:break-word}"+
+    "#acc_n11 .n11dc.hid .n11bn{color:#fff;border-bottom:0}"+
+    "#acc_n11 .n11bn small{display:block;font-size:9px;font-weight:800;margin-top:2px}"+
+    "#acc_n11 .n11fb{padding:2px 4px 8px}"+
+    "#acc_n11 .n11f{margin-top:6px}"+
+    "#acc_n11 .n11f label{display:block;text-align:center;font-size:9.5px;font-weight:800;color:#000;text-transform:uppercase;margin-bottom:3px}"+
+    "#acc_n11 .n11dp input.n11iv{width:100%;height:38px;padding:0 2px;border:1px solid rgba(255,255,255,.85);border-radius:12px;background:rgba(255,255,255,.55);color:#000;font-size:18px;font-weight:800;text-align:center}"+
+    "#acc_n11 .n11dp .pmx{gap:1px}"+
+    "#acc_n11 .n11dp .stp{width:26px;height:36px;border:0;border-radius:10px;background:#fff;color:#000;font-size:18px;font-weight:800;flex:none;padding:0}"+
+    "#acc_n11 .n11dp .pmv{color:#000;font-size:17px;font-weight:800}";
   document.head.appendChild(st);
   root.insertAdjacentHTML("beforeend",'<div class="hcard acc" id="acc_n11"><button class="acch" type="button"><span>11) ASTRAL to other Brand compare</span><span class="sum" id="sum_n11"></span><span class="chev">›</span></button><div class="accb"><div id="n11c"></div></div></div>\n');
   const box=G("acc_n11");
@@ -4537,7 +4550,7 @@ const BXT=(function(){
   const lkey=k=>k===0?'data-f="al"':k===1?'data-f="fl"':k===2?'data-f="bl"':'data-x="'+S.ex[k-3].id+'" data-xf="l"';
   const lval=(k,it)=>k===0?it.al:k===1?it.fl:k===2?it.bl:getx(it,S.ex[k-3].id).l;
   function tblHtml(){
-    const nmz=NAMES(),V=vis(),q=supK(),mw=n=>'min-width:'+(110+66*n)+'px';
+    const nmz=NAMES(),V=vis().filter(k=>!hidK(k)),q=supK(),mw=n=>'min-width:'+(110+66*n)+'px';
     const rows=fn=>S.items.map((it,i)=>(it.hd&&!S.sh)?'':fn(it,i)).join('');
     const bg=k=>'background:'+PAL11[k%6],th=(k,t)=>'<th style="'+bg(k)+';color:#000">'+esc(t)+'</th>';
     const cgN='<colgroup><col style="width:34%">'+V.map(()=>'<col>').join('')+'</colgroup>';
@@ -4546,10 +4559,11 @@ const BXT=(function(){
     const hdN='<tr><th>SIZE</th>'+V.map(k=>th(k,nmz[k])).join('')+'</tr>';
     const hdP='<tr><th>SIZE</th>'+th(0,nmz[0]+' List')+th(0,nmz[0]+' Disc %')+th(1,nmz[1]+' List')+th(1,nmz[1]+' Type')+th(2,nmz[2]+' List')+th(2,nmz[2]+' Disc %')+(q>=3?th(q,nmz[q]+' List'):'')+'</tr>';
     const ci=(f,i,v)=>'<input data-f="'+f+'" data-i="'+i+'" inputmode="decimal" value="'+esc(v)+'">';
-    const pl='<table class="n11t" style="'+mw(V.length+3)+'">'+cgP+hdP+rows((it,i)=>'<tr><td class="lb">'+esc(it.n)+'</td><td style="'+bg(0)+'">'+ci("al",i,it.al)+'</td><td style="'+bg(0)+'">'+ci("aad",i,it.aad)+'</td><td style="'+bg(1)+'">'+ci("fl",i,it.fl)+'</td><td style="'+bg(1)+'"><button type="button" data-act="ft" data-i="'+i+'" id="n11ft'+i+'">'+(it.ft==="P"?"PLUM":"AGRI")+'</button></td><td style="'+bg(2)+'">'+ci("bl",i,it.bl)+'</td><td style="'+bg(2)+'">'+ci("bd",i,it.bd)+'</td>'+(q>=3?'<td style="'+bg(q)+'"><input data-x="sup" data-xf="l" data-i="'+i+'" inputmode="decimal" value="'+esc(getx(it,"sup").l)+'"></td>':'')+'</tr>')+'</table>';
+    const pl='<table class="n11t" style="'+mw(vis().length+3)+'">'+cgP+hdP+rows((it,i)=>'<tr><td class="lb">'+esc(it.n)+'</td><td style="'+bg(0)+'">'+ci("al",i,it.al)+'</td><td style="'+bg(0)+'">'+ci("aad",i,it.aad)+'</td><td style="'+bg(1)+'">'+ci("fl",i,it.fl)+'</td><td style="'+bg(1)+'"><button type="button" data-act="ft" data-i="'+i+'" id="n11ft'+i+'">'+(it.ft==="P"?"PLUM":"AGRI")+'</button></td><td style="'+bg(2)+'">'+ci("bl",i,it.bl)+'</td><td style="'+bg(2)+'">'+ci("bd",i,it.bd)+'</td>'+(q>=3?'<td style="'+bg(q)+'"><input data-x="sup" data-xf="l" data-i="'+i+'" inputmode="decimal" value="'+esc(getx(it,"sup").l)+'"></td>':'')+'</tr>')+'</table>';
     const nt='<table class="n11t" style="'+mw(V.length)+'">'+cgN+hdN+rows((it,i)=>'<tr><td class="lb" id="n11tl'+i+'">'+esc(it.n)+'</td>'+V.map(k=>'<td style="'+bg(k)+'" id="n11t'+i+'_'+k+'">-</td>').join('')+'</tr>')+'</table>';
     const lbar='<div class="nbar"><button type="button" class="gt g18" data-act="lshot">\uD83D\uDCF8 Screenshot (poori list)</button><button type="button" class="gt gp" data-act="lpdf">\uD83D\uDCC4 PDF</button></div>';
-    return (S.hide?'':'<div class="n11sc" id="n11pw">'+pl+'</div>'+lbar)+'<div class="n11sc">'+nt+'</div>';
+    const nbar2='<div class="nbar"><button type="button" class="gt g18" data-act="nshot">\uD83D\uDCF8 Screenshot (Net Rate)</button><button type="button" class="gt gp" data-act="cshot">\uD83D\uDCF8 Disc + Net Rate</button></div>';
+    return (S.hide?'':'<div class="n11sc" id="n11pw">'+pl+'</div>'+lbar)+'<div class="n11sc">'+nt+'</div>'+nbar2;
   }
   const fcx=document.createElement("canvas").getContext("2d");
   function fitCols(){
@@ -4571,21 +4585,70 @@ const BXT=(function(){
   try{let _fw=0;new ResizeObserver(()=>{const w=box.clientWidth;if(w!==_fw){_fw=w;setTimeout(fitCols,20);}}).observe(box);}catch(e){}
   box.addEventListener("change",()=>{setTimeout(fitCols,30);});box.addEventListener("focusout",()=>{setTimeout(fitCols,60);});
   {const ah=box.querySelector(".acch");if(ah)ah.addEventListener("click",()=>{setTimeout(fitCols,60);setTimeout(fitCols,400);});}
+  const LBL={D:"Disc %",A:"AD",C:"CD",S:"SPL"};
+  const hidK=k=>k<3?!!S.hb[String(k)]:!!(S.ex[k-3]&&S.hb[S.ex[k-3].id]);
+  const BRS=()=>{const q=supK(),a=[{k:0,bk:"0"},{k:1,bk:"1"},{k:2,bk:"2"}];if(q>=3)a.push({k:q,bk:"sup"});return a;};
+  function fieldsOf(bk){const o=[];
+    if(bk==="1"){o.push({t:"i",l:"Plum %",f:"fP"},{t:"i",l:"Agri %",f:"fA"});}
+    ["D","A","C","S"].forEach(f=>{if(on(bk,f)){const key=FK(bk,f);o.push(f==="D"?{t:"i",l:LBL.D,f:key}:{t:"s",l:LBL[f],f:key});}});
+    return o;}
+  const fv=f=>S[f]===undefined?"0":S[f];
+  function panelHtml(){const nmz=NAMES();
+    return '<div class="n11dp">'+BRS().map(b=>{const h=hidK(b.k),bg=PAL11[b.k%6];
+      const fs=h?'':fieldsOf(b.bk).map(d=>d.t==="i"?
+        '<div class="n11f"><label>'+d.l+'</label><input class="n11iv" data-s="'+d.f+'" inputmode="decimal" value="'+esc(fv(d.f))+'"></div>':
+        '<div class="n11f"><label>'+d.l+'</label><span class="pmx"><button type="button" class="stp" data-act="gs" data-k="'+d.f+'" data-s="-0.5">\u2212</button><b class="pmv" id="n11pm_'+d.f+'">'+(Math.round(num(S[d.f])*100)/100)+'</b><button type="button" class="stp" data-act="gs" data-k="'+d.f+'" data-s="0.5">+</button></span></div>').join("");
+      return '<div class="n11dc'+(h?' hid':'')+'" style="background:'+(h?'#d62828':bg)+'"><button type="button" class="n11bn" data-act="bh" data-b="'+b.bk+'">'+esc(nmz[b.k])+(h?'<small>HIDE</small>':'')+'</button>'+(h?'':'<div class="n11fb">'+fs+'</div>')+'</div>';}).join("")+'</div>';}
+  /* ---- screenshot ke liye static html (hide kiye brand nahi aate) ---- */
+  const CW=112;
+  function discStatic(){const nmz=NAMES(),BR=BRS().filter(b=>!hidK(b.k)),W=CW*BR.length+2*(BR.length-1)+12;
+    const box='height:38px;line-height:38px;font-size:20px;font-weight:800;text-align:center;color:#000;';
+    return {W:W,h:'<div style="width:'+W+'px;box-sizing:border-box;display:flex;gap:2px;background:#1b2130;padding:6px;border-radius:12px;font-family:Arial,Helvetica,sans-serif">'+BR.map(b=>{
+      const fs=fieldsOf(b.bk).map(d=>'<div style="margin-top:8px"><div style="text-align:center;font-size:10px;font-weight:800;color:#000;text-transform:uppercase;margin-bottom:3px">'+d.l+'</div>'+(d.t==="i"?
+        '<div style="'+box+'background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);border-radius:12px;box-sizing:border-box">'+esc(fv(d.f))+'</div>':
+        '<div style="display:flex;align-items:center;gap:2px"><div style="width:34px;height:38px;line-height:36px;border-radius:11px;background:#fff;color:#000;font-size:22px;font-weight:800;text-align:center">\u2212</div><div style="flex:1;'+box+'">'+(Math.round(num(S[d.f])*100)/100)+'</div><div style="width:34px;height:38px;line-height:36px;border-radius:11px;background:#fff;color:#000;font-size:22px;font-weight:800;text-align:center">+</div></div>')+'</div>').join("");
+      return '<div style="width:'+CW+'px;box-sizing:border-box;background:'+PAL11[b.k%6]+';border-radius:7px;overflow:hidden;color:#000"><div style="height:46px;line-height:46px;text-align:center;font-size:17px;font-weight:800;text-transform:uppercase;border-bottom:2px solid #fff;color:#000;white-space:nowrap;overflow:hidden">'+esc(nmz[b.k])+'</div><div style="padding:0 8px 12px">'+fs+'</div></div>';}).join("")+'</div>'};}
+  function netStatic(W){const nmz=NAMES(),V=vis().filter(k=>!hidK(k)),sz=84,cw=Math.floor((W-sz)/Math.max(1,V.length)),tw=sz+cw*V.length;
+    const c='border:1px solid #fff;text-align:center;font-weight:800;font-size:15px;height:38px;color:#000;padding:0 3px;overflow:hidden;white-space:nowrap;';
+    let h='<table style="width:'+tw+'px;border-collapse:collapse;table-layout:fixed;font-family:Arial,Helvetica,sans-serif;background:#fff"><colgroup><col style="width:'+sz+'px">'+V.map(()=>'<col style="width:'+cw+'px">').join("")+'</colgroup><tr><th style="'+c+'background:#4a86e8;color:#fff">SIZE</th>'+V.map(k=>'<th style="'+c+'background:'+PAL11[k%6]+'">'+esc(nmz[k])+'</th>').join("")+'</tr>';
+    S.items.forEach(it=>{if(it.hd&&!S.sh)return;const n=nets(it);
+      h+='<tr><td style="'+c+'text-align:left;padding-left:8px;background:#fff">'+esc(it.n)+'</td>'+V.map(k=>'<td style="'+c+'background:'+PAL11[k%6]+'">'+(isFinite(n[k])?f2(n[k]):"-")+'</td>').join("")+'</tr>';});
+    return h+'<tr><td colspan="'+(V.length+1)+'" style="font-size:11px;font-weight:700;color:#667;text-align:right;padding:5px 6px;background:#fff">'+(S.gst?"Net Rate GST "+S.gst+"% ke saath":"Net Rate bina GST")+'</td></tr></table>';}
+  const dnow=()=>{const d=new Date(),z=x=>x<10?"0"+x:""+x;return z(d.getDate())+"-"+z(d.getMonth()+1)+"-"+d.getFullYear();};
+  const titleRow=t=>'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-family:Arial,Helvetica,sans-serif"><span style="font-size:17px;font-weight:800;color:#1e3a8a">'+esc(t)+'</span><span style="font-size:12px;font-weight:700;color:#555">'+dnow()+'</span></div>';
+  async function snap(inner,W,name,title){
+    if(typeof SHOT==="undefined")return;
+    try{
+      SHOT.toast("Screenshot ban raha hai\u2026",8000);
+      const pad=12,WW=W+2*pad;
+      const wrap=document.createElement("div");wrap.setAttribute("xmlns","http://www.w3.org/1999/xhtml");
+      wrap.style.cssText="width:"+WW+"px;box-sizing:border-box;padding:"+pad+"px;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;";
+      wrap.innerHTML=inner;
+      const holder=document.createElement("div");holder.style.cssText="position:absolute;left:-12000px;top:0;visibility:hidden;width:"+WW+"px";
+      holder.appendChild(wrap);document.body.appendChild(holder);
+      const H=Math.ceil(wrap.getBoundingClientRect().height);
+      const xml=new XMLSerializer().serializeToString(wrap);holder.remove();
+      const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+WW+'" height="'+H+'"><foreignObject x="0" y="0" width="100%" height="100%">'+xml+'</foreignObject></svg>';
+      const img=new Image();
+      await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(new Error("image load"));img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);});
+      const sc=Math.min(3,16000/H),cv=document.createElement("canvas");cv.width=Math.round(WW*sc);cv.height=Math.round(H*sc);
+      const cx=cv.getContext("2d");cx.fillStyle="#ffffff";cx.fillRect(0,0,cv.width,cv.height);cx.scale(sc,sc);cx.drawImage(img,0,0,WW,H);
+      const blob=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error("toBlob")),"image/png"));
+      await SHOT.shareBlob(blob,"BALAJI_"+name+"_"+SHOT.stamp()+".png",title);
+    }catch(e){SHOT.toast("Screenshot nahi ban paya: "+(e&&e.message||e),4000);}
+  }
+  function shotAct(act){
+    const d=discStatic(),W=Math.max(300,d.W);
+    if(act==="dshot"){snap(d.h,d.W,"Astral_vs_Brand_Disc","ASTRAL vs BRAND - DISC");return;}
+    if(act==="nshot"){snap(titleRow("ASTRAL vs BRAND - NET RATE")+netStatic(W),W,"Astral_vs_Brand_NetRate","ASTRAL vs BRAND - NET RATE");return;}
+    snap(titleRow("ASTRAL vs BRAND - NET RATE")+'<div style="margin:0 auto 8px;width:'+d.W+'px">'+d.h+'</div>'+netStatic(W),W,"Astral_vs_Brand_Disc_NetRate","ASTRAL vs BRAND - DISC + NET RATE");
+  }
   function render(){const nmz=NAMES();
     let h='<div class="nbar"><button type="button" class="gt g18" data-act="savall" style="font-weight:800">'+IC_SAVE+' Save (sab changes)</button></div>'+'<div class="nbar"><button type="button" class="gt '+(S.gst===18?"g18":"g0")+'" data-act="gst">GST '+(S.gst===18?18:0)+'</button><button type="button" class="gt gp'+(S.hide?"":" on")+'" data-act="hide">'+(S.hide?"List Unhide":"List Hide")+'</button></div>'+
       '<div class="nbar"><button type="button" class="gt gp'+(S.set?" on":"")+'" data-act="set">'+(S.set?"Disc/AD/CD Hide":"Disc/AD/CD Unhide")+'</button></div>';
     if(S.set){
-      const LB={D:"Disc %",A:"AD",C:"CD",S:"SPL"},val=k=>S[k]===undefined?"0":S[k];
-      const pm=(l,f)=>'<div><label>'+l+'</label><span class="pmx"><button type="button" class="stp" data-act="gs" data-k="'+f+'" data-s="-0.5">\u2212</button><b class="pmv" id="n11pm_'+f+'">'+(Math.round(num(S[f])*100)/100)+'</b><button type="button" class="stp" data-act="gs" data-k="'+f+'" data-s="0.5">+</button></span></div>';
-      const colB=(bk,n,top)=>{const fs=["D","A","C","S"].filter(f=>on(bk,f)).map(f=>f==="D"?inp(LB[f],FK(bk,f),val(FK(bk,f))):pm(LB[f],FK(bk,f)));
-        let c='<div class="nc3"><h5>'+esc(n)+'</h5>'+(top||"")+fs.join("");
-        return c+'</div>';};
-      h+='<div class="nset"><div class="ng3">'+
-        colB("0",nmz[0])+
-        colB("1",nmz[1],inp("Plum %","fP",S.fP)+inp("Agri %","fA",S.fA))+
-        colB("2",nmz[2])+
-        S.ex.filter(e=>e.id==="sup").map(e=>colB(e.id,e.n)).join("")+
-        '</div></div>';
+      h+='<div class="nset">'+panelHtml()+'<div class="nbar" style="margin-top:8px"><button type="button" class="gt g18" data-act="dshot">\uD83D\uDCF8 Screenshot (Disc)</button></div>'+
+        '<div class="fm">Brand ka naam dabao = hide (laal ho jayega, screenshot aur Net Rate table se bhi hat jayega). Dobara dabao = unhide.</div></div>';
     }
     h+=tblHtml();
     if(false){
@@ -4646,6 +4709,8 @@ const BXT=(function(){
   box.addEventListener("click",e=>{
     const b=e.target.closest("[data-act]");if(!b)return;
     const act=b.getAttribute("data-act"),k=+b.getAttribute("data-i"),it=S.items[k];
+    if(act==="dshot"||act==="nshot"||act==="cshot"){shotAct(act);return;}
+    if(act==="bh"){const bk=b.getAttribute("data-b"),vs=BRS().filter(x=>!hidK(x.k));if(!S.hb[bk]&&vs.length<=1){try{SHOT.toast("Kam se kam ek brand dikhna chahiye",2500);}catch(e){}return;}S.hb[bk]=!S.hb[bk];render();return;}
     if(act==="lshot"||act==="lpdf"){const tb=G("n11pw")&&G("n11pw").querySelector("table");if(!tb)return;const o={name:"Astral_vs_Brand_List",title:"ASTRAL vs BRAND - LIST / DISC"};if(act==="lshot")BXT.shot(tb,o);else BXT.pdf(tb,o);return;}
     if(act==="g"){const f=b.getAttribute("data-k"),v=num(S[f]);S[f]=String(v>=5?0:Math.floor(v)+1);const nv=num(S[f]);b.className="gt ngb "+(nv>0?"g18":"g0r");b.textContent=b.getAttribute("data-t")+" "+nv;upd();return;}
     if(act==="gs"){const f=b.getAttribute("data-k");S[f]=String(Math.max(0,Math.round((num(S[f])+(+b.getAttribute("data-s")))*100)/100));const e=G("n11pm_"+f);if(e)e.textContent=S[f];upd();return;}
@@ -6237,40 +6302,66 @@ st.textContent+="#o14tabs{overflow-x:auto;-webkit-overflow-scrolling:touch}#o14t
   });
   render();
 })();
-/* ---- 17) Group Net Rate: All Data ke group / code se table (Product, List, Disc, Net Rate / Net Rate 3 / Net Rate 3+2), disc change + screenshot ---- */
+/* ---- 17) Group Net Rate: All Data ke group / code se table (Product, List, Disc, Net Rate / A/D), disc change + screenshot. "Add Group" se ek se zyada group: har group ka apna table, disc, A/D, GST aur screenshot ---- */
 (function(){
-  const root=document.getElementById("kc"),G=id=>document.getElementById(id);
+  const root=document.getElementById("kc"),G0=id=>document.getElementById(id);
   if(!root)return;
-  const KEY="k17_v1",LB=["Net Rate","Net Rate 3","Net Rate 3+2"],CL=["#0d9f57","#3b82f6","#f59e0b"],SC=["#1d4ed8","#067647","#d97706"];
-  /* it:[{c:key, n:naam(backup), d:null (All Data wala disc) ya "text"}], on: kaun se net rate dikhne hain */
-  let S={it:[],on:[1,1,1],gst:18,title:""},armEl=null,armT=null;
-  try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&Array.isArray(x.it)){S.it=x.it.filter(o=>o&&o.c!=null);if(Array.isArray(x.on)&&x.on.length===3&&x.on.some(v=>v))S.on=x.on.map(v=>v?1:0);if(x.gst===0||x.gst===18)S.gst=x.gst;S.title=String(x.title||"")}}catch(e){}
+  const KEY="k17_v2",KEY1="k17_v1",LB=["Net Rate","A/D"],CL=["#0d9f57","#f59e0b"],SC=["#1d4ed8","#d97706"];
+  const pa=v=>{const q=parseFloat(v);return isFinite(q)?Math.max(0,Math.min(100,q)):0};
+  /* group = {id, it:[{c:key, n:naam(backup), d:null (All Data wala disc) ya "text"}], on: kaun se net rate dikhne hain, ad, cd, gst, title, open} */
+  const newG=()=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),it:[],on:[1,0],sl:1,sd:1,ad:0,cd:0,gst:18,title:"",open:1});
+  function norm(x){
+    if(!x||!Array.isArray(x.it))return null;
+    const g=newG();
+    g.it=x.it.filter(o=>o&&o.c!=null);
+    if(Array.isArray(x.on)&&x.on.length===2&&x.on.some(v=>v))g.on=x.on.map(v=>v?1:0);
+    g.ad=pa(x.ad);g.cd=pa(x.cd);if(x.gst===0||x.gst===18)g.gst=x.gst;
+    g.title=String(x.title||"");g.open=x.open===0?0:1;g.sl=x.sl===0?0:1;g.sd=x.sd===0?0:1;if(x.id)g.id=String(x.id);
+    return g;
+  }
+  let S={groups:[]},armEl=null,armT=null;
+  try{
+    const x=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(x&&Array.isArray(x.groups))S.groups=x.groups.map(norm).filter(Boolean);
+    else{const g=norm(JSON.parse(localStorage.getItem(KEY1)||"null"));if(g)S.groups=[g]}
+  }catch(e){}
+  if(!S.groups.length)S.groups=[newG()];
 
   const num=v=>{const x=parseFloat(String(v).replace(",","."));return isNaN(x)?NaN:x};
   const fmt=x=>isFinite(x)?x.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}):"-";
   const fd=x=>String(Math.round(x*100)/100);
+  const lbl=(g,k)=>k===0?"Net Rate":"A/D "+fd(g.ad)+(g.cd?" + C/D "+fd(g.cd):"");
   const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
   const K=r=>String(r[0]||r[1]);
   const data=()=>(typeof DATA!=="undefined"&&Array.isArray(DATA))?DATA:[];
   function map(){const m={};data().forEach(r=>{m[K(r)]=r});return m}
+  const Q=(el,s)=>el.querySelector(s);
+  const msg=(el,t)=>{Q(el,".k17msg").textContent=t||""};
 
   const st=document.createElement("style");
   st.textContent=
     "#acc_k17>.acch{display:none}#k17h{padding-top:10px}"+
     "#k17h input{box-sizing:border-box;padding:10px 11px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--tx);font-size:15px;font-family:inherit;min-width:0}"+
-    "#k17pk{position:relative}#k17pk input{width:100%}"+
-    "#k17sg{display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:30;max-height:310px;overflow:auto;border:1px solid var(--ln);border-radius:12px;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.3)}#k17sg.on{display:block}"+
-    "#k17sg button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid var(--ln);background:none;color:var(--tx);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}"+
-    "#k17sg button small{display:block;color:var(--mut);font-size:11px;font-weight:600;margin-top:2px}#k17sg button.all{color:var(--pri);font-weight:800}#k17sg .nx{padding:10px 12px;color:var(--mut);font-size:13px}"+
+    "#k17h .k17blk{border:1px solid var(--ln);border-radius:14px;margin-bottom:12px;padding:0 10px 10px}"+
+    "#k17h .k17bh{display:flex;align-items:center;gap:6px;padding:8px 0 2px}"+
+    "#k17h .k17fold{flex:1;min-width:0;display:flex;align-items:center;gap:7px;border:0;background:none;color:var(--pri);font-family:inherit;font-size:14px;font-weight:800;text-align:left;padding:6px 0;cursor:pointer}"+
+    "#k17h .k17fold .k17gt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#k17h .k17fold small{color:var(--mut);font-size:11px;font-weight:700;white-space:nowrap;margin-left:auto}"+
+    "#k17h .k17rg{border:1px solid var(--ln);background:var(--bg);color:var(--mut);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}"+
+    "#k17gs.one .k17rg{display:none}"+
+    "#k17h .k17addg{width:100%;padding:12px;font-size:14px}"+
+    ".k17pk{position:relative}.k17pk input{width:100%}"+
+    ".k17sg{display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:30;max-height:310px;overflow:auto;border:1px solid var(--ln);border-radius:12px;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.3)}.k17sg.on{display:block}"+
+    ".k17sg button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid var(--ln);background:none;color:var(--tx);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}"+
+    ".k17sg button small{display:block;color:var(--mut);font-size:11px;font-weight:600;margin-top:2px}.k17sg button.all{color:var(--pri);font-weight:800}.k17sg .nx{padding:10px 12px;color:var(--mut);font-size:13px}"+
     "#k17h .k17row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}"+
     "#k17h .k17l{font-size:12px;font-weight:800;color:var(--mut)}"+
     "#k17h .k17b{border:1px solid var(--ln);background:var(--bg);color:var(--pri);border-radius:10px;padding:8px 11px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}"+
     "#k17h .k17b.on{background:var(--pri);color:var(--bg);border-color:var(--pri)}"+
     "#k17h .k17b.nr{padding:8px 10px}#k17h .k17b.nr.on{color:#fff}"+
-    "#k17h #k17dv{width:62px;text-align:center;padding:8px 4px}"+
-    "#k17msg{font-size:12px;color:var(--ok);font-weight:700;min-height:16px;margin-top:6px}"+
-    "#k17w{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px;border:1px solid var(--ln);border-radius:12px}"+
+    "#k17h .k17dv{width:62px;text-align:center;padding:8px 4px}"+
+    ".k17msg{font-size:12px;color:var(--ok);font-weight:700;min-height:16px;margin-top:6px}"+
+    ".k17w{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px;border:1px solid var(--ln);border-radius:12px}"+
     ".k17t{width:100%;border-collapse:collapse;font-size:13px;color:var(--tx)}"+
     ".k17t th{text-align:center;padding:9px 4px;font-size:11px;font-weight:800;color:var(--pri);border-bottom:1px solid var(--ln);white-space:nowrap}"+
     ".k17t td{padding:7px 4px;border-bottom:1px solid var(--ln);text-align:center;font-weight:700}.k17t tr:last-child td{border-bottom:0}"+
@@ -6278,167 +6369,284 @@ st.textContent+="#o14tabs{overflow-x:auto;-webkit-overflow-scrolling:touch}#o14t
     ".k17t td.nt{font-weight:800;white-space:nowrap}"+
     ".k17t input.k17d{width:50px;padding:6px 2px;text-align:center;font-size:14px;font-weight:800;border-radius:9px}"+
     ".k17t .k17x{border:0;background:none;color:var(--mut);font-size:15px;padding:4px 7px;cursor:pointer}"+
-    ".k17e{padding:22px 12px;text-align:center;color:var(--mut);font-size:13px}";
+    ".k17e{padding:22px 12px;text-align:center;color:var(--mut);font-size:13px}"+
+    ".k17ad{margin-top:8px;border-radius:12px;overflow:hidden;border:1px solid #fff}.k17ad:empty{display:none}"+
+    "#k17h .k17sr{display:flex;align-items:stretch;background:#b6d7a8;color:#000;border-bottom:1px solid #fff}#k17h .k17sr:last-child{border-bottom:0}"+
+    "#k17h .k17sr span{flex:1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}"+
+    "#k17h .k17sr button{width:62px;border:0;border-left:1px solid #fff;border-right:1px solid #fff;background:#93c47d;color:#000;font-size:24px;font-weight:800;padding:8px 0;cursor:pointer;font-family:inherit}#k17h .k17sr button:active{background:#7fb065}"+
+    "#k17h .k17sr input{width:66px;text-align:center;font-weight:800;font-size:15px;border:0;border-radius:0;background:#b6d7a8;color:#000;padding:8px 2px}";
   document.head.appendChild(st);
 
   root.insertAdjacentHTML("beforeend",'<div class="hcard acc" id="acc_k17"><button class="acch" type="button"><span>17) Group Net Rate</span><span class="sum" id="sum_k17"></span><span class="chev">\u203A</span></button><div class="accb"><div id="k17h">'+
-    '<div id="k17pk"><input id="k17q" type="text" autocomplete="off" placeholder="Group ya code likho (jaise MODI CASING)"><div id="k17sg"></div></div>'+
-    '<div class="k17row"><input id="k17ti" type="text" autocomplete="off" placeholder="Heading (screenshot ke liye)" style="flex:1"></div>'+
-    '<div class="k17row"><span class="k17l">Sab Disc</span><button type="button" class="k17b" data-a="dm">\u2212</button><input id="k17dv" inputmode="decimal" placeholder="%" autocomplete="off"><button type="button" class="k17b" data-a="dp">+</button><button type="button" class="k17b" data-a="da">Sab me lagao</button><button type="button" class="k17b" data-a="dr">Reset</button></div>'+
-    '<div class="k17row" id="k17ch"></div>'+
-    '<div class="k17row"><button type="button" class="k17b" data-a="sh">\uD83D\uDCF8 Screenshot</button><button type="button" class="k17b" data-a="cl">\uD83D\uDDD1 Sab hatao</button><span class="k17l" id="k17cnt"></span></div>'+
-    '<div id="k17msg"></div><div id="k17w"></div></div></div></div>');
-  const host=G("k17h");
-  G("k17ti").value=S.title;
+    '<div id="k17gs"></div>'+
+    '<button type="button" class="k17b k17addg" data-a="addg">\u2795 Add Group</button>'+
+    '</div></div></div>');
+  const host=G0("k17h"),gsEl=G0("k17gs");
+  const gOf=el=>S.groups.filter(x=>x.id===el.getAttribute("data-g"))[0];
+
+  function blockHtml(){return ''+
+    '<div class="k17bh"><button type="button" class="k17fold" data-a="fold"><span class="k17ar">\u25BE</span><span class="k17gt"></span><small class="k17gc"></small></button><button type="button" class="k17rg" data-a="rg" aria-label="Group hatao">\uD83D\uDDD1 Group</button></div>'+
+    '<div class="k17bd">'+
+    '<div class="k17pk"><input class="k17q" type="text" autocomplete="off" placeholder="Group ya code likho (jaise MODI CASING)"><div class="k17sg"></div></div>'+
+    '<div class="k17row"><input class="k17ti" type="text" autocomplete="off" placeholder="Heading (screenshot ke liye)" style="flex:1"></div>'+
+    '<div class="k17row"><span class="k17l">Sab Disc</span><button type="button" class="k17b" data-a="dm">\u2212</button><input class="k17dv" inputmode="decimal" placeholder="%" autocomplete="off"><button type="button" class="k17b" data-a="dp">+</button><button type="button" class="k17b" data-a="da">Sab me lagao</button><button type="button" class="k17b" data-a="dr">Reset</button></div>'+
+    '<div class="k17row k17ch"></div><div class="k17ad"></div>'+
+    '<div class="k17row"><button type="button" class="k17b" data-a="sh">\uD83D\uDCF8 Screenshot</button><button type="button" class="k17b" data-a="pdf">\uD83D\uDCC4 PDF</button><button type="button" class="k17b" data-a="cl">\uD83D\uDDD1 Sab hatao</button><span class="k17l k17cnt"></span></div>'+
+    '<div class="k17msg"></div><div class="k17w"></div></div>';}
 
   function dv(it,r){
     if(it.d===null||it.d===undefined)return(r&&r[5]!=null&&isFinite(+r[5]))?+r[5]:0;
     const x=num(it.d);return isNaN(x)?0:x;
   }
-  function calc(it,r){
-    const d=dv(it,r),g=1+S.gst/100;
-    if(!r||r[4]==null||!isFinite(+r[4]))return{L:NaN,d:d,n:[NaN,NaN,NaN]};
+  function calc(g,it,r){
+    const d=dv(it,r),k=1+g.gst/100;
+    if(!r||r[4]==null||!isFinite(+r[4]))return{L:NaN,d:d,n:[NaN,NaN]};
     const L=+r[4],b=L*(1-d/100);
-    return{L:L,d:d,n:[b*g,b*.97*g,b*.97*.98*g]};
+    return{L:L,d:d,n:[b*k,b*(1-g.ad/100)*(1-g.cd/100)*k]};
   }
-  const msg=t=>{G("k17msg").textContent=t||"";};
 
-  function chips(){
-    G("k17ch").innerHTML=[0,1,2].map(k=>'<button type="button" class="k17b nr'+(S.on[k]?' on':'')+'" data-a="nr" data-k="'+k+'" style="'+(S.on[k]?'background:'+SC[k]+';border-color:'+SC[k]:'color:'+CL[k])+'">'+LB[k]+'</button>').join("")+
-      '<span class="k17l">GST</span>'+[0,18].map(g=>'<button type="button" class="k17b'+(S.gst===g?' on':'')+'" data-a="g" data-g="'+g+'">'+g+'</button>').join("");
+  function head(el,g){
+    const n=S.groups.indexOf(g)+1,t=String(g.title).trim();
+    Q(el,".k17gt").textContent="Group "+n+(t?" \u2022 "+t:"");
+    Q(el,".k17gc").textContent=g.it.length?g.it.length+" product":"";
+    Q(el,".k17bd").style.display=g.open?"":"none";
+    Q(el,".k17ar").textContent=g.open?"\u25BE":"\u25B8";
   }
-  function render(){
-    const M=map(),ks=[0,1,2].filter(k=>S.on[k]);
-    chips();
-    G("k17cnt").textContent=S.it.length?S.it.length+" product":"";
-    const w=G("k17w");
-    if(!S.it.length){w.innerHTML='<div class="k17e">Upar Group ya Code search karke product add karo.</div>';return}
-    let h='<table class="k17t" style="min-width:'+(150+58+58+68*ks.length+34)+'px"><tr><th class="nm">Product Name</th><th>List</th><th>Disc %</th>'+ks.map(k=>'<th style="color:'+CL[k]+'">'+LB[k]+'</th>').join("")+'<th></th></tr>';
-    S.it.forEach((it,i)=>{
-      const r=M[it.c],c=calc(it,r),shown=(it.d===null||it.d===undefined)?((r&&r[5]!=null&&isFinite(+r[5]))?fd(+r[5]):""):it.d;
-      h+='<tr><td class="nm">'+esc(r?r[1]:(it.n||it.c))+(r?'':' \u26A0')+'</td><td>'+fmt(c.L)+'</td><td><input class="k17d" data-i="'+i+'" inputmode="decimal" autocomplete="off" value="'+esc(shown)+'"></td>'+
+  function chips(el,g){
+    Q(el,".k17ch").innerHTML=[["l","List","#7c3aed",g.sl],["d","Disc %","#0891b2",g.sd]].map(c=>'<button type="button" class="k17b nr'+(c[3]?' on':'')+'" data-a="vc" data-c="'+c[0]+'" style="'+(c[3]?'background:'+c[2]+';border-color:'+c[2]:'color:'+c[2])+'">'+c[1]+'</button>').join("")+[0,1].map(k=>'<button type="button" class="k17b nr'+(g.on[k]?' on':'')+'" data-a="nr" data-k="'+k+'" style="'+(g.on[k]?'background:'+SC[k]+';border-color:'+SC[k]:'color:'+CL[k])+'">'+LB[k]+'</button>').join("")+
+      '<span class="k17l">GST</span>'+[0,18].map(x=>'<button type="button" class="k17b'+(g.gst===x?' on':'')+'" data-a="g" data-gv="'+x+'">'+x+'</button>').join("");
+    Q(el,".k17ad").innerHTML=g.on[1]?
+      '<div class="k17sr"><span>A/D</span><button type="button" data-a="am">\u2212</button><input class="k17a" inputmode="decimal" autocomplete="off" value="'+fd(g.ad)+'"><button type="button" data-a="ap">+</button></div>'+
+      '<div class="k17sr"><span>C/D</span><button type="button" data-a="cm">\u2212</button><input class="k17c" inputmode="decimal" autocomplete="off" value="'+fd(g.cd)+'"><button type="button" data-a="cp">+</button></div>':"";
+  }
+  function calcRow(el,g,i){
+    const it=g.it[i];if(!it)return;
+    const r=map()[it.c],c=calc(g,it,r);
+    [0,1].forEach(k=>{const td=Q(el,'[data-n="'+i+'_'+k+'"]');if(td)td.textContent=fmt(c.n[k])});
+  }
+  function tblOnly(el,g){g.it.forEach((_,i)=>calcRow(el,g,i));const h=Q(el,".k17ah");if(h)h.textContent=lbl(g,1)}
+  function render(el,g){
+    const M=map(),ks=[0,1].filter(k=>g.on[k]);
+    head(el,g);chips(el,g);
+    Q(el,".k17cnt").textContent=g.it.length?g.it.length+" product":"";
+    const w=Q(el,".k17w");
+    if(!g.it.length){w.innerHTML='<div class="k17e">Upar Group ya Code search karke product add karo.</div>';return}
+    let h='<table class="k17t" style="min-width:'+(150+(g.sl?58:0)+(g.sd?58:0)+68*ks.length+(g.on[1]?46:0)+34)+'px"><tr><th class="nm">Product Name</th>'+(g.sl?'<th>List</th>':'')+(g.sd?'<th>Disc %</th>':'')+ks.map(k=>'<th'+(k===1?' class="k17ah"':'')+' style="color:'+CL[k]+'">'+lbl(g,k)+'</th>').join("")+'<th></th></tr>';
+    g.it.forEach((it,i)=>{
+      const r=M[it.c],c=calc(g,it,r),shown=(it.d===null||it.d===undefined)?((r&&r[5]!=null&&isFinite(+r[5]))?fd(+r[5]):""):it.d;
+      h+='<tr><td class="nm">'+esc(r?r[1]:(it.n||it.c))+(r?'':' \u26A0')+'</td>'+(g.sl?'<td>'+fmt(c.L)+'</td>':'')+(g.sd?'<td><input class="k17d" data-i="'+i+'" inputmode="decimal" autocomplete="off" value="'+esc(shown)+'"></td>':'')+
         ks.map(k=>'<td class="nt" style="color:'+CL[k]+'" data-n="'+i+'_'+k+'">'+fmt(c.n[k])+'</td>').join("")+
         '<td><button type="button" class="k17x" data-a="rm" data-i="'+i+'" aria-label="Hatao">\u2715</button></td></tr>';
     });
     w.innerHTML=h+'</table>';
   }
-  function calcRow(i){
-    const it=S.it[i];if(!it)return;
-    const r=map()[it.c],c=calc(it,r);
-    [0,1,2].forEach(k=>{const td=host.querySelector('[data-n="'+i+'_'+k+'"]');if(td)td.textContent=fmt(c.n[k])});
+  function mk(g){
+    const el=document.createElement("div");el.className="k17blk";el.setAttribute("data-g",g.id);
+    el.innerHTML=blockHtml();Q(el,".k17ti").value=g.title;
+    gsEl.appendChild(el);render(el,g);return el;
+  }
+  function refreshAll(){
+    gsEl.classList.toggle("one",S.groups.length===1);
+    [].slice.call(gsEl.children).forEach(el=>{const g=gOf(el);if(g)head(el,g)});
   }
 
   /* ---- search / suggestion ---- */
-  function addRows(rs){
+  function addRows(g,rs){
     rs=(typeof sizeSort==="function")?sizeSort(rs.slice()):rs.slice();
-    let n=0;rs.forEach(r=>{const c=K(r);if(!S.it.some(x=>x.c===c)){S.it.push({c:c,n:String(r[1]),d:null});n++}});
+    let n=0;rs.forEach(r=>{const c=K(r);if(!g.it.some(x=>x.c===c)){g.it.push({c:c,n:String(r[1]),d:null});n++}});
     return n;
   }
-  function hideSg(){G("k17sg").classList.remove("on");G("k17sg").innerHTML=""}
-  function suggest(){
-    const q=G("k17q").value.trim().toLowerCase(),sg=G("k17sg");
-    if(!q){hideSg();return}
+  function hideSg(el){const s=Q(el,".k17sg");s.classList.remove("on");s.innerHTML=""}
+  function suggest(el,g){
+    const q=Q(el,".k17q").value.trim().toLowerCase(),sg=Q(el,".k17sg");
+    if(!q){hideSg(el);return}
     const D=data();
     if(!D.length){sg.innerHTML='<div class="nx">Pehle All Data load karo (\u2699 se CSV).</div>';sg.classList.add("on");return}
     const ws=q.split(/\s+/),cp=x=>x.replace(/[^a-z0-9]/g,"");
     const hit=t=>{const tl=t.toLowerCase(),c=cp(tl);return ws.every(w=>tl.indexOf(w)>-1||(cp(w).length>0&&c.indexOf(cp(w))>-1))};
     const gm={},go=[];
-    D.forEach(r=>{const g=String(r[2]==null?"":r[2]);if(!g)return;if(!(g in gm)){gm[g]=0;go.push(g)}gm[g]++});
+    D.forEach(r=>{const x=String(r[2]==null?"":r[2]);if(!x)return;if(!(x in gm)){gm[x]=0;go.push(x)}gm[x]++});
     const gs=go.filter(hit).sort().slice(0,6);
     const ps=D.filter(r=>(typeof matchAll==="function")?matchAll(r,ws):hit(r[0]+" "+r[1]+" "+r[2]));
     let h="";
-    gs.forEach(g=>{h+='<button type="button" data-sg="g" data-v="'+esc(g)+'">\uD83D\uDCC1 '+esc(g)+'<small>Poora group \u2022 '+gm[g]+' product add honge</small></button>'});
+    gs.forEach(x=>{h+='<button type="button" data-sg="g" data-v="'+esc(x)+'">\uD83D\uDCC1 '+esc(x)+'<small>Poora group \u2022 '+gm[x]+' product add honge</small></button>'});
     if(ps.length>1)h+='<button type="button" class="all" data-sg="all">\u2795 Ye sab '+Math.min(ps.length,300)+' product add karo</button>';
     ps.slice(0,15).forEach(r=>{h+='<button type="button" data-sg="p" data-v="'+esc(K(r))+'">'+esc(r[1])+'<small>'+esc(r[0])+' \u2022 '+esc(r[2])+(r[4]!=null&&isFinite(+r[4])?' \u2022 \u20B9 '+fmt(+r[4]):'')+'</small></button>'});
     if(!h)h='<div class="nx">Kuch nahi mila</div>';
     sg.innerHTML=h;sg.classList.add("on");
   }
-  G("k17sg").addEventListener("click",e=>{
+  host.addEventListener("click",e=>{
     const b=e.target.closest("button[data-sg]");if(!b)return;
+    const el=b.closest(".k17blk"),g=el&&gOf(el);if(!g)return;
     const t=b.getAttribute("data-sg"),v=b.getAttribute("data-v"),D=data();let n=0,nm="";
-    if(t==="g"){n=addRows(D.filter(r=>String(r[2])===v));nm=v}
-    else if(t==="p"){const r=D.filter(x=>K(x)===v)[0];if(r){n=addRows([r]);nm=String(r[1])}}
-    else{const q=G("k17q").value.trim().toLowerCase().split(/\s+/);n=addRows(D.filter(r=>matchAll(r,q)).slice(0,300));nm=G("k17q").value.trim().toUpperCase()}
-    if(!String(S.title).trim()&&nm&&t!=="p"){S.title=nm;G("k17ti").value=nm}
-    G("k17q").value="";hideSg();render();save();
-    msg(n?n+" product add hue":"Ye product pehle se table me hai");
+    if(t==="g"){n=addRows(g,D.filter(r=>String(r[2])===v));nm=v}
+    else if(t==="p"){const r=D.filter(x=>K(x)===v)[0];if(r){n=addRows(g,[r]);nm=String(r[1])}}
+    else{const q=Q(el,".k17q").value.trim().toLowerCase().split(/\s+/);n=addRows(g,D.filter(r=>matchAll(r,q)).slice(0,300));nm=Q(el,".k17q").value.trim().toUpperCase()}
+    if(!String(g.title).trim()&&nm&&t!=="p"){g.title=nm;Q(el,".k17ti").value=nm}
+    Q(el,".k17q").value="";hideSg(el);render(el,g);save();
+    msg(el,n?n+" product add hue":"Ye product pehle se table me hai");
   });
-  document.addEventListener("click",e=>{if(!e.target.closest("#k17pk"))hideSg()});
+  document.addEventListener("click",e=>{if(!e.target.closest(".k17pk"))[].slice.call(document.querySelectorAll("#k17gs .k17sg.on")).forEach(s=>{s.classList.remove("on");s.innerHTML=""})});
 
   /* ---- inputs ---- */
   host.addEventListener("input",e=>{
-    const t=e.target;
-    if(t.id==="k17q"){suggest();return}
-    if(t.id==="k17ti"){S.title=t.value;save();return}
-    if(t.classList&&t.classList.contains("k17d")){const i=+t.getAttribute("data-i");if(S.it[i]){S.it[i].d=t.value;calcRow(i);save()}}
+    const t=e.target,el=t.closest(".k17blk"),g=el&&gOf(el);if(!g)return;
+    const cl=t.classList;
+    if(cl.contains("k17q")){suggest(el,g);return}
+    if(cl.contains("k17ti")){g.title=t.value;head(el,g);save();return}
+    if(cl.contains("k17a")||cl.contains("k17c")){const v=num(t.value);g[cl.contains("k17a")?"ad":"cd"]=isNaN(v)?0:Math.max(0,Math.min(100,v));tblOnly(el,g);save();return}
+    if(cl.contains("k17d")){const i=+t.getAttribute("data-i");if(g.it[i]){g.it[i].d=t.value;calcRow(el,g,i);save()}}
   });
-  host.addEventListener("focusin",e=>{const t=e.target;if(t.tagName==="INPUT"&&t.id!=="k17q"&&t.id!=="k17ti"){try{t.select()}catch(x){}}if(t.id==="k17q"&&t.value.trim())suggest()});
+  host.addEventListener("focusin",e=>{
+    const t=e.target,el=t.closest(".k17blk"),g=el&&gOf(el);if(!g)return;
+    if(t.tagName==="INPUT"&&!t.classList.contains("k17q")&&!t.classList.contains("k17ti")){try{t.select()}catch(x){}}
+    if(t.classList.contains("k17q")&&t.value.trim())suggest(el,g);
+  });
   function arm(b,fn,txt){
     if(armEl===b){clearTimeout(armT);b.textContent=b.getAttribute("data-t0");armEl=null;fn();return}
     if(armEl){armEl.textContent=armEl.getAttribute("data-t0");clearTimeout(armT)}
     armEl=b;b.setAttribute("data-t0",b.textContent);b.textContent=txt;
     armT=setTimeout(()=>{if(armEl===b){b.textContent=b.getAttribute("data-t0");armEl=null}},3000);
   }
-  function setAll(fn){
-    if(!S.it.length){msg("Pehle product add karo");return}
+  function setAll(el,g,fn){
+    if(!g.it.length){msg(el,"Pehle product add karo");return}
     const M=map();
-    S.it.forEach(it=>{const v=fn(dv(it,M[it.c]));it.d=fd(Math.max(0,Math.min(100,v)))});
-    render();save();
+    g.it.forEach(it=>{const v=fn(dv(it,M[it.c]));it.d=fd(Math.max(0,Math.min(100,v)))});
+    render(el,g);save();
+  }
+  function addGroup(){
+    const g=newG();S.groups.push(g);
+    const el=mk(g);refreshAll();save();
+    try{el.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}
+    const q=Q(el,".k17q");if(q){try{q.focus({preventScroll:true})}catch(e){}}
+  }
+  function removeGroup(el,g){
+    S.groups=S.groups.filter(x=>x!==g);el.remove();
+    if(!S.groups.length){const n=newG();S.groups.push(n);mk(n)}
+    refreshAll();save();
   }
   host.addEventListener("click",e=>{
     const b=e.target.closest("button[data-a]");if(!b)return;
     const a=b.getAttribute("data-a");
-    if(a==="rm"){S.it.splice(+b.getAttribute("data-i"),1);render();save();msg("");return}
-    if(a==="nr"){const k=+b.getAttribute("data-k");if(S.on[k]&&S.on.filter(v=>v).length===1){msg("Kam se kam ek Net Rate chalu rakho");return}S.on[k]=S.on[k]?0:1;render();save();return}
-    if(a==="g"){S.gst=+b.getAttribute("data-g")===18?18:0;render();save();return}
-    if(a==="dm"){setAll(c=>c-1);return}
-    if(a==="dp"){setAll(c=>c+1);return}
-    if(a==="da"){const v=num(G("k17dv").value);if(isNaN(v)){msg("Upar Sab Disc box me % likho");return}setAll(()=>v);msg("Sab products ka Disc "+fd(v)+" % ho gaya");return}
-    if(a==="dr"){S.it.forEach(it=>{it.d=null});render();save();msg("Disc wapas All Data wala ho gaya");return}
-    if(a==="cl"){if(!S.it.length)return;arm(b,()=>{S.it=[];S.title="";G("k17ti").value="";render();save();msg("Table khali ho gaya")},"Pakka?");return}
-    if(a==="sh"){shoot();return}
+    if(a==="addg"){addGroup();return}
+    const el=b.closest(".k17blk"),g=el&&gOf(el);if(!g)return;
+    if(a==="fold"){g.open=g.open?0:1;head(el,g);save();return}
+    if(a==="rg"){arm(b,()=>removeGroup(el,g),"Pakka?");return}
+    if(a==="rm"){g.it.splice(+b.getAttribute("data-i"),1);render(el,g);save();msg(el,"");return}
+    if(a==="nr"){const k=+b.getAttribute("data-k");if(g.on[k]&&g.on.filter(v=>v).length===1){msg(el,"Kam se kam ek Net Rate chalu rakho");return}g.on[k]=g.on[k]?0:1;render(el,g);save();return}
+    if(a==="g"){g.gst=+b.getAttribute("data-gv")===18?18:0;render(el,g);save();return}
+    if(a==="am"||a==="ap"||a==="cm"||a==="cp"){const key=a[0]==="a"?"ad":"cd";g[key]=Math.max(0,Math.min(100,(g[key]||0)+(a[1]==="p"?1:-1)));Q(el,key==="ad"?".k17a":".k17c").value=fd(g[key]);tblOnly(el,g);save();return}
+    if(a==="dm"){setAll(el,g,c=>c-1);return}
+    if(a==="dp"){setAll(el,g,c=>c+1);return}
+    if(a==="da"){const v=num(Q(el,".k17dv").value);if(isNaN(v)){msg(el,"Upar Sab Disc box me % likho");return}setAll(el,g,()=>v);msg(el,"Sab products ka Disc "+fd(v)+" % ho gaya");return}
+    if(a==="dr"){g.it.forEach(it=>{it.d=null});render(el,g);save();msg(el,"Disc wapas All Data wala ho gaya");return}
+    if(a==="cl"){if(!g.it.length)return;arm(b,()=>{g.it=[];g.title="";Q(el,".k17ti").value="";render(el,g);save();msg(el,"Table khali ho gaya")},"Pakka?");return}
+    if(a==="sh"){shoot(g);return}
+    if(a==="pdf"){pdf(g);return}
+    if(a==="vc"){if(b.getAttribute("data-c")==="l")g.sl=g.sl?0:1;else g.sd=g.sd?0:1;render(el,g);save();return}
   });
 
-  /* ---- screenshot ---- */
-  async function shoot(){
+  /* ---- screenshot (canvas se seedha: lambi list me bhi saaf, 70 product se zyada ho to kai image) + PDF. Sirf wahi columns jo screen par dikh rahe hain ---- */
+  const dstr=()=>{const d=new Date(),z=x=>x<10?"0"+x:""+x;return z(d.getDate())+"-"+z(d.getMonth()+1)+"-"+d.getFullYear()};
+  const FN="Arial,Helvetica,sans-serif",PER=70;
+  function shotRows(g){const M=map();return g.it.map(it=>{const r=M[it.c];if(!r)return null;const c=calc(g,it,r);return{n:String(r[1]),L:c.L,d:c.d,v:c.n}}).filter(Boolean)}
+  function colsOf(g,ks){
+    const cs=[{id:"n",t:"Product Name",w:200}];
+    if(g.sl)cs.push({id:"L",t:"List",w:64});
+    if(g.sd)cs.push({id:"d",t:"Disc %",w:54});
+    ks.forEach(k=>cs.push({id:"v",k:k,t:lbl(g,k),w:k===1?84:74}));
+    return cs;
+  }
+  const cellT=(c,o)=>c.id==="n"?o.n:c.id==="L"?fmt(o.L):c.id==="d"?fd(o.d):fmt(o.v[c.k]);
+  function wrapLines(cx,t,mw){
+    const out=[];let cur="";
+    String(t).split(/\s+/).forEach(w=>{
+      let word=w;
+      while(cx.measureText(word).width>mw&&word.length>1){let i=word.length-1;while(i>1&&cx.measureText(word.slice(0,i)).width>mw)i--;if(cur){out.push(cur);cur=""}out.push(word.slice(0,i));word=word.slice(i)}
+      const t2=cur?cur+" "+word:word;
+      if(cur&&cx.measureText(t2).width>mw){out.push(cur);cur=word}else cur=t2;
+    });
+    if(cur)out.push(cur);return out.length?out:[""];
+  }
+  function drawPage(g,cs,rows,pg,np){
+    const cv=document.createElement("canvas"),cx=cv.getContext("2d"),pad=12,CWd=cs.reduce((a,c)=>a+c.w,0),W=CWd+2*pad;
+    cx.font="800 13.5px "+FN;
+    const lines=rows.map(o=>wrapLines(cx,o.n,cs[0].w-12)),rh=lines.map(a=>Math.max(30,a.length*17+10));
+    cx.font="800 12px "+FN;
+    const hl=cs.map(c=>wrapLines(cx,c.t,c.w-8)),hH=Math.max(34,Math.max.apply(null,hl.map(a=>a.length))*14+12);
+    const topH=46,foot=24,H=pad*2+topH+hH+rh.reduce((a,b)=>a+b,0)+foot;
+    const sc=Math.max(1,Math.min(3,Math.sqrt(12e6/(W*H)),16000/H));
+    cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);
+    cx.scale(sc,sc);cx.fillStyle="#ffffff";cx.fillRect(0,0,W,H);cx.textBaseline="middle";cx.lineWidth=1;
+    const ht=(String(g.title).trim()||"NET RATE")+" "+dstr()+(np>1?"  ("+pg+"/"+np+")":"");
+    let hf=Math.max(13,Math.min(22,Math.floor((CWd-12)/(ht.length*.68))));
+    cx.font="800 "+hf+"px "+FN;while(hf>10&&cx.measureText(ht).width>CWd-12){hf-=.5;cx.font="800 "+hf+"px "+FN}
+    cx.fillStyle="#1d4ed8";cx.fillRect(pad,pad,CWd,topH);cx.strokeStyle="#ffffff";cx.strokeRect(pad+.5,pad+.5,CWd-1,topH-1);
+    cx.fillStyle="#ffffff";cx.textAlign="center";cx.fillText(ht,pad+CWd/2,pad+topH/2+1);
+    let x=pad,y=pad+topH;
+    cs.forEach((c,j)=>{
+      cx.fillStyle=c.k!==undefined?SC[c.k]:"#1d4ed8";cx.fillRect(x,y,c.w,hH);cx.strokeStyle="#ffffff";cx.strokeRect(x+.5,y+.5,c.w-1,hH-1);
+      cx.fillStyle="#ffffff";cx.font="800 12px "+FN;cx.textAlign="center";
+      const ls=hl[j],t0=y+hH/2-(ls.length-1)*7;ls.forEach((l,q)=>cx.fillText(l,x+c.w/2,t0+q*14+.5));
+      x+=c.w;
+    });
+    y+=hH;
+    rows.forEach((o,i)=>{
+      cx.fillStyle=i%2?"#ffffff":"#eef3ff";cx.fillRect(pad,y,CWd,rh[i]);
+      let xx=pad;
+      cs.forEach(c=>{
+        cx.strokeStyle="#d6dcea";cx.strokeRect(xx+.5,y+.5,c.w-1,rh[i]-1);
+        cx.font="800 13.5px "+FN;
+        if(c.id==="n"){cx.fillStyle="#111111";cx.textAlign="left";const ls=lines[i],t0=y+rh[i]/2-(ls.length-1)*8.5;ls.forEach((l,q)=>cx.fillText(l,xx+6,t0+q*17+.5))}
+        else{cx.fillStyle=c.k!==undefined?SC[c.k]:"#111111";cx.textAlign="center";cx.fillText(cellT(c,o),xx+c.w/2,y+rh[i]/2+.5)}
+        xx+=c.w;
+      });
+      y+=rh[i];
+    });
+    cx.fillStyle="#667788";cx.font="700 11px "+FN;cx.textAlign="right";
+    cx.fillText(g.gst?"Net Rate GST "+g.gst+"% ke saath":"Net Rate bina GST",pad+CWd-6,y+foot/2);
+    return new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error("toBlob")),"image/png"));
+  }
+  async function shareFiles(files,title){
+    if(navigator.canShare&&navigator.canShare({files:files})){
+      try{await navigator.share({files:files,title:title});SHOT.toast("Share ho gaya");return}catch(e){if(e&&e.name==="AbortError"){SHOT.toast("Share cancel hua");return}}
+    }
+    files.forEach((f,i)=>setTimeout(()=>{const url=URL.createObjectURL(f),a=document.createElement("a");a.href=url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)},i*500));
+    SHOT.toast("Save: "+files.length+" file",3500);
+  }
+  async function shoot(g){
     if(typeof SHOT==="undefined")return;
-    const M=map(),ks=[0,1,2].filter(k=>S.on[k]);
-    const rows=S.it.map(it=>{const r=M[it.c];if(!r)return null;const c=calc(it,r);return{n:String(r[1]),L:c.L,d:c.d,v:c.n}}).filter(Boolean);
+    const rows=shotRows(g),ks=[0,1].filter(k=>g.on[k]);
     if(!rows.length){SHOT.toast("Pehle product add karo",3000);return}
     SHOT.toast("Screenshot ban raha hai\u2026",8000);
     try{
-      const W=330+62*ks.length,pad=12,z=x=>x<10?"0"+x:""+x,d=new Date(),ds=z(d.getDate())+"-"+z(d.getMonth()+1)+"-"+d.getFullYear();
-      const wl=62,wd=52,wn=70,wName=W-2*pad-wl-wd-wn*ks.length;
-      const ht=(String(S.title).trim()||"NET RATE")+" "+ds,hf=Math.max(13,Math.min(22,Math.floor((W-2*pad-12)/(ht.length*.68))));
-      const bd="border:1px solid #fff;",th=bd+"background:#1d4ed8;color:#fff;font-weight:800;text-align:center;padding:0 3px;";
-      const td="border:1px solid #d6dcea;font-weight:800;font-size:13.5px;color:#111;padding:6px 5px;";
-      let x='<table style="width:100%;border-collapse:collapse;table-layout:fixed;font-family:Arial,Helvetica,sans-serif"><colgroup><col style="width:'+wName+'px"><col style="width:'+wl+'px"><col style="width:'+wd+'px">'+ks.map(()=>'<col style="width:'+wn+'px">').join("")+'</colgroup>'+
-        '<tr><th colspan="'+(3+ks.length)+'" style="'+th+'white-space:normal;line-height:1.2;font-size:'+hf+'px;height:46px">'+esc(ht)+'</th></tr>'+
-        '<tr><th style="'+th+'font-size:13px;height:34px">Product Name</th><th style="'+th+'font-size:13px">List</th><th style="'+th+'font-size:13px">Disc %</th>'+ks.map(k=>'<th style="'+th+'background:'+SC[k]+';font-size:12px;line-height:1.1">'+LB[k]+'</th>').join("")+'</tr>';
-      rows.forEach((o,i)=>{
-        const bg="background:"+(i%2?"#ffffff":"#eef3ff")+";";
-        x+='<tr><td style="'+td+bg+'text-align:left">'+esc(o.n)+'</td><td style="'+td+bg+'text-align:center">'+fmt(o.L)+'</td><td style="'+td+bg+'text-align:center">'+fd(o.d)+'</td>'+
-          ks.map(k=>'<td style="'+td+bg+'text-align:center;color:'+SC[k]+'">'+fmt(o.v[k])+'</td>').join("")+'</tr>';
-      });
-      x+='<tr><td colspan="'+(3+ks.length)+'" style="border:1px solid #d6dcea;background:#fff;color:#667;font-size:11px;font-weight:700;padding:5px 6px;text-align:right">'+(S.gst?"Net Rate GST "+S.gst+"% ke saath":"Net Rate bina GST")+'</td></tr></table>';
-      const wrap=document.createElement("div");wrap.setAttribute("xmlns","http://www.w3.org/1999/xhtml");
-      wrap.style.cssText="width:"+W+"px;box-sizing:border-box;padding:"+pad+"px;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;";
-      const box=document.createElement("div");box.innerHTML=x;wrap.appendChild(box.firstChild);
-      const holder=document.createElement("div");holder.style.cssText="position:absolute;left:-12000px;top:0;visibility:hidden;width:"+W+"px";
-      holder.appendChild(wrap);document.body.appendChild(holder);
-      const H=Math.ceil(wrap.getBoundingClientRect().height);
-      const xml=new XMLSerializer().serializeToString(wrap);holder.remove();
-      const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject x="0" y="0" width="100%" height="100%">'+xml+'</foreignObject></svg>';
-      const img=new Image();
-      await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(new Error("image load"));img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});
-      const sc=Math.min(3,16000/H),cv=document.createElement("canvas");cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);
-      const cx=cv.getContext("2d");cx.fillStyle="#ffffff";cx.fillRect(0,0,cv.width,cv.height);cx.scale(sc,sc);cx.drawImage(img,0,0,W,H);
-      const blob=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error("toBlob")),"image/png"));
-      await SHOT.shareBlob(blob,"BALAJI_GroupNetRate_"+SHOT.stamp()+".png",String(S.title).trim()||"Group Net Rate");
+      const cs=colsOf(g,ks),np=Math.ceil(rows.length/PER),files=[],st=SHOT.stamp();
+      for(let p=0;p<np;p++){
+        const blob=await drawPage(g,cs,rows.slice(p*PER,(p+1)*PER),p+1,np);
+        files.push(new File([blob],"BALAJI_GroupNetRate_"+st+(np>1?"_"+(p+1):"")+".png",{type:"image/png"}));
+      }
+      await shareFiles(files,String(g.title).trim()||"Group Net Rate");
     }catch(e){SHOT.toast("Screenshot nahi ban paya: "+(e&&e.message||e),4000)}
   }
+  async function pdf(g){
+    if(typeof SHOT==="undefined"||typeof PDFX==="undefined")return;
+    const rows=shotRows(g),ks=[0,1].filter(k=>g.on[k]);
+    if(!rows.length){SHOT.toast("Pehle product add karo",3000);return}
+    SHOT.toast("PDF ban rahi hai\u2026",8000);
+    try{
+      const cols=[{t:"No.",w:30},{t:"Product Name",wrap:1}];
+      if(g.sl)cols.push({t:"List (Rs.)",w:72,a:"r"});
+      if(g.sd)cols.push({t:"Disc %",w:52,a:"r"});
+      ks.forEach(k=>cols.push({t:lbl(g,k),w:k===1?100:84,a:"r",b:1}));
+      const body=rows.map((o,i)=>{const r=[String(i+1),o.n];if(g.sl)r.push(fmt(o.L));if(g.sd)r.push(fd(o.d));ks.forEach(k=>r.push(fmt(o.v[k])));return r});
+      const title=String(g.title).trim()||"Group Net Rate";
+      const blob=PDFX.build(title,"Products: "+rows.length+"   |   "+dstr()+"   |   "+(g.gst?"GST "+g.gst+"% ke saath":"bina GST"),cols,body);
+      const nm=title.replace(/[^A-Za-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,30)||"GroupNetRate";
+      await shareFiles([new File([blob],"BALAJI_"+nm+"_"+SHOT.stamp()+".pdf",{type:"application/pdf"})],title);
+    }catch(e){SHOT.toast("PDF nahi ban payi: "+(e&&e.message||e),4000)}
+  }
 
-  render();
+  S.groups.forEach(mk);refreshAll();
 })();
 
 /* ---- Calculator Grid View (1 se 13, har ek ka alag icon) ---- */
