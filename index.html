@@ -6360,6 +6360,13 @@ st.textContent+="#o14tabs{overflow-x:auto;-webkit-overflow-scrolling:touch}#o14t
     "#k17h .k17b.on{background:var(--pri);color:var(--bg);border-color:var(--pri)}"+
     "#k17h .k17b.nr{padding:8px 10px}#k17h .k17b.nr.on{color:#fff}"+
     "#k17h .k17dv{width:62px;text-align:center;padding:8px 4px}"+
+    /* mobile par bhi sirf 3 line: Sab Disc / List-Disc-NetRate-A/D-GST / Screenshot-PDF-Sab hatao */
+    "#k17h .k17r1,#k17h .k17ch,#k17h .k17r3{flex-wrap:nowrap;gap:4px}"+
+    "#k17h .k17r1 .k17b,#k17h .k17ch .k17b.nr,#k17h .k17ch .k17b,#k17h .k17r3 .k17b{flex:0 1 auto;min-width:0;padding:8px 4px;font-size:clamp(10.5px,3.2vw,13px);white-space:nowrap}"+
+    "#k17h .k17r1 .k17b[data-a=dm],#k17h .k17r1 .k17b[data-a=dp]{padding:8px 8px}"+
+    "#k17h .k17r1 .k17l,#k17h .k17ch .k17l{flex:none;font-size:clamp(9px,2.6vw,11.5px)}"+
+    "#k17h .k17r1 .k17dv{flex:1 1 34px;min-width:0;width:auto;max-width:70px;padding:8px 2px;font-size:clamp(12px,3.6vw,15px)}"+
+    "#k17h .k17r3 .k17cnt{display:none}"+
     ".k17msg{font-size:12px;color:var(--ok);font-weight:700;min-height:16px;margin-top:6px}"+
     ".k17w{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px;border:1px solid var(--ln);border-radius:12px}"+
     ".k17t{width:100%;border-collapse:collapse;font-size:13px;color:var(--tx)}"+
@@ -6389,9 +6396,9 @@ st.textContent+="#o14tabs{overflow-x:auto;-webkit-overflow-scrolling:touch}#o14t
     '<div class="k17bd">'+
     '<div class="k17pk"><input class="k17q" type="text" autocomplete="off" placeholder="Group ya code likho (jaise MODI CASING)"><div class="k17sg"></div></div>'+
     '<div class="k17row"><input class="k17ti" type="text" autocomplete="off" placeholder="Heading (screenshot ke liye)" style="flex:1"></div>'+
-    '<div class="k17row"><span class="k17l">Sab Disc</span><button type="button" class="k17b" data-a="dm">\u2212</button><input class="k17dv" inputmode="decimal" placeholder="%" autocomplete="off"><button type="button" class="k17b" data-a="dp">+</button><button type="button" class="k17b" data-a="da">Sab me lagao</button><button type="button" class="k17b" data-a="dr">Reset</button></div>'+
+    '<div class="k17row k17r1"><span class="k17l">Sab Disc</span><button type="button" class="k17b" data-a="dm">\u2212</button><input class="k17dv" inputmode="decimal" placeholder="%" autocomplete="off"><button type="button" class="k17b" data-a="dp">+</button><button type="button" class="k17b" data-a="da">Sab me lagao</button><button type="button" class="k17b" data-a="dr">Reset</button></div>'+
     '<div class="k17row k17ch"></div><div class="k17ad"></div>'+
-    '<div class="k17row"><button type="button" class="k17b" data-a="sh">\uD83D\uDCF8 Screenshot</button><button type="button" class="k17b" data-a="pdf">\uD83D\uDCC4 PDF</button><button type="button" class="k17b" data-a="cl">\uD83D\uDDD1 Sab hatao</button><span class="k17l k17cnt"></span></div>'+
+    '<div class="k17row k17r3"><button type="button" class="k17b" data-a="sh">\uD83D\uDCF8 Screenshot</button><button type="button" class="k17b" data-a="pdf">\uD83D\uDCC4 PDF</button><button type="button" class="k17b" data-a="cl">\uD83D\uDDD1 Sab hatao</button><span class="k17l k17cnt"></span></div>'+
     '<div class="k17msg"></div><div class="k17w"></div></div>';}
 
   function dv(it,r){
@@ -6604,7 +6611,7 @@ st.textContent+="#o14tabs{overflow-x:auto;-webkit-overflow-scrolling:touch}#o14t
       y+=rh[i];
     });
     cx.fillStyle="#667788";cx.font="700 11px "+FN;cx.textAlign="right";
-    cx.fillText(g.gst?"Net Rate GST "+g.gst+"% ke saath":"Net Rate bina GST",pad+CWd-6,y+foot/2);
+    cx.fillText(g.gst?"Net Rate including GST "+g.gst+"%":"Net Rate bina GST",pad+CWd-6,y+foot/2);
     return new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error("toBlob")),"image/png"));
   }
   async function shareFiles(files,title){
