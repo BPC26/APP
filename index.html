@@ -3678,7 +3678,8 @@ return {openFor:openFor};
     {n:"SUCTION",ci:140,mu:17,d:43,bg:"#a4c2f4"},
     {n:"Super Suction",ci:150,mu:17,d:39,bg:"#a4c2f4"},
     {n:"Foam Hose",ci:144,mu:15,d:43,bg:"#f6b26b"}]};
-  let D=JSON.parse(JSON.stringify(DEF));
+  let D=JSON.parse(JSON.stringify(DEF)),VIEW="2";
+  try{const v=localStorage.getItem("rl5_view");if(v==="1"||v==="2"||v==="all")VIEW=v;}catch(e){}
   try{const sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&Array.isArray(sv.rows)&&sv.rows.length)D=sv;}catch(e){}
   const num=v=>{const x=parseFloat(String(v).replace(",","."));return isFinite(x)?x:0;};
   const f2=v=>(Math.round(v*100)/100).toFixed(2);
@@ -3690,7 +3691,7 @@ return {openFor:openFor};
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));return true;}catch(e){return false;}};
   const pn=document.createElement("div");pn.className="c10m q11tbp rlp noprint";pn.hidden=true;document.body.appendChild(pn);
   const st=document.createElement("style");
-  st.textContent=".rlp table{min-width:800px;table-layout:fixed;border:1px solid #000}"+
+  st.textContent=".rlp table{width:100%;table-layout:fixed;border:1px solid #000}.rlp table[data-v=\"all\"]{min-width:800px}"+
     ".rlp th,.rlp td{border:1px solid #000!important;text-align:center!important;color:#000;padding:6px 3px!important;font-size:15px}"+
     ".rlp th{position:static!important;font-size:13px;line-height:1.15}"+
     ".rlp tbody tr{cursor:default}"+
@@ -3704,7 +3705,22 @@ return {openFor:openFor};
     ".rlp .dl{width:30px;height:30px;border:1px solid #000;border-radius:8px;background:#fff;color:#c00;font-size:16px;font-weight:800;padding:0}"+
     ".rlp .tbf{align-items:center}.rlp .tbf .ok{flex:1;color:var(--ok);font-size:13px;font-weight:700}"+
     ".rlp .tbf .add{background:var(--pri);color:var(--bg);border-color:var(--pri);font-weight:800}"+
-    ".rlp th:first-child,.rlp td:first-child{position:sticky!important;left:0;z-index:3;box-shadow:inset -2px 0 #000}"+
+    ".rlp table[data-v=\"all\"] :is(th,td):first-child{position:sticky!important;left:0;z-index:3;box-shadow:inset -2px 0 #000}"+
+    ".rlp table[data-v=\"1\"] :is(th,td):is(:nth-child(5),:nth-child(6),:nth-child(7)){display:none}"+
+    ".rlp table[data-v=\"2\"] :is(th,td):is(:nth-child(2),:nth-child(3),:nth-child(4),:nth-child(8)){display:none}"+
+    ".rlp table[data-v=\"1\"] thead tr:first-child th:nth-child(1){width:27%}.rlp table[data-v=\"1\"] thead tr:first-child th:nth-child(2){width:19%}.rlp table[data-v=\"1\"] thead tr:first-child th:nth-child(3){width:17%}.rlp table[data-v=\"1\"] thead tr:first-child th:nth-child(4){width:29%}.rlp table[data-v=\"1\"] thead tr:first-child th:nth-child(8){width:8%}"+
+    ".rlp table[data-v=\"2\"] thead tr:first-child th:nth-child(1){width:32%}.rlp table[data-v=\"2\"] thead tr:first-child th:nth-child(5){width:22%}.rlp table[data-v=\"2\"] thead tr:first-child th:nth-child(6){width:27%}.rlp table[data-v=\"2\"] thead tr:first-child th:nth-child(7){width:19%}"+
+    ".rlp table[data-v=\"all\"] thead tr:first-child th:nth-child(1){width:140px}.rlp table[data-v=\"all\"] thead tr:first-child th:nth-child(2){width:95px}.rlp table[data-v=\"all\"] thead tr:first-child th:nth-child(3){width:85px}.rlp table[data-v=\"all\"] thead tr:first-child th:nth-child(4){width:112px}.rlp table[data-v=\"all\"] thead tr:first-child th:nth-child(5){width:95px}.rlp table[data-v=\"all\"] thead tr:first-child th:nth-child(6){width:112px}.rlp table[data-v=\"all\"] thead tr:first-child th:nth-child(7){width:95px}.rlp table[data-v=\"all\"] thead tr:first-child th:nth-child(8){width:40px}"+
+    ".rlp table:not([data-v=\"all\"]) th,.rlp table:not([data-v=\"all\"]) td{padding:5px 2px!important;font-size:14px}"+
+    ".rlp table:not([data-v=\"all\"]) .st{gap:2px}.rlp table:not([data-v=\"all\"]) .st button{width:26px;height:30px;font-size:18px;border-radius:7px}.rlp table:not([data-v=\"all\"]) .st b{min-width:20px;font-size:16px}"+
+    ".rlp table:not([data-v=\"all\"]) td.big{font-size:17px}.rlp table:not([data-v=\"all\"]) td input{font-size:14px;padding:6px 1px!important}.rlp table:not([data-v=\"all\"]) th{font-size:11px}.rlp table:not([data-v=\"all\"]) .dl{width:24px;height:28px;font-size:14px}"+
+    ".c10m.rlp{padding-left:8px;padding-right:8px}.rlp .c10top{font-size:16px;padding:0 2px 6px}.rlp .c10top button{width:36px;height:36px;font-size:18px}"+
+    ".rlp table[data-v=\"all\"]{min-width:700px}.rlp table[data-v=\"all\"] th,.rlp table[data-v=\"all\"] td{font-size:13px;padding:4px 3px!important}.rlp table[data-v=\"all\"] td.big{font-size:16px}"+
+    ".rlp table:not([data-v=\"all\"]) th,.rlp table:not([data-v=\"all\"]) td{padding:3px 2px!important;font-size:13px}"+
+    ".rlp table:not([data-v=\"all\"]) .st button{width:23px;height:26px;font-size:16px;border-radius:6px}.rlp table:not([data-v=\"all\"]) .st b{min-width:17px;font-size:14px}"+
+    ".rlp table:not([data-v=\"all\"]) td.big{font-size:15px}.rlp table:not([data-v=\"all\"]) td input{font-size:13px;padding:4px 1px!important}.rlp table:not([data-v=\"all\"]) th{font-size:10px}.rlp table:not([data-v=\"all\"]) .dl{width:22px;height:24px;font-size:12px}"+
+    ".rlp .rlv{gap:5px;padding:0 0 6px}.rlp .rlv button{padding:6px 2px;font-size:12px;border-radius:9px}.rlp .tbf{gap:5px;padding-top:7px}.rlp .tbf button{font-size:12px!important;padding:6px 9px!important}"+
+    ".rlp .rlv{display:flex;gap:6px;padding:0 0 8px}.rlp .rlv button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--pri);font-size:14px;font-weight:800}.rlp .rlv button.on{background:var(--pri);color:var(--bg);border-color:var(--pri)}"+
     ".rlp td:first-child input.nm{font-size:14px}";
   document.head.appendChild(st);
   const close=()=>{pn.hidden=true;document.documentElement.style.overflow="";};
@@ -3726,10 +3742,10 @@ return {openFor:openFor};
     set("cb",f2(basic(r)));set("mu",r.mu);set("ram",fx(ram(r)));set("d",r.d);set("sr",fx(sale(r)));
   }
   function updAll(){D.rows.forEach((r,i)=>upd(i));const m=pn.querySelector('[data-o="mrp"]');if(m)m.textContent=D.mrp;const t=pn.querySelector(".c10top b");if(t)t.textContent="💰 Rate List · MRP "+D.mrp;}
-  function msg(t){const e=pn.querySelector(".ok");if(e){e.textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>{e.textContent="";},2200);}}
+  function msg(t){try{if(SHOT&&SHOT.toast){SHOT.toast(t,2200);return;}}catch(x){}const e=pn.querySelector(".ok");if(e){e.textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>{e.textContent="";},2200);}}
   function draw(){
     const H=(t,bg,x)=>'<th style="background:'+bg+(x||"")+'">'+t+'</th>';
-    let h='<div class="c10top"><b>💰 Rate List · MRP '+D.mrp+'</b><button type="button" class="tbx" aria-label="Band karo">✕</button></div><div class="tbs"><table><colgroup><col style="width:140px"><col style="width:95px"><col style="width:85px"><col style="width:112px"><col style="width:95px"><col style="width:112px"><col style="width:95px"><col style="width:40px"></colgroup><thead>'+
+    let h='<div class="c10top"><b>💰 Rate List · MRP '+D.mrp+'</b><button type="button" class="tbx" aria-label="Band karo">✕</button></div><div class="rlv"><button type="button" data-a="v1" class="'+(VIEW==="1"?"on":"")+'">① Cost · MU</button><button type="button" data-a="v2" class="'+(VIEW==="2"?"on":"")+'">② Rate · Disc · Sale</button><button type="button" data-a="vall" class="'+(VIEW==="all"?"on":"")+'">Sab</button></div><div class="tbs"><table data-v="'+VIEW+'"><thead>'+
       '<tr><th style="background:#d9e2f3"></th><th style="background:#d9e2f3"></th>'+
       '<th style="background:#a4c2f4;font-size:15px">DATE &gt;&gt;</th>'+
       '<th style="background:#a4c2f4"><input data-dt="1" value="'+D.date+'"></th>'+
@@ -3738,11 +3754,54 @@ return {openFor:openFor};
       '<th style="background:#d9e2f3"></th><th style="background:#d9e2f3"></th></tr>'+
       '<tr>'+H("item","#b6d7a8",";font-size:14px")+H("COST<br>INCLUDING","#b6d7a8")+H("Cost<br>Basic","#b6d7a8")+H("MU %","#a4c2f4")+H("RATE<br>AFTER MU","#b7b7b7")+
       H("SALE<br>Disc %","#ffff00",";font-size:15px")+H("SALE RATE<br>KG BASIC","#d9d9d9")+H("","#fff")+'</tr></thead><tbody>'+
-      D.rows.map(rowHtml).join("")+'</tbody></table></div><div class="tbf"><span class="ok"></span><button type="button" data-a="reset">Reset</button><button type="button" class="add" data-a="add">＋ Add Item</button><button type="button" data-a="save">💾 Save</button></div>';
+      D.rows.map(rowHtml).join("")+'</tbody></table></div><div class="tbf"><span class="ok"></span><button type="button" data-a="reset">Reset</button><button type="button" class="add" data-a="add">＋ Add Item</button><button type="button" data-a="save">💾 Save</button><button type="button" data-a="shot">📸 Screenshot</button></div>';
     const sc=pn.querySelector(".tbs"),top=sc?sc.scrollTop:0,lf=sc?sc.scrollLeft:0;
     pn.innerHTML=h;const ns=pn.querySelector(".tbs");ns.scrollTop=top;ns.scrollLeft=lf;
     pn.querySelector(".tbx").onclick=close;
   }
+  function rlCanvas(){
+    const V=VIEW,dc=x=>String(x).replace(/&amp;/g,"&"),SC=3,M=8;
+    const mk=(t,bg,w,g,o)=>Object.assign({t:t,bg:bg,w:w,g:g},o||{});
+    const cItem=mk("item","#b6d7a8",0,r=>dc(r.n),{al:"l"});
+    const cCi=mk("COST\nINCLUDING","#b6d7a8",96,r=>String(r.ci));
+    const cCb=mk("Cost\nBasic","#b6d7a8",78,r=>f2(basic(r)),{b:1});
+    const cMu=mk("MU %","#a4c2f4",64,r=>String(r.mu));
+    const cRa=mk("RATE\nAFTER MU","#b7b7b7",96,r=>fx(ram(r)),{b:1,big:1});
+    const cDi=mk("SALE\nDisc %","#ffff00",78,r=>String(r.d),{hb:1});
+    const cSr=mk("SALE RATE\nKG BASIC","#d9d9d9",104,r=>fx(sale(r)),{b:1,big:1});
+    const C=V==="1"?[cItem,cCi,cCb,cMu]:V==="2"?[cItem,cRa,cDi,cSr]:[cItem,cCi,cCb,cMu,cRa,cDi,cSr];
+    const m=document.createElement("canvas").getContext("2d");m.font="bold 15px Arial,sans-serif";
+    let iw=110;D.rows.forEach(r=>{iw=Math.max(iw,m.measureText(dc(r.n)).width+22);});cItem.w=Math.ceil(iw);
+    const W=C.reduce((a,c)=>a+c.w,0),BH=34,HH=44,RH=34,H=BH+HH+RH*D.rows.length;
+    const cv=document.createElement("canvas");cv.width=(W+M*2)*SC;cv.height=(H+M*2)*SC;
+    const x=cv.getContext("2d");x.scale(SC,SC);x.fillStyle="#fff";x.fillRect(0,0,W+M*2,H+M*2);x.translate(M,M);
+    x.textBaseline="middle";x.lineWidth=1;x.strokeStyle="#000";
+    const cell=(px,py,w,h,bg,txt,font,col,al)=>{
+      x.fillStyle=bg;x.fillRect(px,py,w,h);x.strokeRect(px+.5,py+.5,w,h);
+      x.fillStyle=col||"#000";x.font=font;
+      const L=String(txt).split("\n"),lh=L.length>1?14:0;
+      L.forEach((t,i)=>{const ty=py+h/2+(i-(L.length-1)/2)*lh;
+        if(al==="l"){x.textAlign="left";x.fillText(t,px+8,ty);}else{x.textAlign="center";x.fillText(t,px+w/2,ty);}});
+    };
+    const h1=Math.floor(W/2);
+    cell(0,0,h1,BH,"#a4c2f4","DATE >>  "+D.date,"bold 15px Arial,sans-serif");
+    cell(h1,0,W-h1,BH,"#4a86e8","LIST MRP   "+D.mrp,"bold 16px Arial,sans-serif","#fff");
+    let px=0;
+    C.forEach(c=>{cell(px,BH,c.w,HH,c.bg,c.t,"bold "+(c.hb?15:12)+"px Arial,sans-serif");px+=c.w;});
+    D.rows.forEach((r,i)=>{px=0;const py=BH+HH+RH*i;
+      C.forEach(c=>{cell(px,py,c.w,RH,r.bg,c.g(r),(c.b||c.hb?"bold ":"")+(c.big?18:15)+"px Arial,sans-serif",null,c.al);px+=c.w;});});
+    return cv;
+  }
+  async function rlShot(){
+    try{
+      const cv=rlCanvas();
+      const blob=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error("toBlob")),"image/png"));
+      const d=new Date(),z=n=>n<10?"0"+n:""+n;
+      const name="RateList_"+(VIEW==="1"?"Cost":VIEW==="2"?"Sale":"All")+"_"+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+"_"+z(d.getHours())+z(d.getMinutes())+".png";
+      await SHOT.shareBlob(blob,name,"Rate List");
+    }catch(e){msg("Screenshot nahi ban paya");}
+  }
+  window.__rlCanvas=rlCanvas;
   pn.addEventListener("focusin",e=>{if(e.target.tagName==="INPUT"){try{e.target.select();}catch(x){}}});
   pn.addEventListener("input",e=>{
     const x=e.target;if(x.tagName!=="INPUT")return;
@@ -3755,12 +3814,14 @@ return {openFor:openFor};
   pn.addEventListener("click",e=>{
     const b=e.target.closest("button[data-a]");if(!b)return;
     const a=b.dataset.a,tr=b.closest("tr"),i=tr?+tr.dataset.i:-1;
-    if(a==="mu+"||a==="mu-"){const r=D.rows[i];r.mu=Math.max(0,Math.min(95,num(r.mu)+(a==="mu+"?1:-1)));r.d=autoD(r);upd(i);save();}
+    if(a==="v1"||a==="v2"||a==="vall"){VIEW=a.slice(1);try{localStorage.setItem("rl5_view",VIEW);}catch(x){}pn.querySelector("table").setAttribute("data-v",VIEW);pn.querySelectorAll(".rlv button").forEach(x=>x.classList.toggle("on",x.dataset.a===a));const sc=pn.querySelector(".tbs");if(sc)sc.scrollLeft=0;}
+    else if(a==="mu+"||a==="mu-"){const r=D.rows[i];r.mu=Math.max(0,Math.min(95,num(r.mu)+(a==="mu+"?1:-1)));r.d=autoD(r);upd(i);save();}
     else if(a==="d+"||a==="d-"){const r=D.rows[i];r.d=Math.max(0,Math.min(99,num(r.d)+(a==="d+"?1:-1)));upd(i);save();}
     else if(a==="m+"||a==="m-"){D.mrp=Math.max(5,num(D.mrp)+(a==="m+"?5:-5));D.rows.forEach(r=>{r.d=autoD(r);});updAll();save();}
     else if(a==="del"){if(!confirm("Ye item hata dein?"))return;D.rows.splice(i,1);save();draw();}
     else if(a==="add"){const r={n:"New item",ci:100,mu:17,d:0,bg:PAL[D.rows.length%PAL.length]};r.d=autoD(r);D.rows.push(r);save();draw();
       const sc=pn.querySelector(".tbs");sc.scrollTop=sc.scrollHeight;const ni=pn.querySelector('tr[data-i="'+(D.rows.length-1)+'"] input');if(ni){ni.focus();}}
+    else if(a==="shot"){rlShot();}
     else if(a==="save"){msg(save()?"✔ Save ho gaya":"Save nahi hua");}
     else if(a==="reset"){if(!confirm("Rate List original par wapas karein? (naye items hat jayenge)"))return;D=JSON.parse(JSON.stringify(DEF));save();draw();}
   });
